@@ -44,26 +44,26 @@ export function HeroSection() {
       {/* Hardware / Execution Specification Index */}
       <dl className="border-t border-[hsl(var(--border))] divide-y divide-[hsl(var(--border))] text-xs">
         <div className="flex items-center justify-between gap-4 py-2.5">
-          <dt className="font-mono uppercase tracking-wider text-xs text-[hsl(var(--muted-foreground))]">
+          <dt className="font-mono uppercase tracking-wider text-xs text-[hsl(var(--muted-foreground))] shrink-0">
             Toolkit Catalog
           </dt>
-          <dd className="font-mono font-semibold text-[hsl(var(--foreground))] tabular-nums">
-            <TabularNum value={TOOLS.length} /> local utilities · 33 routes
+          <dd className="font-mono font-semibold text-[hsl(var(--foreground))] tabular-nums text-right">
+            <TabularNum value={TOOLS.length} /> local tools, 33 routes
           </dd>
         </div>
         <div className="flex items-center justify-between gap-4 py-2.5">
-          <dt className="font-mono uppercase tracking-wider text-xs text-[hsl(var(--muted-foreground))]">
+          <dt className="font-mono uppercase tracking-wider text-xs text-[hsl(var(--muted-foreground))] shrink-0">
             Runtime Engines
           </dt>
-          <dd className="font-mono font-medium text-[hsl(var(--foreground))]">
-            HTML5 Canvas · pdf-lib · Web Workers
+          <dd className="font-mono font-medium text-[hsl(var(--foreground))] text-right">
+            Canvas API, pdf-lib, Workers
           </dd>
         </div>
         <div className="flex items-center justify-between gap-4 py-2.5">
-          <dt className="font-mono uppercase tracking-wider text-xs text-[hsl(var(--muted-foreground))]">
+          <dt className="font-mono uppercase tracking-wider text-xs text-[hsl(var(--muted-foreground))] shrink-0">
             Network Transfer
           </dt>
-          <dd className="inline-flex items-center gap-1.5 font-mono font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
+          <dd className="inline-flex items-center gap-1.5 font-mono font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums shrink-0">
             <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>0 B uploaded</span>
           </dd>

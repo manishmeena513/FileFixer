@@ -18,7 +18,7 @@ import {
   Scissors,
   FileCheck,
   PenLine,
-  Sparkles,
+  Gauge,
 } from "lucide-react";
 import { FileCard } from "@/components/upload/FileCard";
 import { DropZone } from "@/components/upload/DropZone";
@@ -101,7 +101,7 @@ export function StagedFilesSummary({
           label: "Smart 'Under X MB'",
           desc: "Hit strict portal limits (<200KB, <1MB)",
           href: "/smart-compress",
-          icon: Sparkles,
+          icon: Gauge,
         },
         {
           label: "Remove Metadata",
@@ -243,8 +243,10 @@ export function StagedFilesSummary({
               <h2 className="font-display text-base font-bold text-[hsl(var(--foreground))]">
                 Session Tray Ready
               </h2>
-              <Badge variant="default" className="text-[11px] font-mono tabular-nums">
-                <TabularNum value={files.length} /> {files.length === 1 ? "file" : "files"} · {formatBytes(totalSize)}
+              <Badge variant="default" className="text-xs font-mono tabular-nums">
+                <span>
+                  <TabularNum value={files.length} /> {files.length === 1 ? "file" : "files"} ({formatBytes(totalSize)})
+                </span>
               </Badge>
             </div>
             <p className="text-xs text-[hsl(var(--muted-foreground))] truncate">
@@ -296,7 +298,7 @@ export function StagedFilesSummary({
 
       {/* Contextual Operations */}
       <div>
-        <p className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
+        <p className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
           Recommended Operations for {categoryHeadline}
         </p>
 
@@ -330,7 +332,7 @@ export function StagedFilesSummary({
                     </p>
                     <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[hsl(var(--muted-foreground))] group-hover:text-[hsl(var(--primary))]" aria-hidden="true" />
                   </div>
-                  <p className="mt-0.5 text-[11px] text-[hsl(var(--muted-foreground))] line-clamp-1">
+                  <p className="mt-0.5 text-xs text-[hsl(var(--muted-foreground))] line-clamp-1">
                     {act.desc}
                   </p>
                 </div>

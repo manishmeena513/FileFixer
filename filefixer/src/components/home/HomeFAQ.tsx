@@ -23,28 +23,30 @@ const FAQS = [
 
 export function HomeFAQ() {
   return (
-    <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-      <div className="mb-6 pb-4 border-b border-[hsl(var(--border))]">
-        <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[hsl(var(--foreground))]">
-          Frequently Asked Questions
-        </h2>
-        <p className="mt-1 text-sm text-[hsl(var(--muted-foreground))]">
-          Honest technical answers about local execution and storage.
-        </p>
-      </div>
+    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 border-t border-[hsl(var(--border))] pt-10">
+        <div className="lg:col-span-4 space-y-2">
+          <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[hsl(var(--foreground))]">
+            Frequently Asked Questions
+          </h2>
+          <p className="text-sm text-[hsl(var(--muted-foreground))] leading-relaxed">
+            Technical answers about in-browser execution, temporary RAM storage, and local history.
+          </p>
+        </div>
 
-      <dl className="divide-y divide-[hsl(var(--border))] border-b border-[hsl(var(--border))]">
-        {FAQS.map((faq) => (
-          <div key={faq.q} className="py-5 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8">
-            <dt className="md:col-span-5 font-display text-sm sm:text-base font-semibold text-[hsl(var(--foreground))] leading-snug">
-              {faq.q}
-            </dt>
-            <dd className="md:col-span-7 text-sm text-[hsl(var(--muted-foreground))] leading-relaxed max-w-[68ch]">
-              {faq.a}
-            </dd>
-          </div>
-        ))}
-      </dl>
+        <dl className="lg:col-span-8 divide-y divide-[hsl(var(--border))] border-y border-[hsl(var(--border))]">
+          {FAQS.map((faq) => (
+            <div key={faq.q} className="py-5 sm:py-6 space-y-2">
+              <dt className="font-display text-sm sm:text-base font-semibold text-[hsl(var(--foreground))] leading-snug">
+                {faq.q}
+              </dt>
+              <dd className="text-sm text-[hsl(var(--muted-foreground))] leading-relaxed max-w-[58ch]">
+                {faq.a}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }

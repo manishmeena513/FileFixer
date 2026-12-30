@@ -2,32 +2,28 @@
 
 import React from "react";
 import Link from "next/link";
-import { Lock, HardDrive, Shield, Cpu, Download, ArrowRight } from "lucide-react";
+import { Lock, ArrowRight } from "lucide-react";
 
 const STAGES = [
   {
     index: "01",
     title: "Local File Selection",
     detail: "Files open straight from your drive or camera roll via the browser File API.",
-    icon: HardDrive,
   },
   {
     index: "02",
     title: "Tab Memory Sandbox",
     detail: "Data remains isolated in local browser RAM with zero server upload endpoints.",
-    icon: Shield,
   },
   {
     index: "03",
     title: "On-Device Execution",
     detail: "HTML5 Canvas, Web Workers, and pdf-lib process bytes directly on your hardware.",
-    icon: Cpu,
   },
   {
     index: "04",
     title: "Direct Save & Clean RAM",
-    detail: "Output saves locally via Blob URLs; history logs only filenames & byte stats in IndexedDB.",
-    icon: Download,
+    detail: "Output saves locally via Blob URLs; history logs only filenames and byte stats in IndexedDB.",
   },
 ];
 
@@ -45,7 +41,7 @@ export function PrivacyArchitecture() {
               How FileFixer Keeps Files on Your Device
             </h2>
             <p className="text-sm text-[hsl(var(--muted-foreground))] leading-relaxed">
-              Every tool runs client-side inside your browser tab. Optional history saves only metadata counters (filenames, sizes, timestamps) locally in IndexedDB — never raw file binaries.
+              Every tool runs client-side inside your browser tab. Optional history saves only metadata counters (filenames, sizes, timestamps) locally in IndexedDB, never raw file binaries.
             </p>
           </div>
           <Link
@@ -57,34 +53,26 @@ export function PrivacyArchitecture() {
           </Link>
         </div>
 
-        {/* 4-Stage Schematic Strip */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {STAGES.map((stage) => {
-            const Icon = stage.icon;
-            return (
-              <div
-                key={stage.index}
-                className="flex flex-col justify-between rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-5"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--primary))]">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </div>
-                    <span className="font-mono text-xs font-semibold text-[hsl(var(--muted-foreground))] tabular-nums">
-                      [{stage.index}]
-                    </span>
-                  </div>
-                  <h3 className="font-display text-sm font-bold text-[hsl(var(--foreground))]">
-                    {stage.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs text-[hsl(var(--muted-foreground))] leading-relaxed">
-                    {stage.detail}
-                  </p>
-                </div>
+        {/* Connected 4-Stage Pipeline Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--border))] overflow-hidden">
+          {STAGES.map((stage) => (
+            <div
+              key={stage.index}
+              className="flex flex-col justify-between bg-[hsl(var(--background))] p-5 sm:p-6"
+            >
+              <div>
+                <span className="inline-block font-mono text-xs font-semibold uppercase tracking-wider text-[hsl(var(--primary))] tabular-nums mb-2.5">
+                  Stage {stage.index}
+                </span>
+                <h3 className="font-display text-sm sm:text-base font-bold text-[hsl(var(--foreground))]">
+                  {stage.title}
+                </h3>
+                <p className="mt-1.5 text-xs sm:text-sm text-[hsl(var(--muted-foreground))] leading-relaxed">
+                  {stage.detail}
+                </p>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -39,7 +39,7 @@ export function SmartDropZone() {
       <DropZone
         onFiles={handleDroppedFiles}
         label="Drop images or PDFs into the workshop"
-        sublabel="Files load straight into browser memory — select one or multiple to match compatible tools."
+        sublabel="Load images or PDFs into browser memory to match compatible tools automatically."
         formats={["JPG", "PNG", "WEBP", "PDF", "SVG"]}
         browseHref="/tools"
         className="py-10 sm:py-14"

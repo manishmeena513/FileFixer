@@ -49,7 +49,7 @@ export function DropZone({
   label,
   title = "Drop files here or select from your device",
   sublabel,
-  description = "Processed locally in browser memory — never uploaded to remote servers",
+  description = "Processed locally in browser memory. Never uploaded to remote servers.",
   disabled = false,
   formats,
   browseHref,
@@ -255,17 +255,19 @@ export function DropZone({
 
       {/* Supported Formats & Memory Disclosure */}
       {displayFormats.length > 0 && (
-        <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1 border-t border-[hsl(var(--border))] w-full max-w-md pt-3">
-          {displayFormats.slice(0, 6).map((fmt) => (
-            <span
-              key={fmt}
-              className="rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] px-1.5 py-0.5 text-xs font-mono font-medium text-[hsl(var(--secondary-foreground))]"
-            >
-              {fmt}
-            </span>
-          ))}
-          <span className="text-xs font-mono text-[hsl(var(--muted-foreground))] ml-1">
-            · Browser RAM · Up to device memory
+        <div className="flex flex-col items-center gap-2 pt-3 border-t border-[hsl(var(--border))] w-full max-w-md">
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
+            {displayFormats.slice(0, 6).map((fmt) => (
+              <span
+                key={fmt}
+                className="rounded-[var(--radius-frame)] border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] px-1.5 py-0.5 text-xs font-mono font-medium text-[hsl(var(--secondary-foreground))]"
+              >
+                {fmt}
+              </span>
+            ))}
+          </div>
+          <span className="text-xs font-mono text-[hsl(var(--muted-foreground))] text-center">
+            Browser RAM only · Up to device memory
           </span>
         </div>
       )}

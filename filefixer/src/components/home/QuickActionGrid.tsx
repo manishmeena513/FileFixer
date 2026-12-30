@@ -27,7 +27,7 @@ const SMART_QUICK_ACTIONS = [
   },
   {
     label: "Convert Format",
-    sub: "JPG · PNG · WebP",
+    sub: "JPG, PNG, WebP",
     href: "/convert-image",
     icon: RefreshCw,
   },
@@ -104,15 +104,15 @@ export function QuickActionGrid() {
         </Link>
       </div>
 
-      {/* Border-divided compact instrument launch matrix */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 border border-[hsl(var(--border))] rounded-[var(--radius-lg)] overflow-hidden bg-[hsl(var(--card))]">
+      {/* Hairline-divided compact instrument launch matrix (zero double borders) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-px border border-[hsl(var(--border))] rounded-[var(--radius-lg)] overflow-hidden bg-[hsl(var(--border))]">
         {SMART_QUICK_ACTIONS.map((item) => {
           const Icon = item.icon;
           return (
             <Link
               key={item.label}
               href={item.href}
-              className="group flex items-center gap-3 p-3.5 sm:p-4 min-h-[56px] border-b border-r border-[hsl(var(--border))] hover:bg-[hsl(var(--secondary))] transition-colors cursor-pointer touch-manipulation"
+              className="group flex items-center gap-3 bg-[hsl(var(--card))] p-3.5 sm:p-4 min-h-[56px] hover:bg-[hsl(var(--secondary))] transition-colors cursor-pointer touch-manipulation"
             >
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--primary))] transition-colors group-hover:border-[hsl(var(--primary)/0.6)]">
                 <Icon className="h-4 w-4" aria-hidden="true" />
