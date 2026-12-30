@@ -1,6 +1,6 @@
 # FileFixer — Persistent Project State & Anti-Template Audit Memory
 
-_Last updated: 2026-12-30 (Stage 2: Global Application Shell Complete — Awaiting User Approval for Stage 3)_
+_Last updated: 2026-12-30 (Stage 1 & Stage 2 Published to redesign/workshop-bench-preview & Vercel Preview READY — Awaiting Approval for Stage 3)_
 
 ---
 
@@ -128,12 +128,34 @@ _Last updated: 2026-12-30 (Stage 2: Global Application Shell Complete — Awaiti
 
 ---
 
-## Git Checkpoint
-- **Branch**: `main` tracking `origin/main` (`e11de67`)
+## Deployment & Continuous Preview Workflow (Active)
+- **Feature branch**: `redesign/workshop-bench-preview`
+- **GitHub branch URL**: https://github.com/manishmeena513/FileFixer/tree/redesign/workshop-bench-preview
+- **Baseline commit (pre-Stage-1 Workshop Bench)**: `ca88e06e35aa3b3e202b8d9533c44a52a5615c66`
+- **Latest Stage 1 + Stage 2 code commit SHA**: `57ad65e868c67bc3d91001bc4cdd32eee2ad95e9`
+- **Production branch (untouched)**: `main` (`e11de67f92814fb62a22291462707173a79776bb` -> https://filefixer.vercel.app/)
+- **Vercel project connection**: Connected (`manishmeena513/FileFixer` -> project `filefixer` / `prj_V1QIRs5owkhLibPq985SXWJi9j9F`, Team `fire-4822`, Next.js `16.3.5`, Node `24.x`, `0` environment variables configured/required, SSO Protection `all_except_custom_domains`, Password Protection off)
+- **Latest Preview Deployment ID**: `dpl_6xH2zD5jbFZ7feq1ysGSV1o1PkAD` (`target: null`, Preview)
+- **Latest Preview Deployment URL (branch alias)**: https://filefixer-git-redesign-workshop-bench-preview-fire-4822.vercel.app
+- **Latest Preview Deployment URL (immutable)**: https://filefixer-gdgnflvfz-fire-4822.vercel.app
+- **Deployment status**: `READY` (33/33 static routes built inside Vercel root directory; `/`, `/workspace`, `/tools`, `/compress-image`, `/pdf-merge`, and `/privacy` verified HTTP 200 OK)
+- **Last successfully deployed stage**: Stage 2 (Global Application Shell, built incrementally on Stage 1 Design Foundation & pre-Stage-1 Workshop Bench baseline)
+- **Next implementation stage**: Stage 3 (Homepage) — awaiting explicit user approval before editing
 - **Backup**: Full pre-Stage-1 working tree backup preserved in `C:\Users\nives\.gemini\antigravity\brain\a4480845-4fce-4d9b-a0cb-b10b1e0b0853\scratch\pre-stage1-backup\`.
-- **Stage 2 Status**: Clean local changes only; nothing pushed or deployed.
+
+### Permanent Stage Workflow
+1. Complete the approved stage locally.
+2. Run tests, lint, build, and browser verification checks.
+3. Update `PROJECT_STATE.md`.
+4. Review the exact `git diff` (excluding unrelated/untracked local files, secrets, `.env*`, and `profile/`).
+5. Commit approved stage changes cleanly with a descriptive stage message.
+6. Push `redesign/workshop-bench-preview` (never push directly to `main`).
+7. Wait for automatic Vercel Preview Deployment to reach `READY` (`target: null`).
+8. Verify the live preview URL routes (`/`, `/workspace`, navigation, tool routes).
+9. Report the Preview URL + commit SHA and wait for explicit user approval before the next stage.
+- **Production release rule**: Never merge into `main` or run `vercel --prod` until the user explicitly approves the complete redesign.
 
 ---
 
 ## Next Action
-Wait for explicit user approval of Stage 2 screenshots and verification report before starting **Stage 3: Homepage**.
+Wait for explicit user approval of Stage 2 live Vercel Preview Deployment (https://filefixer-git-redesign-workshop-bench-preview-fire-4822.vercel.app) before starting **Stage 3: Homepage**.
