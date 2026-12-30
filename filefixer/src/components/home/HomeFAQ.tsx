@@ -1,55 +1,50 @@
 "use client";
 
 import React from "react";
-import { HelpCircle } from "lucide-react";
 
 const FAQS = [
   {
-    q: "Are my files uploaded to your servers?",
-    a: "No. FileFixer processes supported files directly in your web browser using HTML5 Canvas, Web Workers, and WebAssembly. Your files remain exclusively in your device's local memory.",
+    q: "Are any files uploaded to external servers?",
+    a: "No. Images and PDFs are processed directly in your browser using Canvas API, Web Workers, pdf-lib, pdfjs-dist, and exifr. Your files stay in device memory and never traverse a FileFixer upload endpoint.",
   },
   {
-    q: "Do I need to create an account or subscribe?",
-    a: "Never. All tools are completely free, open, and work immediately without registration, email signups, telemetry trackers, or paywalls.",
+    q: "Do I need an account or subscription?",
+    a: "Never. Every tool, studio, and batch workflow works immediately with zero accounts, zero paywalls, and zero behavioral tracking.",
   },
   {
-    q: "How does the Temporary File Workspace work?",
-    a: "When you drop or select files, they are held in your browser's temporary memory session. You can switch between compatible tools (like Compress → Resize → Convert) without re-uploading, and everything clears automatically when you close the tab.",
+    q: "How does the Session Workspace work?",
+    a: "Files loaded into the session stay in browser RAM across route transitions so you can compress, resize, inspect, or convert sequentially without re-selecting files. Closing the browser tab clears temporary RAM immediately.",
   },
   {
-    q: "Does FileFixer work on mobile phones and as an installed PWA?",
-    a: "Yes. FileFixer is built equally for desktop browsers, mobile phones, and Chrome-installed PWAs with full touch support and offline app-shell caching.",
+    q: "Where is processing history stored?",
+    a: "Only lightweight summary records (filename, tool used, byte counts, and timestamp) are stored locally inside your browser's IndexedDB database (filefixer_db). Raw file payloads are not saved there and records can be cleared anytime.",
   },
 ];
 
 export function HomeFAQ() {
   return (
     <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-      <div className="text-center mb-10">
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[hsl(var(--primary))] uppercase tracking-wider mb-2">
-          <HelpCircle className="h-4 w-4" aria-hidden="true" />
-          <span>Frequently Asked Questions</span>
-        </div>
-        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl text-[hsl(var(--foreground))]">
-          Clear Answers, No Asterisks
+      <div className="mb-6 pb-4 border-b border-[hsl(var(--border))]">
+        <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[hsl(var(--foreground))]">
+          Frequently Asked Questions
         </h2>
+        <p className="mt-1 text-sm text-[hsl(var(--muted-foreground))]">
+          Honest technical answers about local execution and storage.
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {FAQS.map((faq, idx) => (
-          <div
-            key={idx}
-            className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-md p-5 sm:p-6 shadow-md hover:border-[var(--glass-border-luminous)] transition-all"
-          >
-            <h3 className="text-sm sm:text-base font-bold text-[hsl(var(--foreground))]">
+      <dl className="divide-y divide-[hsl(var(--border))] border-b border-[hsl(var(--border))]">
+        {FAQS.map((faq) => (
+          <div key={faq.q} className="py-5 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8">
+            <dt className="md:col-span-5 font-display text-sm sm:text-base font-semibold text-[hsl(var(--foreground))] leading-snug">
               {faq.q}
-            </h3>
-            <p className="mt-2 text-xs sm:text-sm text-[hsl(var(--muted-foreground))] leading-relaxed">
+            </dt>
+            <dd className="md:col-span-7 text-sm text-[hsl(var(--muted-foreground))] leading-relaxed max-w-[68ch]">
               {faq.a}
-            </p>
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
     </section>
   );
 }

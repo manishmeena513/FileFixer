@@ -219,9 +219,9 @@ export default function PdfWorkspacePage() {
       ) : (
         <div className="space-y-6">
           {/* Top action toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-xl p-4 shadow-xl">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] text-[hsl(var(--primary))] shadow-sm">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] text-[hsl(var(--primary))]">
                 <FileText className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -240,7 +240,7 @@ export default function PdfWorkspacePage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Button
                 variant="ghost"
                 size="sm"
@@ -253,7 +253,7 @@ export default function PdfWorkspacePage() {
                 size="sm"
                 disabled={isSaving || pages.length === 0}
                 onClick={handleSave}
-                className="min-h-[44px] px-4 py-2 touch-manipulation bg-[hsl(var(--success))] hover:bg-emerald-600 text-[hsl(var(--success-foreground))] font-semibold"
+                className="min-h-[44px] px-4 py-2 touch-manipulation bg-[hsl(var(--success))] hover:bg-[hsl(var(--success)/0.9)] text-[hsl(var(--success-foreground))] font-semibold"
               >
                 {isSaving ? (
                   <>
@@ -271,15 +271,15 @@ export default function PdfWorkspacePage() {
           </div>
 
           {/* Page workspace cards grid */}
-          <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-xl p-5 sm:p-6 shadow-xl">
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
+          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
               {pages.map((p, idx) => (
                 <div
                   key={p.id}
-                  className="flex flex-col rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] backdrop-blur-md overflow-hidden transition-all hover:border-[var(--glass-border-luminous)] shadow-md"
+                  className="flex flex-col rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] overflow-hidden transition-colors hover:border-[hsl(var(--foreground)/0.25)]"
                 >
                   {/* Page header tag */}
-                  <div className="flex items-center justify-between border-b border-[var(--glass-border)] bg-[var(--glass-surface)] px-2.5 py-1.5 text-[11px] font-mono">
+                  <div className="flex items-center justify-between border-b border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.5)] px-2.5 py-1.5 text-[11px] font-mono">
                     <span className="font-bold text-[hsl(var(--primary))] tabular-nums">
                       #{idx + 1}
                     </span>
@@ -289,7 +289,7 @@ export default function PdfWorkspacePage() {
                   </div>
 
                   {/* Visual card content */}
-                  <div className="flex flex-1 items-center justify-center p-6 bg-black/20 min-h-[140px] text-center">
+                  <div className="flex flex-1 items-center justify-center p-6 bg-[hsl(var(--secondary)/0.25)] min-h-[140px] text-center">
                     <div
                       style={{
                         transform: `rotate(${p.rotation}deg)`,
@@ -305,14 +305,14 @@ export default function PdfWorkspacePage() {
                   </div>
 
                   {/* Actions footer */}
-                  <div className="grid grid-cols-4 border-t border-[var(--glass-border)] bg-[var(--glass-surface)] divide-x divide-[var(--glass-border)]">
+                  <div className="grid grid-cols-4 border-t border-[hsl(var(--border))] bg-[hsl(var(--card))] divide-x divide-[hsl(var(--border))]">
                     <button
                       type="button"
                       disabled={idx === 0}
                       onClick={() => movePage(idx, "left")}
                       title="Move Left"
                       aria-label={`Move page ${idx + 1} left`}
-                      className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] disabled:opacity-30 disabled:pointer-events-none touch-manipulation"
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] disabled:opacity-30 disabled:pointer-events-none touch-manipulation cursor-pointer"
                     >
                       <ArrowLeft className="h-4 w-4" />
                     </button>
@@ -322,7 +322,7 @@ export default function PdfWorkspacePage() {
                       onClick={() => movePage(idx, "right")}
                       title="Move Right"
                       aria-label={`Move page ${idx + 1} right`}
-                      className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] disabled:opacity-30 disabled:pointer-events-none touch-manipulation"
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] disabled:opacity-30 disabled:pointer-events-none touch-manipulation cursor-pointer"
                     >
                       <ArrowRight className="h-4 w-4" />
                     </button>
@@ -331,7 +331,7 @@ export default function PdfWorkspacePage() {
                       onClick={() => rotatePage(idx)}
                       title="Rotate 90° Clockwise"
                       aria-label={`Rotate page ${idx + 1} clockwise`}
-                      className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--primary))] touch-manipulation"
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--primary))] touch-manipulation cursor-pointer"
                     >
                       <RotateCw className="h-4 w-4" />
                     </button>
@@ -340,7 +340,7 @@ export default function PdfWorkspacePage() {
                       onClick={() => deletePage(idx)}
                       title="Delete Page"
                       aria-label={`Delete page ${idx + 1}`}
-                      className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--destructive))] touch-manipulation"
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--destructive))] touch-manipulation cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -350,7 +350,7 @@ export default function PdfWorkspacePage() {
                   <button
                     type="button"
                     onClick={() => duplicatePage(idx)}
-                    className="min-h-[44px] w-full border-t border-[var(--glass-border)] py-2 text-xs font-medium text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:bg-[var(--glass-surface-elevated)] flex items-center justify-center touch-manipulation transition-colors"
+                    className="min-h-[44px] w-full border-t border-[hsl(var(--border))] py-2 text-xs font-medium text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary)/0.5)] flex items-center justify-center touch-manipulation transition-colors cursor-pointer"
                   >
                     + Duplicate
                   </button>
@@ -361,14 +361,14 @@ export default function PdfWorkspacePage() {
 
           {/* Download card */}
           {savedResult && (
-            <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 backdrop-blur-md p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="h-6 w-6 text-emerald-700 dark:text-emerald-400 flex-shrink-0" />
                 <div>
                   <p className="font-bold text-sm text-[hsl(var(--foreground))]">
                     Reordered PDF Document Ready
                   </p>
-                  <p className="text-xs text-[hsl(var(--muted-foreground))] mt-0.5">
+                  <p className="text-xs text-[hsl(var(--muted-foreground))] mt-0.5 font-mono">
                     {savedResult.name} ·{" "}
                     <span className="tabular-nums font-medium text-[hsl(var(--foreground))]">
                       {formatBytes(savedResult.blob.size)}
@@ -385,7 +385,7 @@ export default function PdfWorkspacePage() {
               <Button
                 size="lg"
                 onClick={handleDownload}
-                className="w-full sm:w-auto min-h-[44px] touch-manipulation bg-[hsl(var(--success))] hover:bg-emerald-600 text-[hsl(var(--success-foreground))] font-semibold"
+                className="w-full sm:w-auto min-h-[44px] touch-manipulation bg-[hsl(var(--success))] hover:bg-[hsl(var(--success)/0.9)] text-[hsl(var(--success-foreground))] font-semibold"
               >
                 <Download className="h-4 w-4 mr-2" />
                 Download Modified PDF

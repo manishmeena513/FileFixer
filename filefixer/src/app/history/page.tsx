@@ -132,7 +132,7 @@ export default function HistoryPage() {
 
       {/* Summary KPI Bar */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-        <div className="glass-panel rounded-xl p-4 text-center shadow-md">
+        <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4 text-center">
           <span className="text-xs text-[hsl(var(--muted-foreground))] uppercase font-semibold tracking-wider">
             Files Processed Locally
           </span>
@@ -141,7 +141,7 @@ export default function HistoryPage() {
           </p>
         </div>
 
-        <div className="glass-panel rounded-xl p-4 text-center shadow-md">
+        <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4 text-center">
           <span className="text-xs text-[hsl(var(--muted-foreground))] uppercase font-semibold tracking-wider">
             Total Bandwidth Saved
           </span>
@@ -150,7 +150,7 @@ export default function HistoryPage() {
           </p>
         </div>
 
-        <div className="glass-panel rounded-xl p-4 text-center shadow-md">
+        <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4 text-center">
           <span className="text-xs text-[hsl(var(--muted-foreground))] uppercase font-semibold tracking-wider">
             Privacy Status
           </span>
@@ -161,21 +161,20 @@ export default function HistoryPage() {
       </div>
 
       {/* Records list */}
-      <div className="glass-panel-elevated rounded-2xl overflow-hidden shadow-xl">
-        {isLoading ? (
-          <div className="flex items-center justify-center p-12 text-sm text-[hsl(var(--muted-foreground))]">
-            <RefreshCw className="h-4 w-4 animate-spin mr-2" />
-            Loading IndexedDB history...
-          </div>
-        ) : records.length === 0 ? (
-          <div className="p-6">
-            <EmptyState
-              icon={HardDrive}
-              title="No processing history yet"
-              description="Files you optimize, convert, or inspect in FileFixer will log bandwidth and compression statistics locally in your browser."
-            />
-          </div>
-        ) : (
+      {isLoading ? (
+        <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] flex items-center justify-center p-12 text-sm text-[hsl(var(--muted-foreground))]">
+          <RefreshCw className="h-4 w-4 animate-spin mr-2" />
+          Loading IndexedDB history...
+        </div>
+      ) : records.length === 0 ? (
+        <EmptyState
+          headingAs="h2"
+          icon={HardDrive}
+          title="No processing history yet"
+          description="Files you optimize, convert, or inspect in FileFixer log bandwidth and compression metrics locally in browser storage."
+        />
+      ) : (
+        <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] overflow-hidden">
           <div className="divide-y divide-[hsl(var(--border))]">
             {records.map((r) => (
               <div
@@ -187,11 +186,11 @@ export default function HistoryPage() {
                     <span className="font-semibold text-sm text-[hsl(var(--foreground))] truncate max-w-sm" title={r.filename}>
                       {r.filename}
                     </span>
-                    <Badge variant="outline" className="text-[10px] shrink-0">
+                    <Badge variant="outline" className="text-xs shrink-0">
                       {r.tool}
                     </Badge>
                   </div>
-                  <p className="text-[11px] text-[hsl(var(--muted-foreground))] mt-1 tabular-nums font-mono">
+                  <p className="text-xs text-[hsl(var(--muted-foreground))] mt-1 tabular-nums font-mono">
                     {new Date(r.timestamp).toLocaleString()}
                   </p>
                 </div>
@@ -202,7 +201,7 @@ export default function HistoryPage() {
                     <span className="text-[hsl(var(--muted-foreground))]">→</span>
                     <span className="font-bold text-emerald-700 dark:text-emerald-400">{formatBytes(r.outputSize)}</span>
                     {r.savingsPct > 0 && (
-                      <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400 tabular-nums font-mono">
+                      <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 tabular-nums font-mono">
                         -{r.savingsPct}%
                       </span>
                     )}
@@ -233,8 +232,8 @@ export default function HistoryPage() {
               </div>
             ))}
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

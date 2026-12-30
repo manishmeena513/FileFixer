@@ -17,25 +17,25 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobile bottom navigation"
-      className="fixed bottom-3 left-3 right-3 mx-auto max-w-md z-40 rounded-2xl border border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] backdrop-blur-2xl shadow-[0_12px_40px_rgba(0,0,0,0.6),0_0_20px_rgba(59,130,246,0.15)] pb-safe lg:hidden"
+      className="fixed bottom-0 inset-x-0 z-40 border-t border-[hsl(var(--border))] bg-[var(--header-glass-bg)] backdrop-blur-md pb-safe lg:hidden"
     >
-      <div className="grid h-16 grid-cols-5 items-center px-1">
+      <div className="mx-auto grid h-16 max-w-lg grid-cols-5 items-center px-1">
         {/* Home */}
         <Link
           href="/"
           aria-current={pathname === "/" ? "page" : undefined}
           className={cn(
-            "relative flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl transition-all cursor-pointer touch-manipulation",
+            "relative flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-[var(--radius)] transition-colors cursor-pointer touch-manipulation",
             pathname === "/"
-              ? "text-[hsl(var(--primary))] font-semibold bg-[hsl(var(--primary)/0.08)]"
+              ? "text-[hsl(var(--primary))]"
               : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
           )}
         >
           {pathname === "/" && (
-            <span className="absolute top-1.5 h-1 w-6 rounded-full bg-[hsl(var(--primary))] shadow-[0_0_10px_rgba(96,165,250,0.8)]" aria-hidden="true" />
+            <span className="absolute top-0 h-0.5 w-8 bg-[hsl(var(--primary))]" aria-hidden="true" />
           )}
-          <Home className="h-5 w-5" />
-          <span className="text-[10px] leading-none">Home</span>
+          <Home className="h-5 w-5" aria-hidden="true" />
+          <span className="text-[11px] font-medium leading-none">Home</span>
         </Link>
 
         {/* Workspace */}
@@ -43,22 +43,22 @@ export function MobileBottomNav() {
           href="/workspace"
           aria-current={pathname === "/workspace" ? "page" : undefined}
           className={cn(
-            "relative flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl transition-all cursor-pointer touch-manipulation",
+            "relative flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-[var(--radius)] transition-colors cursor-pointer touch-manipulation",
             pathname === "/workspace"
-              ? "text-[hsl(var(--primary))] font-semibold bg-[hsl(var(--primary)/0.08)]"
+              ? "text-[hsl(var(--primary))]"
               : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
           )}
           aria-label={`Workspace (${fileCount} files)`}
         >
           {pathname === "/workspace" && (
-            <span className="absolute top-1.5 h-1 w-6 rounded-full bg-[hsl(var(--primary))] shadow-[0_0_10px_rgba(96,165,250,0.8)]" aria-hidden="true" />
+            <span className="absolute top-0 h-0.5 w-8 bg-[hsl(var(--primary))]" aria-hidden="true" />
           )}
           <div className="relative">
-            <FolderKanban className="h-5 w-5" />
+            <FolderKanban className="h-5 w-5" aria-hidden="true" />
             {fileCount > 0 && (
               <span
                 className={cn(
-                  "absolute -right-2.5 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[9px] font-bold shadow-xs tabular-nums font-mono",
+                  "absolute -right-2.5 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[9px] font-bold tabular-nums font-mono",
                   doneCount > 0
                     ? "bg-[hsl(var(--success))] text-[hsl(var(--success-foreground))]"
                     : "bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]"
@@ -68,20 +68,20 @@ export function MobileBottomNav() {
               </span>
             )}
           </div>
-          <span className="text-[10px] leading-none">Workspace</span>
+          <span className="text-[11px] font-medium leading-none">Workspace</span>
         </Link>
 
         {/* Command Center Modal Button */}
         <button
           type="button"
           onClick={() => setCommandCenterOpen(true)}
-          className="flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl text-[hsl(var(--primary))] hover:text-[hsl(var(--foreground))] transition-colors cursor-pointer touch-manipulation"
+          className="flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-[var(--radius)] text-[hsl(var(--foreground))] hover:text-[hsl(var(--primary))] transition-colors cursor-pointer touch-manipulation"
           aria-label="Open Universal Command Center"
         >
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[hsl(var(--primary)/0.15)] text-[hsl(var(--primary))]">
-            <Search className="h-4 w-4" />
+          <div className="flex h-7 w-7 items-center justify-center rounded-[var(--radius-sm)] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]">
+            <Search className="h-4 w-4" aria-hidden="true" />
           </div>
-          <span className="text-[10px] font-bold leading-none">Search</span>
+          <span className="text-[11px] font-medium leading-none">Search</span>
         </button>
 
         {/* All Tools */}
@@ -89,17 +89,17 @@ export function MobileBottomNav() {
           href="/tools"
           aria-current={pathname === "/tools" ? "page" : undefined}
           className={cn(
-            "relative flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl transition-all cursor-pointer touch-manipulation",
+            "relative flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-[var(--radius)] transition-colors cursor-pointer touch-manipulation",
             pathname === "/tools"
-              ? "text-[hsl(var(--primary))] font-semibold bg-[hsl(var(--primary)/0.08)]"
+              ? "text-[hsl(var(--primary))]"
               : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
           )}
         >
           {pathname === "/tools" && (
-            <span className="absolute top-1.5 h-1 w-6 rounded-full bg-[hsl(var(--primary))] shadow-[0_0_10px_rgba(96,165,250,0.8)]" aria-hidden="true" />
+            <span className="absolute top-0 h-0.5 w-8 bg-[hsl(var(--primary))]" aria-hidden="true" />
           )}
-          <LayoutGrid className="h-5 w-5" />
-          <span className="text-[10px] leading-none">Tools</span>
+          <LayoutGrid className="h-5 w-5" aria-hidden="true" />
+          <span className="text-[11px] font-medium leading-none">Tools</span>
         </Link>
 
         {/* History */}
@@ -107,17 +107,17 @@ export function MobileBottomNav() {
           href="/history"
           aria-current={pathname === "/history" ? "page" : undefined}
           className={cn(
-            "relative flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl transition-all cursor-pointer touch-manipulation",
+            "relative flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-[var(--radius)] transition-colors cursor-pointer touch-manipulation",
             pathname === "/history"
-              ? "text-[hsl(var(--primary))] font-semibold bg-[hsl(var(--primary)/0.08)]"
+              ? "text-[hsl(var(--primary))]"
               : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
           )}
         >
           {pathname === "/history" && (
-            <span className="absolute top-1.5 h-1 w-6 rounded-full bg-[hsl(var(--primary))] shadow-[0_0_10px_rgba(96,165,250,0.8)]" aria-hidden="true" />
+            <span className="absolute top-0 h-0.5 w-8 bg-[hsl(var(--primary))]" aria-hidden="true" />
           )}
-          <Clock className="h-5 w-5" />
-          <span className="text-[10px] leading-none">History</span>
+          <Clock className="h-5 w-5" aria-hidden="true" />
+          <span className="text-[11px] font-medium leading-none">History</span>
         </Link>
       </div>
     </nav>

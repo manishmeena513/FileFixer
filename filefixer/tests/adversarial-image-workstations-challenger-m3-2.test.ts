@@ -94,7 +94,7 @@ describe("Adversarial Challenger M3-2: Image Workstations Verification", () => {
         // Verify all interactive buttons inside preset collections have min-h-[44px] or min-h-[48px] or min-h-[52px] or min-h-[54px]
         if (relPath.includes("compress-image")) {
           assert.ok(
-            content.includes('min-h-[44px] rounded-xl border px-2.5 py-2 text-xs font-medium'),
+            content.includes('min-h-[44px] rounded-lg border px-2.5 py-2 text-xs font-medium'),
             "Target size presets in compress-image must have min-h-[44px]"
           );
         }
@@ -110,7 +110,7 @@ describe("Adversarial Challenger M3-2: Image Workstations Verification", () => {
             "Preset sizes in resize-image must have min-h-[52px]"
           );
           assert.ok(
-            content.includes('min-h-[44px] rounded-xl border px-2.5 py-2'),
+            content.includes('min-h-[44px] rounded-lg border px-2.5 py-2'),
             "Aspect presets in resize-image must have min-h-[44px]"
           );
         }
@@ -120,19 +120,19 @@ describe("Adversarial Challenger M3-2: Image Workstations Verification", () => {
             "Format selector buttons in convert-image must have min-h-[48px]"
           );
           assert.ok(
-            content.includes('min-h-[44px] rounded-xl flex items-center justify-center gap-1.5'),
+            content.includes('min-h-[44px] rounded-lg flex items-center justify-center gap-1.5'),
             "Background color swatches in convert-image must have min-h-[44px]"
           );
         }
         if (relPath.includes("crop-image")) {
           assert.ok(
-            content.includes('min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium'),
+            content.includes('min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-medium'),
             "Aspect presets in crop-image must have min-h-[44px]"
           );
         }
         if (relPath.includes("image-studio")) {
           assert.ok(
-            content.includes('min-h-[44px] rounded-xl border text-xs font-medium'),
+            content.includes('min-h-[44px] rounded-lg border text-xs font-medium'),
             "Aspect presets in image-studio must have min-h-[44px]"
           );
           assert.ok(

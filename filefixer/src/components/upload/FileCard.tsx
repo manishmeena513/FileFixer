@@ -26,11 +26,14 @@ export function FileCard({ file, onRemove, showOutput = true }: FileCardProps) {
 
   useEffect(() => {
     if (file.thumbnailUrl || !isImage) return;
+    let revoked = false;
     const url = URL.createObjectURL(file.file);
-    setLocalThumb(url);
+    queueMicrotask(() => {
+      if (!revoked) setLocalThumb(url);
+    });
     return () => {
+      revoked = true;
       URL.revokeObjectURL(url);
-      setLocalThumb(null);
     };
   }, [file.file, file.thumbnailUrl, isImage]);
 
@@ -39,19 +42,19 @@ export function FileCard({ file, onRemove, showOutput = true }: FileCardProps) {
   const statusIcon = {
     idle: null,
     pending: (
-      <Loader2 className="h-4 w-4 animate-spin text-[hsl(var(--muted-foreground))]" />
+      <Loader2 className="h-4 w-4 animate-spin text-[hsl(var(--muted-foreground))]" aria-hidden="true" />
     ),
     processing: (
-      <Loader2 className="h-4 w-4 animate-spin text-[hsl(var(--primary))]" />
+      <Loader2 className="h-4 w-4 animate-spin text-[hsl(var(--primary))]" aria-hidden="true" />
     ),
-    done: <CheckCircle2 className="h-4 w-4 text-[hsl(var(--success))]" />,
-    error: <AlertCircle className="h-4 w-4 text-[hsl(var(--destructive))]" />,
+    done: <CheckCircle2 className="h-4 w-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />,
+    error: <AlertCircle className="h-4 w-4 text-[hsl(var(--destructive))]" aria-hidden="true" />,
   }[file.status];
 
   const statusLabel = {
     idle: null,
     pending: "Queued",
-    processing: "Processing...",
+    processing: "Processing…",
     done: "Ready",
     error: "Failed",
   }[file.status];
@@ -65,36 +68,36 @@ export function FileCard({ file, onRemove, showOutput = true }: FileCardProps) {
   return (
     <div
       className={cn(
-        "animate-scale-in group relative flex items-center gap-3 rounded-2xl border p-3.5 transition-all",
-        "border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-sm shadow-xs",
+        "animate-scale-in group relative flex items-center gap-3 rounded-[var(--radius)] border p-3 transition-colors",
+        "border-[hsl(var(--border))] bg-[hsl(var(--card))]",
         file.status === "processing" &&
-          "border-[hsl(var(--primary)/0.5)] bg-[hsl(var(--primary)/0.03)]",
-        file.status === "done" && "border-[hsl(var(--success)/0.35)]",
+          "border-[hsl(var(--primary)/0.6)] bg-[hsl(var(--primary)/0.04)]",
+        file.status === "done" && "border-emerald-600/35",
         file.status === "error" &&
-          "border-[hsl(var(--destructive)/0.45)] animate-shake"
+          "border-[hsl(var(--destructive)/0.6)] animate-shake"
       )}
     >
-      {/* Thumbnail or icon */}
+      {/* Thumbnail or File Glyph */}
       <div className="shrink-0">
         {thumbSrc && isImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={thumbSrc}
             alt={file.name}
-            className="h-12 w-12 rounded-lg object-cover border border-[hsl(var(--border))]"
+            className="h-11 w-11 rounded-[var(--radius-sm)] object-cover border border-[hsl(var(--border))]"
           />
         ) : (
-          <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[hsl(var(--secondary))]">
+          <div className="flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--secondary))]">
             {isImage ? (
-              <ImageIcon className="h-5 w-5 text-[hsl(var(--primary))]" />
+              <ImageIcon className="h-4 w-4 text-[hsl(var(--primary))]" aria-hidden="true" />
             ) : (
-              <FileText className="h-5 w-5 text-[hsl(var(--muted-foreground))]" />
+              <FileText className="h-4 w-4 text-[hsl(var(--muted-foreground))]" aria-hidden="true" />
             )}
           </div>
         )}
       </div>
 
-      {/* Info */}
+      {/* Metadata */}
       <div className="min-w-0 flex-1">
         <p
           className="truncate text-sm font-medium text-[hsl(var(--foreground))]"
@@ -103,7 +106,7 @@ export function FileCard({ file, onRemove, showOutput = true }: FileCardProps) {
           {file.name}
         </p>
         <div className="mt-1 flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <Badge variant="outline" className="text-[10px] px-1.5 py-0">
+          <Badge variant="outline" className="text-[10px] font-mono px-1.5 py-0">
             {ext}
           </Badge>
           <span className="text-xs text-[hsl(var(--muted-foreground))] font-mono tabular-nums">
@@ -111,19 +114,17 @@ export function FileCard({ file, onRemove, showOutput = true }: FileCardProps) {
           </span>
           {file.width && file.height && (
             <span className="text-xs text-[hsl(var(--muted-foreground))] font-mono tabular-nums">
-              • {file.width}×{file.height}
+              · {file.width}×{file.height}
             </span>
           )}
           {showOutput && file.outputSize !== undefined && file.status === "done" && (
             <>
-              <span className="text-xs text-[hsl(var(--muted-foreground))]">
-                →
-              </span>
-              <span className="text-xs font-semibold text-[hsl(var(--success))] font-mono tabular-nums">
+              <span className="text-xs text-[hsl(var(--muted-foreground))]">→</span>
+              <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 font-mono tabular-nums">
                 {formatBytes(file.outputSize)}
               </span>
               {hasSavings && (
-                <span className="rounded-full bg-[hsl(var(--success)/0.15)] px-1.5 py-0.5 text-[10px] font-bold text-[hsl(var(--success))] font-mono tabular-nums">
+                <span className="rounded-[var(--radius-sm)] bg-emerald-500/12 border border-emerald-600/25 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400 font-mono tabular-nums">
                   -{calcSavings(file.size, file.outputSize)}
                 </span>
               )}
@@ -131,7 +132,6 @@ export function FileCard({ file, onRemove, showOutput = true }: FileCardProps) {
           )}
         </div>
 
-        {/* Error message */}
         {file.status === "error" && file.error && (
           <p className="mt-1 text-xs font-medium text-[hsl(var(--destructive))]">
             {file.error}
@@ -139,7 +139,7 @@ export function FileCard({ file, onRemove, showOutput = true }: FileCardProps) {
         )}
       </div>
 
-      {/* Status + remove (Always visible on mobile touch screens!) */}
+      {/* Status + Remove */}
       <div className="flex shrink-0 items-center gap-1.5">
         {statusIcon && (
           <div className="flex items-center gap-1.5 px-1">
@@ -148,7 +148,7 @@ export function FileCard({ file, onRemove, showOutput = true }: FileCardProps) {
               <span
                 className={cn(
                   "hidden sm:inline text-xs font-medium",
-                  file.status === "done" && "text-[hsl(var(--success))]",
+                  file.status === "done" && "text-emerald-700 dark:text-emerald-400",
                   file.status === "error" && "text-[hsl(var(--destructive))]",
                   (file.status === "processing" ||
                     file.status === "pending") &&
@@ -164,14 +164,13 @@ export function FileCard({ file, onRemove, showOutput = true }: FileCardProps) {
           <button
             type="button"
             onClick={() => onRemove(file.id)}
-            className="flex h-11 w-11 sm:h-9 sm:w-9 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[hsl(var(--muted-foreground))] opacity-100 sm:opacity-70 transition-all hover:bg-[hsl(var(--destructive)/0.1)] hover:text-[hsl(var(--destructive))] sm:group-hover:opacity-100 focus-visible:opacity-100 touch-manipulation cursor-pointer"
+            className="flex h-11 w-11 sm:h-9 sm:w-9 min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--radius)] text-[hsl(var(--muted-foreground))] opacity-100 sm:opacity-75 transition-colors hover:bg-[hsl(var(--destructive)/0.1)] hover:text-[hsl(var(--destructive))] sm:group-hover:opacity-100 focus-visible:opacity-100 touch-manipulation cursor-pointer"
             aria-label={`Remove ${file.name}`}
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         )}
       </div>
     </div>
   );
 }
-

@@ -65,7 +65,7 @@ export function ThemeToggle({ showLabel = false }: { showLabel?: boolean }) {
     if (typeof window !== "undefined") {
       window.setTimeout(() => {
         document.documentElement.classList.remove("theme-transitioning");
-      }, 250);
+      }, 60);
     }
   };
 
@@ -74,21 +74,21 @@ export function ThemeToggle({ showLabel = false }: { showLabel?: boolean }) {
       <Button
         variant="ghost"
         size="icon"
-        className="h-11 w-11 min-h-[44px] min-w-[44px] rounded-xl opacity-50 p-0 flex items-center justify-center cursor-pointer touch-manipulation"
+        className="h-11 w-11 min-h-[44px] min-w-[44px] rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] opacity-60 p-0 flex items-center justify-center cursor-pointer touch-manipulation"
         aria-label="Toggle theme"
       >
-        <Moon className="h-4 w-4" />
+        <Moon className="h-4 w-4" aria-hidden="true" />
       </Button>
     );
   }
 
   const icon =
     theme === "dark" ? (
-      <Moon className="h-4 w-4 text-blue-400 transition-transform duration-300" />
+      <Moon className="h-4 w-4 text-[hsl(var(--primary))]" aria-hidden="true" />
     ) : theme === "light" ? (
-      <Sun className="h-4 w-4 text-amber-500 transition-transform duration-300" />
+      <Sun className="h-4 w-4 text-[hsl(var(--primary))]" aria-hidden="true" />
     ) : (
-      <Laptop className="h-4 w-4 text-[hsl(var(--primary))] transition-transform duration-300" />
+      <Laptop className="h-4 w-4 text-[hsl(var(--foreground))]" aria-hidden="true" />
     );
 
   const label =
@@ -105,8 +105,8 @@ export function ThemeToggle({ showLabel = false }: { showLabel?: boolean }) {
       onClick={cycleTheme}
       className={
         showLabel
-          ? "min-h-[44px] h-11 rounded-xl transition-all hover:bg-[hsl(var(--secondary))] text-[hsl(var(--foreground))] gap-2 px-3.5 flex items-center justify-center cursor-pointer touch-manipulation"
-          : "h-11 w-11 min-h-[44px] min-w-[44px] rounded-xl transition-all hover:bg-[hsl(var(--secondary))] text-[hsl(var(--foreground))] gap-2 p-0 flex items-center justify-center cursor-pointer touch-manipulation"
+          ? "min-h-[44px] h-11 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] hover:bg-[hsl(var(--secondary))] hover:border-[var(--border-strong)] text-[hsl(var(--foreground))] gap-2 px-3.5 flex items-center justify-center cursor-pointer touch-manipulation"
+          : "h-11 w-11 min-h-[44px] min-w-[44px] rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] hover:bg-[hsl(var(--secondary))] hover:border-[var(--border-strong)] text-[hsl(var(--foreground))] p-0 flex items-center justify-center cursor-pointer touch-manipulation"
       }
       title={`Theme: ${label} (Click to switch)`}
       aria-label={`Current theme is ${label}. Click to toggle dark, light, or system theme.`}

@@ -427,26 +427,26 @@ export default function ImageStudioPage() {
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Main Visual Stage (7-8 cols) */}
-          <div className="lg:col-span-7 xl:col-span-8 rounded-3xl border border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-xl p-5 sm:p-6 space-y-4 shadow-xl">
-            <div className="flex flex-wrap items-center justify-between border-b border-[var(--glass-border)] pb-3 text-xs text-[hsl(var(--muted-foreground))] gap-2">
+          <div className="lg:col-span-7 xl:col-span-8 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between border-b border-[hsl(var(--border))] pb-3 text-xs text-[hsl(var(--muted-foreground))] gap-2">
               <span className="font-semibold text-[hsl(var(--foreground))] truncate max-w-xs">
                 {imageFile.name}
               </span>
               <div className="flex items-center gap-3 font-mono tabular-nums">
                 <span>Original: {formatBytes(imageFile.size)}</span>
                 {outputBlob && (
-                  <span className="text-emerald-600 dark:text-emerald-400 font-bold">
+                  <span className="text-emerald-700 dark:text-emerald-400 font-bold">
                     → {formatBytes(outputBlob.size)}
                   </span>
                 )}
                 {outputUrl && (
-                  <div className="flex rounded-xl border border-[var(--glass-border)] p-0.5 bg-[var(--glass-surface-elevated)]">
+                  <div className="flex rounded-lg border border-[hsl(var(--border))] p-0.5 bg-[hsl(var(--secondary))]">
                     <button
                       type="button"
                       onClick={() => setViewMode("stage")}
-                      className={`min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg text-xs font-sans font-medium transition-all flex items-center justify-center ${
+                      className={`min-h-[44px] min-w-[44px] px-3 py-2 rounded-md text-xs font-sans font-semibold transition-colors flex items-center justify-center cursor-pointer ${
                         viewMode === "stage"
-                          ? "bg-[hsl(var(--primary))] text-white shadow-xs"
+                          ? "bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-xs"
                           : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
                       }`}
                     >
@@ -455,9 +455,9 @@ export default function ImageStudioPage() {
                     <button
                       type="button"
                       onClick={() => setViewMode("compare")}
-                      className={`min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg text-xs font-sans font-medium transition-all flex items-center justify-center ${
+                      className={`min-h-[44px] min-w-[44px] px-3 py-2 rounded-md text-xs font-sans font-semibold transition-colors flex items-center justify-center cursor-pointer ${
                         viewMode === "compare"
-                          ? "bg-[hsl(var(--primary))] text-white shadow-xs"
+                          ? "bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-xs"
                           : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
                       }`}
                     >
@@ -469,7 +469,7 @@ export default function ImageStudioPage() {
             </div>
 
             {/* Interactive Stage Viewport */}
-            <div className="flex min-h-[440px] items-center justify-center p-4 bg-black/60 rounded-2xl overflow-hidden relative border border-[var(--glass-border-luminous)] shadow-2xl">
+            <div className="flex min-h-[440px] items-center justify-center p-4 bg-[#0A0A0A] rounded-xl overflow-hidden relative border border-[hsl(var(--border))]">
               {viewMode === "compare" && workingUrl && outputUrl ? (
                 <div className="w-full max-w-xl h-80 sm:h-96">
                   <CompareSlider
@@ -567,9 +567,9 @@ export default function ImageStudioPage() {
           </div>
 
           {/* Controls Sidebar (4-5 cols) */}
-          <div className="lg:col-span-5 xl:col-span-4 rounded-3xl border border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-xl p-5 sm:p-6 space-y-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-[var(--glass-border)] pb-3">
-              <h2 className="text-base font-bold text-[hsl(var(--foreground))] flex items-center gap-2">
+          <div className="lg:col-span-5 xl:col-span-4 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-6">
+            <div className="flex items-center justify-between border-b border-[hsl(var(--border))] pb-3">
+              <h2 className="text-base font-bold font-display tracking-tight text-[hsl(var(--foreground))] flex items-center gap-2">
                 <Sliders className="h-4 w-4 text-[hsl(var(--primary))]" /> Workstation Tools
               </h2>
             </div>
@@ -623,10 +623,10 @@ export default function ImageStudioPage() {
                           key={p.key}
                           type="button"
                           onClick={() => handleAspectPresetSelect(p)}
-                          className={`min-h-[44px] rounded-xl border text-xs font-medium transition-all touch-manipulation tabular-nums ${
+                          className={`min-h-[44px] rounded-lg border text-xs font-medium transition-colors touch-manipulation tabular-nums cursor-pointer ${
                             activePreset === p.key
-                              ? "border-blue-400/50 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25"
-                              : "border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] text-[hsl(var(--foreground))] hover:border-[var(--glass-border-luminous)]"
+                              ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-sm font-semibold"
+                              : "border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))] hover:border-[hsl(var(--foreground)/0.3)] hover:bg-[hsl(var(--secondary)/0.5)]"
                           }`}
                         >
                           {p.label}
@@ -636,7 +636,7 @@ export default function ImageStudioPage() {
                   </div>
                 )}
 
-                <div className="space-y-2 pt-2 border-t border-[var(--glass-border)]">
+                <div className="space-y-2 pt-2 border-t border-[hsl(var(--border))]">
                   <span className="text-xs font-semibold text-[hsl(var(--foreground))]">
                     Orientation &amp; Flips
                   </span>
@@ -686,10 +686,11 @@ export default function ImageStudioPage() {
                 <div className="space-y-3">
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="text-xs font-medium text-[hsl(var(--foreground))]">
+                      <label htmlFor="studio-width-px" className="text-xs font-medium text-[hsl(var(--foreground))]">
                         Width (px)
                       </label>
                       <input
+                        id="studio-width-px"
                         type="number"
                         min={1}
                         max={10000}
@@ -697,14 +698,15 @@ export default function ImageStudioPage() {
                         onChange={(e) =>
                           handleWidthChange(parseInt(e.target.value, 10) || 1)
                         }
-                        className="h-11 w-full mt-1 rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] px-3 text-xs font-mono tabular-nums focus:outline-none focus:border-[var(--glass-border-luminous)] focus:ring-2 focus:ring-[hsl(var(--ring)/0.3)]"
+                        className="h-11 w-full mt-1 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-3 text-xs font-mono tabular-nums focus:outline-none focus:border-[hsl(var(--primary))] focus:ring-2 focus:ring-[hsl(var(--ring)/0.3)]"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-medium text-[hsl(var(--foreground))]">
+                      <label htmlFor="studio-height-px" className="text-xs font-medium text-[hsl(var(--foreground))]">
                         Height (px)
                       </label>
                       <input
+                        id="studio-height-px"
                         type="number"
                         min={1}
                         max={10000}
@@ -712,7 +714,7 @@ export default function ImageStudioPage() {
                         onChange={(e) =>
                           handleHeightChange(parseInt(e.target.value, 10) || 1)
                         }
-                        className="h-11 w-full mt-1 rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] px-3 text-xs font-mono tabular-nums focus:outline-none focus:border-[var(--glass-border-luminous)] focus:ring-2 focus:ring-[hsl(var(--ring)/0.3)]"
+                        className="h-11 w-full mt-1 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-3 text-xs font-mono tabular-nums focus:outline-none focus:border-[hsl(var(--primary))] focus:ring-2 focus:ring-[hsl(var(--ring)/0.3)]"
                       />
                     </div>
                   </div>
@@ -842,9 +844,9 @@ export default function ImageStudioPage() {
                         setSaturation(100);
                         setFilterPreset("none");
                       }}
-                      className="text-[11px] h-7 px-2"
+                      className="text-xs min-h-[44px] px-3 touch-manipulation"
                     >
-                      <ResetIcon className="h-3 w-3 mr-1" /> Reset
+                      <ResetIcon className="h-3.5 w-3.5 mr-1" /> Reset
                     </Button>
                   </div>
 
@@ -854,10 +856,10 @@ export default function ImageStudioPage() {
                         key={fp.key}
                         type="button"
                         onClick={() => setFilterPreset(fp.key)}
-                        className={`min-h-[44px] rounded-xl border text-xs font-medium transition-all touch-manipulation ${
+                        className={`min-h-[44px] rounded-lg border text-xs font-medium transition-colors touch-manipulation cursor-pointer ${
                           filterPreset === fp.key
-                            ? "border-blue-400/50 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25"
-                            : "border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] text-[hsl(var(--foreground))] hover:border-[var(--glass-border-luminous)]"
+                            ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-sm font-semibold"
+                            : "border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))] hover:border-[hsl(var(--foreground)/0.3)] hover:bg-[hsl(var(--secondary)/0.5)]"
                         }`}
                       >
                         {fp.label}
@@ -885,10 +887,10 @@ export default function ImageStudioPage() {
                         onClick={() =>
                           setTargetFormat(f.format as SupportedImageFormat)
                         }
-                        className={`min-h-[44px] rounded-xl border text-xs font-bold transition-all touch-manipulation ${
+                        className={`min-h-[44px] rounded-lg border text-xs font-bold transition-colors touch-manipulation cursor-pointer ${
                           targetFormat === f.format
-                            ? "border-blue-400/50 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25"
-                            : "border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] text-[hsl(var(--foreground))] hover:border-[var(--glass-border-luminous)]"
+                            ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-sm"
+                            : "border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))] hover:border-[hsl(var(--foreground)/0.3)] hover:bg-[hsl(var(--secondary)/0.5)]"
                         }`}
                       >
                         {f.label}
@@ -956,7 +958,7 @@ export default function ImageStudioPage() {
               {outputBlob && (
                 <Button
                   onClick={handleDownloadOutput}
-                  className="w-full min-h-[48px] bg-[hsl(var(--success))] hover:bg-emerald-600 text-[hsl(var(--success-foreground))] font-bold touch-manipulation tabular-nums"
+                  className="w-full min-h-[48px] bg-[hsl(var(--success))] hover:bg-[hsl(var(--success)/0.9)] text-[hsl(var(--success-foreground))] font-bold touch-manipulation tabular-nums"
                 >
                   <Download className="h-4 w-4 mr-2" />
                   Download Finished File ({formatBytes(outputBlob.size)})

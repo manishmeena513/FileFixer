@@ -48,38 +48,40 @@ export default function TermsPage() {
         </p>
       </div>
 
-      <div className="glass-panel-elevated rounded-3xl p-6 sm:p-10 space-y-6 text-sm text-[hsl(var(--muted-foreground))] leading-relaxed shadow-xl">
-        <section className="space-y-2">
-          <h2 className="text-base font-bold text-[hsl(var(--foreground))]">1. Acceptance of Terms</h2>
-          <p>
-            By accessing or using FileFixer, you agree to these Terms of Service. If you do not agree to these terms, please do not use the application.
-          </p>
-        </section>
+      <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6 sm:p-10 text-sm text-[hsl(var(--muted-foreground))] leading-relaxed">
+        <div className="max-w-[65ch] space-y-6 text-pretty">
+          <section className="space-y-2">
+            <h2 className="text-base font-bold text-[hsl(var(--foreground))]">1. Acceptance of Terms</h2>
+            <p>
+              By accessing or using FileFixer, you agree to these Terms of Service. If you do not agree to these terms, please do not use the application.
+            </p>
+          </section>
 
-        <section className="space-y-2">
-          <h2 className="text-base font-bold text-[hsl(var(--foreground))]">2. Client-Side Execution</h2>
-          <p>
-            FileFixer provides browser-based file conversion, compression, and organization utilities. All operations are executed locally on your computing device using browser APIs and WebAssembly. We do not store, copy, or transmit the contents of your files to external servers.
-          </p>
-        </section>
+          <section className="space-y-2">
+            <h2 className="text-base font-bold text-[hsl(var(--foreground))]">2. Client-Side Execution</h2>
+            <p>
+              FileFixer provides browser-based file conversion, compression, and organization utilities. All operations are executed locally on your computing device using browser APIs and WebAssembly. We do not store, copy, or transmit the contents of your files to external servers.
+            </p>
+          </section>
 
-        <section className="space-y-2">
-          <h2 className="text-base font-bold text-[hsl(var(--foreground))]">3. User Responsibility &amp; Backups</h2>
-          <p>
-            While FileFixer strives for maximum reliability, file processing inherently involves transformations. You are encouraged to maintain copies of your original source files prior to processing. FileFixer is provided on an &quot;AS IS&quot; and &quot;AS AVAILABLE&quot; basis without warranties of any kind.
-          </p>
-        </section>
+          <section className="space-y-2">
+            <h2 className="text-base font-bold text-[hsl(var(--foreground))]">3. User Responsibility &amp; Backups</h2>
+            <p>
+              While FileFixer strives for maximum reliability, file processing inherently involves transformations. You are encouraged to maintain copies of your original source files prior to processing. FileFixer is provided on an &quot;AS IS&quot; and &quot;AS AVAILABLE&quot; basis without warranties of any kind.
+            </p>
+          </section>
 
-        <section className="space-y-2">
-          <h2 className="text-base font-bold text-[hsl(var(--foreground))]">4. Privacy Policy</h2>
-          <p>
-            Our handling of data is detailed in our{" "}
-            <Link href="/privacy" className="text-[hsl(var(--primary))] hover:underline font-medium">
-              Privacy Policy
-            </Link>
-            . We do not require accounts, track individual files, or harvest user telemetry.
-          </p>
-        </section>
+          <section className="space-y-2">
+            <h2 className="text-base font-bold text-[hsl(var(--foreground))]">4. Privacy Policy</h2>
+            <p>
+              Our handling of data is detailed in our{" "}
+              <Link href="/privacy" className="text-[hsl(var(--primary))] hover:underline font-medium">
+                Privacy Policy
+              </Link>
+              . We do not require accounts, track individual files, or collect unnecessary user telemetry.
+            </p>
+          </section>
+        </div>
       </div>
 
       {/* Navigation Links */}

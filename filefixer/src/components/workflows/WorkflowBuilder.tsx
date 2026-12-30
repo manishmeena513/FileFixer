@@ -341,8 +341,8 @@ export function WorkflowBuilder() {
     >
       <div className="space-y-8 animate-fade-in">
         {/* Starter Presets Bar */}
-        <div className="rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card)/0.6)] p-4 sm:p-5 space-y-3">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[hsl(var(--primary))] flex items-center gap-1.5">
+        <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4 sm:p-5 space-y-3">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[hsl(var(--primary))] flex items-center gap-1.5">
             <Sparkles className="h-3.5 w-3.5" /> Starter Workflows
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
@@ -351,12 +351,12 @@ export function WorkflowBuilder() {
                 key={p.name}
                 type="button"
                 onClick={() => setSteps(p.steps)}
-                className="p-3.5 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-left hover:border-[hsl(var(--primary))] transition-all group min-h-[44px]"
+                className="p-3.5 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] text-left hover:border-[hsl(var(--primary))] transition-colors group min-h-[44px] cursor-pointer"
               >
                 <p className="text-xs font-bold text-[hsl(var(--foreground))] group-hover:text-[hsl(var(--primary))]">
                   {p.name}
                 </p>
-                <p className="text-[10px] text-[hsl(var(--muted-foreground))] mt-1 line-clamp-2">
+                <p className="text-[11px] text-[hsl(var(--muted-foreground))] mt-1 line-clamp-2">
                   {p.description}
                 </p>
               </button>
@@ -365,10 +365,10 @@ export function WorkflowBuilder() {
         </div>
 
         {/* Workflow Chain Stage */}
-        <div className="rounded-3xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6 sm:p-8 space-y-6">
-          <div className="flex items-center justify-between border-b border-[hsl(var(--border))] pb-4">
+        <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6 sm:p-8 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[hsl(var(--border))] pb-4">
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold text-[hsl(var(--foreground))]">
+              <h2 className="text-base font-bold font-display tracking-tight text-[hsl(var(--foreground))]">
                 Pipeline Steps (<span className="tabular-nums font-mono">{steps.length}</span>)
               </h2>
               <Badge variant="outline" className="text-xs font-mono">
@@ -395,14 +395,14 @@ export function WorkflowBuilder() {
               return (
                 <div
                   key={step.id}
-                  className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl border transition-all ${
+                  className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl border transition-colors ${
                     isCurrent
                       ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary)/0.08)] ring-2 ring-[hsl(var(--primary)/0.3)]"
-                      : "border-[hsl(var(--border))] bg-[hsl(var(--background)/0.5)]"
+                      : "border-[hsl(var(--border))] bg-[hsl(var(--background))]"
                   }`}
                 >
                   <div className="flex items-center gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[hsl(var(--primary)/0.12)] font-mono text-xs font-bold text-[hsl(var(--primary))] tabular-nums">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--primary)/0.12)] font-mono text-xs font-bold text-[hsl(var(--primary))] tabular-nums">
                       0{idx + 1}
                     </div>
                     <div>
@@ -505,7 +505,7 @@ export function WorkflowBuilder() {
         </div>
 
         {/* Target Files & Execution Box */}
-        <div className="rounded-3xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6 sm:p-8 space-y-6">
+        <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6 sm:p-8 space-y-6">
           <input
             ref={fileInputRef}
             type="file"
@@ -553,7 +553,7 @@ export function WorkflowBuilder() {
 
           {/* Execution Summary / Progress */}
           {isExecuting && (
-            <div className="rounded-2xl border border-[hsl(var(--primary)/0.3)] bg-[hsl(var(--primary)/0.08)] p-4 space-y-2 text-center animate-fade-in">
+            <div className="rounded-xl border border-[hsl(var(--primary)/0.3)] bg-[hsl(var(--primary)/0.08)] p-4 space-y-2 text-center animate-fade-in">
               <div className="flex items-center justify-center gap-2 text-sm font-bold text-[hsl(var(--primary))]">
                 <Loader2 className="h-4 w-4 animate-spin" />
                 Processing File{" "}
@@ -574,8 +574,8 @@ export function WorkflowBuilder() {
 
           {/* Finished Delivery Card */}
           {completedResults.length > 0 && !isExecuting && (
-            <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 space-y-4 animate-scale-in">
-              <div className="flex items-center justify-between">
+            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5 space-y-4 animate-scale-in">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="h-5 w-5 text-emerald-700 dark:text-emerald-400" />
                   <span className="text-sm font-bold text-[hsl(var(--foreground))]">
@@ -595,7 +595,7 @@ export function WorkflowBuilder() {
                   );
                   triggerSupportPrompt();
                 }}
-                className="w-full min-h-[48px] bg-[hsl(var(--success))] hover:bg-emerald-600 text-white font-semibold"
+                className="w-full min-h-[48px] bg-[hsl(var(--success))] hover:bg-[hsl(var(--success)/0.9)] text-[hsl(var(--success-foreground))] font-semibold"
               >
                 <Archive className="h-4 w-4 mr-2" /> Download Output ZIP
               </Button>

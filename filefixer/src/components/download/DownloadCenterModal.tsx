@@ -29,14 +29,12 @@ export function DownloadCenterModal() {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
-  // Manage focus, Tab trapping, Escape dismissal & body scroll lock
   useEffect(() => {
     if (isDownloadCenterOpen) {
       previousFocusRef.current = document.activeElement as HTMLElement | null;
       const originalOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
 
-      // Initial focus on close button
       closeButtonRef.current?.focus();
       const timerId = setTimeout(() => {
         closeButtonRef.current?.focus();
@@ -49,7 +47,6 @@ export function DownloadCenterModal() {
           return;
         }
 
-        // Tab Focus Trap Loop
         if (e.key === "Tab" && modalContainerRef.current) {
           const focusable = modalContainerRef.current.querySelectorAll<HTMLElement>(
             'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -118,17 +115,19 @@ export function DownloadCenterModal() {
     >
       <div
         ref={modalContainerRef}
-        className="w-full max-w-xl overflow-hidden rounded-3xl border border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.7),0_0_35px_rgba(59,130,246,0.15)] animate-scale-in flex flex-col max-h-[85vh]"
+        className="w-full max-w-xl overflow-hidden rounded-[var(--radius-lg)] border border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] shadow-[var(--glass-shadow-elevated)] animate-scale-in flex flex-col max-h-[85vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[var(--glass-border)] bg-[var(--glass-surface)]/80 backdrop-blur-sm px-6 py-4">
+        <div className="flex items-center justify-between border-b border-[var(--glass-border)] bg-[var(--glass-surface)] px-5 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[hsl(var(--primary)/0.12)] text-[hsl(var(--primary))]">
-              <Download className="h-5 w-5" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius)] bg-[hsl(var(--primary)/0.14)] text-[hsl(var(--primary))]">
+              <Download className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-lg font-bold">Session Download Center</h2>
+              <h2 className="font-display text-lg font-bold text-[hsl(var(--foreground))]">
+                Session Download Center
+              </h2>
               <p className="text-xs text-[hsl(var(--muted-foreground))]">
                 <span className="tabular-nums font-mono">{validFiles.length}</span> delivered files ready in browser memory
               </p>
@@ -138,33 +137,35 @@ export function DownloadCenterModal() {
             ref={closeButtonRef}
             type="button"
             onClick={() => setDownloadCenterOpen(false)}
-            className="flex h-11 w-11 sm:h-9 sm:w-9 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--secondary))] hover:text-[hsl(var(--foreground))] transition-colors touch-manipulation cursor-pointer"
+            className="flex h-11 w-11 sm:h-9 sm:w-9 min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--radius)] text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--secondary))] hover:text-[hsl(var(--foreground))] transition-colors touch-manipulation cursor-pointer"
             aria-label="Close download center"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Aggregate Stats Summary */}
+        {/* Aggregate Stats */}
         {validFiles.length > 0 && (
-          <div className="grid grid-cols-3 gap-2 border-b border-[var(--glass-border)] bg-[var(--glass-surface)]/60 p-4 text-center tabular-nums font-mono">
+          <div className="grid grid-cols-3 gap-2 border-b border-[var(--glass-border)] bg-[var(--glass-surface)] p-4 text-center tabular-nums font-mono">
             <div className="space-y-0.5">
               <span className="text-[10px] uppercase font-semibold text-[hsl(var(--muted-foreground))] font-sans">
                 Total Original
               </span>
-              <p className="text-xs font-bold tabular-nums font-mono">{formatBytes(totalOriginalSize)}</p>
+              <p className="text-xs font-bold tabular-nums font-mono text-[hsl(var(--foreground))]">
+                {formatBytes(totalOriginalSize)}
+              </p>
             </div>
             <div className="space-y-0.5 border-x border-[var(--glass-border)]">
-              <span className="text-[10px] uppercase font-semibold text-emerald-400 font-sans">
+              <span className="text-[10px] uppercase font-semibold text-emerald-700 dark:text-emerald-400 font-sans">
                 Final Size
               </span>
-              <p className="text-xs font-bold text-emerald-400 tabular-nums font-mono">
+              <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400 tabular-nums font-mono">
                 {formatBytes(totalOutputSize)}
               </p>
             </div>
             <div className="space-y-0.5">
               <span className="text-[10px] uppercase font-semibold text-[hsl(var(--primary))] font-sans">
-                Bandwidth Saved
+                Saved
               </span>
               <p className="text-xs font-bold text-[hsl(var(--primary))] tabular-nums font-mono">
                 {formatBytes(totalSaved)} ({totalSavedPct.toFixed(0)}%)
@@ -177,17 +178,17 @@ export function DownloadCenterModal() {
         <div className="flex-1 overflow-y-auto p-4 space-y-2">
           {validFiles.length === 0 ? (
             <div className="py-12 text-center space-y-3">
-              <FileCheck className="h-10 w-10 mx-auto text-[hsl(var(--muted-foreground)/0.4)]" />
-              <p className="text-sm font-semibold">No downloaded files yet</p>
+              <FileCheck className="h-10 w-10 mx-auto text-[hsl(var(--muted-foreground))]" aria-hidden="true" />
+              <p className="text-sm font-semibold text-[hsl(var(--foreground))]">No delivered files yet</p>
               <p className="text-xs text-[hsl(var(--muted-foreground))] max-w-xs mx-auto">
-                Process images or PDFs in any FileFixer tool or the Central Workspace to see your delivery history here.
+                Process images or PDFs in any tool or the File Workspace to manage ready downloads here.
               </p>
             </div>
           ) : (
             validFiles.map((file) => (
               <div
                 key={file.id}
-                className="flex items-center justify-between gap-3 p-3 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface)]/60 hover:border-[var(--glass-border-luminous)] transition-colors"
+                className="flex items-center justify-between gap-3 p-3 rounded-[var(--radius)] border border-[var(--glass-border)] bg-[var(--glass-surface)] hover:border-[var(--glass-border-luminous)] transition-colors"
               >
                 <div className="min-w-0">
                   <p className="text-xs font-semibold truncate text-[hsl(var(--foreground))]">
@@ -196,12 +197,12 @@ export function DownloadCenterModal() {
                   <div className="flex items-center gap-2 text-[11px] text-[hsl(var(--muted-foreground))] mt-0.5 tabular-nums font-mono">
                     <span className="tabular-nums font-mono">{formatBytes(file.outputSize)}</span>
                     {file.originalSize > file.outputSize && (
-                      <span className="text-emerald-500 font-medium tabular-nums font-mono">
+                      <span className="text-emerald-700 dark:text-emerald-400 font-medium tabular-nums font-mono">
                         from {formatBytes(file.originalSize)}
                       </span>
                     )}
-                    <span className="text-emerald-500 flex items-center gap-1 font-sans">
-                      <CheckCircle2 className="h-3 w-3" /> Ready
+                    <span className="text-emerald-700 dark:text-emerald-400 flex items-center gap-1 font-sans">
+                      <CheckCircle2 className="h-3 w-3" aria-hidden="true" /> Ready
                     </span>
                   </div>
                 </div>
@@ -214,19 +215,20 @@ export function DownloadCenterModal() {
                         triggerDownload(file.blob!, file.fileName);
                         setLatestDeliveredFile(file);
                       }}
-                      className="flex h-11 w-11 sm:h-9 sm:w-9 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-[hsl(var(--primary)/0.12)] text-[hsl(var(--primary))] hover:bg-[hsl(var(--primary))] hover:text-[hsl(var(--primary-foreground))] transition-colors touch-manipulation cursor-pointer"
+                      className="flex h-11 w-11 sm:h-9 sm:w-9 min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--radius)] bg-[hsl(var(--primary)/0.14)] text-[hsl(var(--primary))] hover:bg-[hsl(var(--primary))] hover:text-[hsl(var(--primary-foreground))] transition-colors touch-manipulation cursor-pointer"
                       title="Download file"
+                      aria-label={`Download ${file.fileName}`}
                     >
-                      <Download className="h-4 w-4" />
+                      <Download className="h-4 w-4" aria-hidden="true" />
                     </button>
                   )}
                   <button
                     type="button"
                     onClick={() => removeDownload(file.id)}
-                    className="flex h-11 w-11 sm:h-9 sm:w-9 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--secondary))] hover:text-[hsl(var(--foreground))] transition-colors touch-manipulation cursor-pointer"
+                    className="flex h-11 w-11 sm:h-9 sm:w-9 min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--radius)] text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--secondary))] hover:text-[hsl(var(--foreground))] transition-colors touch-manipulation cursor-pointer"
                     aria-label="Remove from list"
                   >
-                    <X className="h-4 w-4" />
+                    <X className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -234,14 +236,14 @@ export function DownloadCenterModal() {
           )}
         </div>
 
-        {/* Footer Actions */}
+        {/* Footer */}
         {validFiles.length > 0 && (
-          <div className="border-t border-[var(--glass-border)] p-4 bg-[var(--glass-surface)]/80 backdrop-blur-sm flex items-center gap-3">
+          <div className="border-t border-[var(--glass-border)] p-4 bg-[var(--glass-surface)] flex items-center gap-3">
             <Button
               onClick={handleDownloadAllZip}
               className="flex-1 min-h-[44px]"
             >
-              <Archive className="h-4 w-4" />
+              <Archive className="h-4 w-4" aria-hidden="true" />
               Download All as ZIP ({validFiles.length})
             </Button>
             <Button
@@ -249,7 +251,7 @@ export function DownloadCenterModal() {
               onClick={clearDownloads}
               className="min-h-[44px] text-[hsl(var(--destructive))] hover:bg-[hsl(var(--destructive)/0.1)]"
             >
-              <Trash2 className="h-4 w-4" />
+              <Trash2 className="h-4 w-4" aria-hidden="true" />
               Clear
             </Button>
           </div>

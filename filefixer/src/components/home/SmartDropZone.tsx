@@ -38,10 +38,11 @@ export function SmartDropZone() {
     <div className="relative">
       <DropZone
         onFiles={handleDroppedFiles}
-        label="Drop files here or tap to select"
-        sublabel="Smart auto-detection — images, PDFs, and documents routed instantly"
+        label="Drop images or PDFs into the workshop"
+        sublabel="Files load straight into browser memory — select one or multiple to match compatible tools."
         formats={["JPG", "PNG", "WEBP", "PDF", "SVG"]}
-        className="py-8 sm:py-12 shadow-2xl border-2 border-dashed hover:border-[hsl(var(--primary))] transition-all"
+        browseHref="/tools"
+        className="py-10 sm:py-14"
       />
     </div>
   );

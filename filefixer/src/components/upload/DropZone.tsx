@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useCallback, useRef, useState } from "react";
-import { Upload, FolderOpen, Sparkles } from "lucide-react";
+import React, { useCallback, useId, useRef, useState } from "react";
+import Link from "next/link";
+import { Upload, FolderOpen, AlertCircle, LayoutGrid } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -17,6 +18,26 @@ interface DropZoneProps {
   description?: string;
   disabled?: boolean;
   formats?: string[];
+  browseHref?: string;
+  browseLabel?: string;
+}
+
+function matchesAccept(file: File, acceptList: string[]): boolean {
+  if (acceptList.length === 0) return true;
+  const mime = (file.type || "").toLowerCase();
+  const ext = `.${(file.name.split(".").pop() || "").toLowerCase()}`;
+
+  return acceptList.some((rule) => {
+    const r = rule.toLowerCase().trim();
+    if (r === "*/*") return true;
+    if (r.endsWith("/*")) {
+      return mime.startsWith(r.slice(0, -1));
+    }
+    if (r.startsWith(".")) {
+      return ext === r;
+    }
+    return mime === r;
+  });
 }
 
 export function DropZone({
@@ -26,24 +47,62 @@ export function DropZone({
   multiple = true,
   className,
   label,
-  title = "Drop files here or tap to select",
+  title = "Drop files here or select from your device",
   sublabel,
-  description = "Processed 100% locally in your browser — never uploaded",
+  description = "Processed locally in browser memory — never uploaded to remote servers",
   disabled = false,
   formats,
+  browseHref,
+  browseLabel = "Browse Tools",
 }: DropZoneProps) {
+  const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [invalidMessage, setInvalidMessage] = useState<string | null>(null);
 
   const displayTitle = label || title;
-  const displayDescription = sublabel || description;
+  const displayDescription = sublabel ?? description;
+
+  const acceptList: string[] = Array.isArray(accept)
+    ? accept
+    : accept
+    ? Object.keys(accept)
+    : [];
+  const acceptStr = acceptList.length > 0 ? acceptList.join(",") : undefined;
 
   const emitFiles = useCallback(
-    (files: File[]) => {
-      if (onFiles) onFiles(files);
-      else if (onFilesSelected) onFilesSelected(files);
+    (incoming: File[]) => {
+      if (incoming.length === 0) return;
+
+      const selected = multiple ? incoming : [incoming[0]];
+      const rejected =
+        acceptList.length > 0
+          ? selected.filter((f) => !matchesAccept(f, acceptList))
+          : [];
+      const accepted =
+        acceptList.length > 0
+          ? selected.filter((f) => matchesAccept(f, acceptList))
+          : selected;
+
+      if (accepted.length === 0) {
+        setInvalidMessage(
+          `Unsupported file format (${selected[0]?.name}). Please choose a supported file type.`
+        );
+        return;
+      }
+
+      if (rejected.length > 0) {
+        setInvalidMessage(
+          `Skipped ${rejected.length} unsupported file${rejected.length === 1 ? "" : "s"}. Loaded ${accepted.length} valid file${accepted.length === 1 ? "" : "s"}.`
+        );
+      } else {
+        setInvalidMessage(null);
+      }
+
+      if (onFiles) onFiles(accepted);
+      else if (onFilesSelected) onFilesSelected(accepted);
     },
-    [onFiles, onFilesSelected]
+    [onFiles, onFilesSelected, acceptList, multiple]
   );
 
   const handleDrop = useCallback(
@@ -79,12 +138,13 @@ export function DropZone({
     [emitFiles]
   );
 
-  const acceptList: string[] = Array.isArray(accept)
-    ? accept
-    : accept
-    ? Object.keys(accept)
-    : [];
-  const acceptStr = acceptList.length > 0 ? acceptList.join(",") : undefined;
+  const handleRegionKeyDown = (e: React.KeyboardEvent) => {
+    if (disabled) return;
+    if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      inputRef.current?.click();
+    }
+  };
 
   const displayFormats =
     formats ??
@@ -105,77 +165,110 @@ export function DropZone({
       onDrop={handleDrop}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
+      onKeyDown={handleRegionKeyDown}
+      tabIndex={disabled ? -1 : 0}
+      role="region"
+      aria-label={displayTitle}
       className={cn(
-        "drop-zone-idle animate-pulse-glow relative flex flex-col items-center justify-center gap-4 rounded-3xl border-2 border-dashed p-6 sm:p-10 text-center",
+        "drop-zone-idle relative flex flex-col items-center justify-center gap-4 rounded-[var(--radius-lg)] border-2 border-dashed p-6 sm:p-8 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))]",
         isDragging && "drop-zone-active",
+        invalidMessage && "border-[hsl(var(--destructive)/0.7)]",
         disabled && "opacity-50 cursor-not-allowed",
         className
       )}
     >
       <input
         ref={inputRef}
+        id={inputId}
         type="file"
         multiple={multiple}
         accept={acceptStr}
         onChange={handleFileInput}
         disabled={disabled}
         className="sr-only"
-        id="dropzone-input"
-        aria-label="Upload files"
+        aria-label="Select files from device"
       />
 
-      {/* Center Icon */}
+      {/* Corner Calibration Marks */}
+      <span className="pointer-events-none absolute top-2.5 left-2.5 h-2.5 w-2.5 border-t-2 border-l-2 border-[hsl(var(--primary)/0.65)]" aria-hidden="true" />
+      <span className="pointer-events-none absolute top-2.5 right-2.5 h-2.5 w-2.5 border-t-2 border-r-2 border-[hsl(var(--primary)/0.65)]" aria-hidden="true" />
+      <span className="pointer-events-none absolute bottom-2.5 left-2.5 h-2.5 w-2.5 border-b-2 border-l-2 border-[hsl(var(--primary)/0.65)]" aria-hidden="true" />
+      <span className="pointer-events-none absolute bottom-2.5 right-2.5 h-2.5 w-2.5 border-b-2 border-r-2 border-[hsl(var(--primary)/0.65)]" aria-hidden="true" />
+
+      {/* Center Tray Icon */}
       <div
         className={cn(
-          "flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl border transition-all duration-200",
+          "flex h-12 w-12 items-center justify-center rounded-[var(--radius)] border transition-colors",
           isDragging
-            ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary)/0.25)] text-[hsl(var(--primary))] scale-110 shadow-[0_0_25px_rgba(96,165,250,0.4)]"
-            : "border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] text-[hsl(var(--primary))] shadow-sm"
+            ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]"
+            : "border-[hsl(var(--border))] bg-[hsl(var(--secondary))] text-[hsl(var(--primary))]"
         )}
       >
-        {isDragging ? (
-          <Sparkles className="h-7 w-7 sm:h-8 sm:w-8 animate-pulse text-[hsl(var(--primary))]" />
-        ) : (
-          <Upload className="h-7 w-7 sm:h-8 sm:w-8" />
+        <Upload className="h-5 w-5" aria-hidden="true" />
+      </div>
+
+      {/* Prompts */}
+      <div className="space-y-1 max-w-md">
+        <p className="font-display text-base sm:text-lg font-semibold text-[hsl(var(--foreground))]">
+          {isDragging ? "Release to load into workshop" : displayTitle}
+        </p>
+        {displayDescription && (
+          <p className="text-xs sm:text-sm text-[hsl(var(--muted-foreground))] leading-relaxed">
+            {displayDescription}
+          </p>
         )}
       </div>
 
-      {/* Headings */}
-      <div className="space-y-1.5 max-w-md">
-        <p className="text-base sm:text-lg font-bold text-[hsl(var(--foreground))]">
-          {isDragging ? "DROP FILES TO START" : displayTitle}
-        </p>
-        <p className="text-xs sm:text-sm text-[hsl(var(--muted-foreground))] leading-relaxed">
-          {displayDescription}
-        </p>
-      </div>
+      {/* Invalid state inline feedback */}
+      {invalidMessage && (
+        <div
+          role="alert"
+          className="flex items-center gap-2 rounded-[var(--radius)] border border-[hsl(var(--destructive)/0.45)] bg-[hsl(var(--destructive)/0.08)] px-3 py-2 text-xs font-medium text-[hsl(var(--destructive))] max-w-md"
+        >
+          <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{invalidMessage}</span>
+        </div>
+      )}
 
-      {/* Button & Formats */}
-      <div className="flex flex-col sm:flex-row items-center gap-3 pt-1">
+      {/* Primary Action Buttons */}
+      <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
         <Button
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={disabled}
           size="md"
-          className="min-h-[44px] px-6 text-sm font-semibold shadow-md bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 text-white hover:brightness-110 border border-blue-400/30"
+          className="min-h-[44px] px-5 font-semibold"
         >
-          <FolderOpen className="h-4 w-4 mr-2" />
-          Select Files
+          <FolderOpen className="h-4 w-4" aria-hidden="true" />
+          <span>{multiple ? "Select Files" : "Select File"}</span>
         </Button>
 
-        {displayFormats.length > 0 && (
-          <div className="flex flex-wrap items-center justify-center gap-1.5">
-            {displayFormats.slice(0, 5).map((fmt) => (
-              <span
-                key={fmt}
-                className="rounded-md border border-[var(--glass-border)] bg-[var(--glass-surface)] px-2 py-0.5 text-[10px] font-mono font-medium text-[hsl(var(--muted-foreground))]"
-              >
-                {fmt}
-              </span>
-            ))}
-          </div>
+        {browseHref && (
+          <Link href={browseHref}>
+            <Button variant="outline" size="md" className="min-h-[44px] font-medium">
+              <LayoutGrid className="h-4 w-4 text-[hsl(var(--muted-foreground))]" aria-hidden="true" />
+              <span>{browseLabel}</span>
+            </Button>
+          </Link>
         )}
       </div>
+
+      {/* Supported Formats & Memory Disclosure */}
+      {displayFormats.length > 0 && (
+        <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1 border-t border-[hsl(var(--border))] w-full max-w-md pt-3">
+          {displayFormats.slice(0, 6).map((fmt) => (
+            <span
+              key={fmt}
+              className="rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] px-1.5 py-0.5 text-xs font-mono font-medium text-[hsl(var(--secondary-foreground))]"
+            >
+              {fmt}
+            </span>
+          ))}
+          <span className="text-xs font-mono text-[hsl(var(--muted-foreground))] ml-1">
+            · Browser RAM · Up to device memory
+          </span>
+        </div>
+      )}
     </div>
   );
 }

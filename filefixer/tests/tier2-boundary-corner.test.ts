@@ -34,9 +34,9 @@ describe("Tier 2: Boundary & Corner Cases (R1 - R5)", () => {
     });
 
     it("TC-T2-R1-2: Dark and light theme semantic border and input tokens exist", () => {
-      assert.ok(cssContent.includes("--border: 214 32% 91%"), "Light border missing");
-      assert.ok(cssContent.includes("--border: 217 33% 18%"), "Dark border missing");
-      assert.ok(cssContent.includes("--input: 217 33% 18%"), "Dark input missing");
+      assert.ok(cssContent.includes("--border: 42 17% 85%"), "Light border missing");
+      assert.ok(cssContent.includes("--border: 20 6% 15%"), "Dark border missing");
+      assert.ok(cssContent.includes("--input: 20 6% 17%"), "Dark input missing");
     });
 
     it("TC-T2-R1-3: Switch and Slider components provide accessible focus and touch boundaries", () => {
@@ -48,8 +48,8 @@ describe("Tier 2: Boundary & Corner Cases (R1 - R5)", () => {
       assert.ok(switchContent.includes("focus-visible:ring-2"), "Switch missing focus ring");
     });
 
-    it("TC-T2-R1-4: Radius token is defined with modern rounded scale", () => {
-      assert.ok(cssContent.includes("--radius: 0.75rem"), "Base radius token missing or altered");
+    it("TC-T2-R1-4: Radius token is defined with calibrated workshop scale", () => {
+      assert.ok(cssContent.includes("--radius: 0.5rem"), "Base radius token missing or altered");
     });
 
     it("TC-T2-R1-5: Command palette handles empty query and extra whitespace", () => {

@@ -238,8 +238,8 @@ export default function CompressImagePage() {
             />
           ) : (
             <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-[var(--glass-border)] pb-3">
-                <span className="text-sm font-semibold text-[hsl(var(--foreground))] tabular-nums">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[hsl(var(--border))] pb-3">
+                <span className="text-sm font-semibold text-[hsl(var(--foreground))] font-mono tabular-nums">
                   {imageFiles.length} Image{imageFiles.length > 1 ? "s" : ""} Selected
                 </span>
                 <div className="flex gap-2">
@@ -300,10 +300,10 @@ export default function CompressImagePage() {
                       key={cf.id}
                       type="button"
                       onClick={() => setSelectedCompareId(cf.id)}
-                      className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-medium border transition-all touch-manipulation tabular-nums ${
+                      className={`min-h-[44px] px-3 py-2 rounded-lg text-xs font-medium border transition-colors touch-manipulation tabular-nums cursor-pointer ${
                         activeFile?.id === cf.id
-                          ? "border-blue-400/50 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25"
-                          : "border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] text-[hsl(var(--foreground))] hover:border-[var(--glass-border-luminous)]"
+                          ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-sm font-semibold"
+                          : "border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--foreground))] hover:border-[hsl(var(--foreground)/0.3)] hover:bg-[hsl(var(--secondary)/0.5)]"
                       }`}
                     >
                       <span className="truncate max-w-[140px] inline-block align-middle">
@@ -314,7 +314,7 @@ export default function CompressImagePage() {
                 </div>
               )}
 
-              <div className="h-72 sm:h-80 w-full rounded-2xl border border-[var(--glass-border-luminous)] bg-black/50 backdrop-blur-md overflow-hidden shadow-2xl">
+              <div className="h-72 sm:h-80 w-full rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.45)] overflow-hidden">
                 <CompareSlider
                   originalUrl={originalPreviewUrl}
                   outputUrl={optimizedPreviewUrl}
@@ -327,8 +327,8 @@ export default function CompressImagePage() {
 
         {/* Right column: Controls & Results */}
         <div className="space-y-6">
-          <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-xl p-5 sm:p-6 space-y-6 shadow-xl">
-            <h2 className="text-base font-bold text-[hsl(var(--foreground))]">
+          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-6">
+            <h2 className="text-base font-bold font-display tracking-tight text-[hsl(var(--foreground))]">
               Compression Settings
             </h2>
 
@@ -356,8 +356,8 @@ export default function CompressImagePage() {
                 <p className="text-xs text-[hsl(var(--muted-foreground))] leading-relaxed">
                   Automatically calculates optimal balance between maximum file size reduction and high visual clarity.
                 </p>
-                <div className="rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] p-3 text-xs text-[hsl(var(--muted-foreground))]">
-                  ✓ Recommended for web upload & general sharing
+                <div className="rounded-lg bg-[hsl(var(--secondary)/0.55)] p-3 text-xs text-[hsl(var(--foreground))]">
+                  Recommended for web upload &amp; general sharing
                 </div>
               </TabsContent>
 
@@ -378,10 +378,10 @@ export default function CompressImagePage() {
                       key={preset.label}
                       type="button"
                       onClick={() => setTargetSizeMB(preset.value)}
-                      className={`min-h-[44px] rounded-xl border px-2.5 py-2 text-xs font-medium transition-all touch-manipulation tabular-nums ${
+                      className={`min-h-[44px] rounded-lg border px-2.5 py-2 text-xs font-medium transition-colors touch-manipulation tabular-nums font-mono cursor-pointer ${
                         targetSizeMB === preset.value
-                          ? "border-blue-400/50 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25"
-                          : "border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] text-[hsl(var(--foreground))] hover:border-[var(--glass-border-luminous)]"
+                          ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-sm font-semibold"
+                          : "border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))] hover:border-[hsl(var(--foreground)/0.3)] hover:bg-[hsl(var(--secondary)/0.5)]"
                       }`}
                     >
                       {preset.label}
@@ -389,12 +389,13 @@ export default function CompressImagePage() {
                   ))}
                 </div>
 
-                <div className="pt-2 border-t border-[var(--glass-border)]">
-                  <label className="block text-xs font-medium text-[hsl(var(--foreground))] mb-1.5">
+                <div className="pt-3 border-t border-[hsl(var(--border))]">
+                  <label htmlFor="compress-custom-target-mb" className="block text-xs font-medium text-[hsl(var(--foreground))] mb-1.5">
                     Custom Target (MB)
                   </label>
                   <div className="flex items-center gap-2">
                     <input
+                      id="compress-custom-target-mb"
                       type="number"
                       min={0.05}
                       max={50}
@@ -404,7 +405,7 @@ export default function CompressImagePage() {
                         const val = parseFloat(e.target.value);
                         if (!isNaN(val) && val > 0) setTargetSizeMB(val);
                       }}
-                      className="h-11 w-full rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] px-3 text-xs font-mono font-medium tabular-nums focus:outline-none focus:border-[var(--glass-border-luminous)] focus:ring-2 focus:ring-[hsl(var(--ring)/0.3)]"
+                      className="h-11 w-full rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-3 text-xs font-mono font-medium tabular-nums focus:outline-none focus:border-[hsl(var(--primary))] focus:ring-2 focus:ring-[hsl(var(--ring)/0.3)]"
                     />
                     <span className="text-xs font-mono font-medium text-[hsl(var(--muted-foreground))]">
                       MB
@@ -429,7 +430,7 @@ export default function CompressImagePage() {
                   max={100}
                   step={5}
                 />
-                <div className="flex justify-between text-[10px] text-[hsl(var(--muted-foreground))] tabular-nums">
+                <div className="flex justify-between text-[11px] font-mono text-[hsl(var(--muted-foreground))] tabular-nums">
                   <span>Smaller File (10%)</span>
                   <span>Highest Quality (100%)</span>
                 </div>
@@ -484,7 +485,7 @@ export default function CompressImagePage() {
               <Button
                 variant="default"
                 size="lg"
-                className="w-full min-h-[48px] bg-[hsl(var(--success))] hover:bg-emerald-600 text-[hsl(var(--success-foreground))] font-semibold touch-manipulation"
+                className="w-full min-h-[48px] bg-[hsl(var(--success))] hover:bg-[hsl(var(--success)/0.9)] text-[hsl(var(--success-foreground))] font-semibold touch-manipulation"
                 onClick={() => handleDownloadSingle(activeFile.id)}
               >
                 <Download className="h-4 w-4" />
@@ -495,12 +496,12 @@ export default function CompressImagePage() {
 
           {/* Batch download if multiple files */}
           {imageFiles.length > 1 && anyCompleted && (
-            <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-xl p-5 space-y-4 shadow-xl">
+            <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 space-y-4">
               <div className="flex items-center justify-between text-sm">
                 <span className="font-semibold text-[hsl(var(--foreground))]">
                   Batch Results
                 </span>
-                <span className="text-xs text-[hsl(var(--success))] font-medium tabular-nums">
+                <span className="text-xs text-emerald-700 dark:text-emerald-400 font-mono font-medium tabular-nums">
                   {imageFiles.filter((f) => f.status === "done").length} of{" "}
                   {imageFiles.length} ready
                 </span>
@@ -508,7 +509,7 @@ export default function CompressImagePage() {
               <Button
                 variant="default"
                 size="lg"
-                className="w-full min-h-[48px] bg-[hsl(var(--success))] hover:bg-emerald-600 text-[hsl(var(--success-foreground))] font-semibold touch-manipulation"
+                className="w-full min-h-[48px] bg-[hsl(var(--success))] hover:bg-[hsl(var(--success)/0.9)] text-[hsl(var(--success-foreground))] font-semibold touch-manipulation"
                 onClick={handleDownloadAllZip}
               >
                 <Archive className="h-4 w-4" />

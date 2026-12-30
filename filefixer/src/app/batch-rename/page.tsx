@@ -359,8 +359,8 @@ export default function BatchRenamePage() {
               </div>
 
               {/* DESKTOP TABLE VIEW (md and up) */}
-              <div className="hidden md:block glass-panel rounded-xl overflow-hidden shadow-lg">
-                <div className="grid grid-cols-12 gap-2 border-b border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.5)] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
+              <div className="hidden md:block rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] overflow-hidden">
+                <div className="grid grid-cols-12 gap-2 border-b border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.5)] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
                   <div className="col-span-5">Original Filename</div>
                   <div className="col-span-5">Renamed Output</div>
                   <div className="col-span-2 text-right">Action</div>
@@ -377,7 +377,7 @@ export default function BatchRenamePage() {
                         <p className="truncate text-[hsl(var(--foreground))]" title={item.original}>
                           {item.original}
                         </p>
-                        <p className="text-[10px] text-[hsl(var(--muted-foreground))] tabular-nums font-mono">
+                        <p className="text-xs text-[hsl(var(--muted-foreground))] tabular-nums font-mono">
                           {formatBytes(item.file.size)}
                         </p>
                       </div>
@@ -396,13 +396,13 @@ export default function BatchRenamePage() {
                             {item.renamed}
                           </p>
                           {!item.valid && (
-                            <Badge variant="destructive" className="text-[9px] shrink-0">
+                            <Badge variant="destructive" className="text-xs shrink-0">
                               Invalid
                             </Badge>
                           )}
                         </div>
                         {item.error && (
-                          <p className="text-[10px] text-[hsl(var(--destructive))] truncate">
+                          <p className="text-xs text-[hsl(var(--destructive))] truncate">
                             {item.error}
                           </p>
                         )}
@@ -440,10 +440,10 @@ export default function BatchRenamePage() {
                 {previews.map((item, idx) => (
                   <div
                     key={`${item.original}-${idx}`}
-                    className="glass-panel rounded-xl p-3.5 space-y-2.5 shadow-md"
+                    className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-3.5 space-y-2.5"
                   >
                     <div className="space-y-1 min-w-0">
-                      <div className="flex items-center justify-between text-[10px] font-mono text-[hsl(var(--muted-foreground))]">
+                      <div className="flex items-center justify-between text-xs font-mono text-[hsl(var(--muted-foreground))]">
                         <span>Original</span>
                         <span>{formatBytes(item.file.size)}</span>
                       </div>
@@ -453,10 +453,10 @@ export default function BatchRenamePage() {
                     </div>
 
                     <div className="space-y-1 min-w-0 pt-2 border-t border-[hsl(var(--border))]">
-                      <div className="flex items-center justify-between text-[10px] font-mono text-[hsl(var(--primary))]">
+                      <div className="flex items-center justify-between text-xs font-mono text-[hsl(var(--primary))]">
                         <span>Renamed</span>
                         {!item.valid && (
-                          <Badge variant="destructive" className="text-[9px]">
+                          <Badge variant="destructive" className="text-xs">
                             Invalid
                           </Badge>
                         )}
@@ -472,7 +472,7 @@ export default function BatchRenamePage() {
                         {item.renamed}
                       </p>
                       {item.error && (
-                        <p className="text-[10px] text-[hsl(var(--destructive))] truncate">
+                        <p className="text-xs text-[hsl(var(--destructive))] truncate">
                           {item.error}
                         </p>
                       )}
@@ -507,10 +507,9 @@ export default function BatchRenamePage() {
 
         {/* Right: Comprehensive Rule Engine Controls */}
         <div className="space-y-6">
-          <div className="glass-panel-elevated rounded-2xl p-5 sm:p-6 space-y-5 shadow-xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-[hsl(var(--primary)/0.08)] rounded-full blur-2xl pointer-events-none" />
+          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-[hsl(var(--foreground))]">
+              <h2 className="text-base font-bold font-display tracking-tight text-[hsl(var(--foreground))]">
                 Rename Rules
               </h2>
               <span className="text-xs text-[hsl(var(--muted-foreground))] font-mono tabular-nums">
@@ -519,14 +518,14 @@ export default function BatchRenamePage() {
             </div>
 
             {/* Mode Tabs */}
-            <div className="grid grid-cols-4 gap-1 rounded-xl glass-panel p-1 border border-[hsl(var(--border))]">
+            <div className="grid grid-cols-4 gap-1 rounded-lg bg-[hsl(var(--secondary))] p-1 border border-[hsl(var(--border))]">
               <button
                 type="button"
                 onClick={() => {
                   setActiveTab("template");
                   setUseTemplate(true);
                 }}
-                className={`rounded-lg py-2 text-xs font-semibold min-h-[44px] touch-manipulation transition-colors ${
+                className={`rounded-md py-2 text-xs font-semibold min-h-[44px] touch-manipulation transition-colors cursor-pointer ${
                   activeTab === "template"
                     ? "bg-[hsl(var(--card))] text-[hsl(var(--foreground))] shadow-sm"
                     : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
@@ -540,7 +539,7 @@ export default function BatchRenamePage() {
                   setActiveTab("rules");
                   setUseTemplate(false);
                 }}
-                className={`rounded-lg py-2 text-xs font-semibold min-h-[44px] touch-manipulation transition-colors ${
+                className={`rounded-md py-2 text-xs font-semibold min-h-[44px] touch-manipulation transition-colors cursor-pointer ${
                   activeTab === "rules"
                     ? "bg-[hsl(var(--card))] text-[hsl(var(--foreground))] shadow-sm"
                     : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
@@ -551,7 +550,7 @@ export default function BatchRenamePage() {
               <button
                 type="button"
                 onClick={() => setActiveTab("findReplace")}
-                className={`rounded-lg py-2 text-xs font-semibold min-h-[44px] touch-manipulation transition-colors ${
+                className={`rounded-md py-2 text-xs font-semibold min-h-[44px] touch-manipulation transition-colors cursor-pointer ${
                   activeTab === "findReplace"
                     ? "bg-[hsl(var(--card))] text-[hsl(var(--foreground))] shadow-sm"
                     : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
@@ -562,7 +561,7 @@ export default function BatchRenamePage() {
               <button
                 type="button"
                 onClick={() => setActiveTab("regex")}
-                className={`rounded-lg py-2 text-xs font-semibold min-h-[44px] touch-manipulation transition-colors ${
+                className={`rounded-md py-2 text-xs font-semibold min-h-[44px] touch-manipulation transition-colors cursor-pointer ${
                   activeTab === "regex"
                     ? "bg-[hsl(var(--card))] text-[hsl(var(--foreground))] shadow-sm"
                     : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
@@ -597,7 +596,7 @@ export default function BatchRenamePage() {
                         <span className="text-xs font-mono font-bold text-[hsl(var(--foreground))]">
                           {p.label}
                         </span>
-                        <span className="text-[10px] text-[hsl(var(--muted-foreground))] truncate max-w-full">
+                        <span className="text-xs text-[hsl(var(--muted-foreground))] truncate max-w-full">
                           {p.hint}
                         </span>
                       </button>
@@ -617,9 +616,9 @@ export default function BatchRenamePage() {
                       setUseTemplate(true);
                     }}
                     placeholder="e.g. Asset_### or Photo_YYYYMMDD_##"
-                    className="w-full rounded-md glass-input px-3 py-2 text-sm font-mono text-[hsl(var(--foreground))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--ring))] min-h-[44px] touch-manipulation"
+                    className="w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] focus:outline-none focus:border-[hsl(var(--primary))] px-3 py-2 text-sm font-mono text-[hsl(var(--foreground))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--ring))] min-h-[44px] touch-manipulation"
                   />
-                  <p className="text-[11px] text-[hsl(var(--muted-foreground))]">
+                  <p className="text-xs text-[hsl(var(--muted-foreground))]">
                     <code className="text-[hsl(var(--primary))] font-mono">###</code> = zero-padded count;{" "}
                     <code className="text-[hsl(var(--primary))] font-mono">YYYYMMDD</code> = date;{" "}
                     <code className="text-[hsl(var(--primary))] font-mono">{"{orig}"}</code> = original base.
@@ -636,7 +635,7 @@ export default function BatchRenamePage() {
                       min={0}
                       value={startIndex}
                       onChange={(e) => setStartIndex(parseInt(e.target.value, 10) || 0)}
-                      className="w-full rounded-md glass-input px-3 py-2 text-sm font-mono min-h-[44px] touch-manipulation tabular-nums"
+                      className="w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] focus:outline-none focus:border-[hsl(var(--primary))] px-3 py-2 text-sm font-mono min-h-[44px] touch-manipulation tabular-nums"
                     />
                   </div>
                   <div className="space-y-1">
@@ -649,7 +648,7 @@ export default function BatchRenamePage() {
                       max={8}
                       value={padding}
                       onChange={(e) => setPadding(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                      className="w-full rounded-md glass-input px-3 py-2 text-sm font-mono min-h-[44px] touch-manipulation tabular-nums"
+                      className="w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] focus:outline-none focus:border-[hsl(var(--primary))] px-3 py-2 text-sm font-mono min-h-[44px] touch-manipulation tabular-nums"
                     />
                   </div>
                 </div>
@@ -668,7 +667,7 @@ export default function BatchRenamePage() {
                     value={prefix}
                     onChange={(e) => setPrefix(e.target.value)}
                     placeholder="e.g. 2026_Project_"
-                    className="w-full rounded-md glass-input px-3 py-2 text-xs font-mono min-h-[44px] touch-manipulation"
+                    className="w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] focus:outline-none focus:border-[hsl(var(--primary))] px-3 py-2 text-xs font-mono min-h-[44px] touch-manipulation"
                   />
                 </div>
 
@@ -681,7 +680,7 @@ export default function BatchRenamePage() {
                     value={suffix}
                     onChange={(e) => setSuffix(e.target.value)}
                     placeholder="e.g. _reviewed"
-                    className="w-full rounded-md glass-input px-3 py-2 text-xs font-mono min-h-[44px] touch-manipulation"
+                    className="w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] focus:outline-none focus:border-[hsl(var(--primary))] px-3 py-2 text-xs font-mono min-h-[44px] touch-manipulation"
                   />
                 </div>
 
@@ -700,7 +699,7 @@ export default function BatchRenamePage() {
                     <div className="space-y-3 pl-1">
                       <div className="grid grid-cols-2 gap-2">
                         <div>
-                          <label className="text-[11px] text-[hsl(var(--muted-foreground))]">
+                          <label className="text-xs text-[hsl(var(--muted-foreground))]">
                             Start Number
                           </label>
                           <input
@@ -708,11 +707,11 @@ export default function BatchRenamePage() {
                             min={0}
                             value={startIndex}
                             onChange={(e) => setStartIndex(parseInt(e.target.value, 10) || 0)}
-                            className="w-full rounded-md glass-input px-2.5 py-1.5 text-xs font-mono min-h-[44px] touch-manipulation tabular-nums"
+                            className="w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] focus:outline-none focus:border-[hsl(var(--primary))] px-2.5 py-1.5 text-xs font-mono min-h-[44px] touch-manipulation tabular-nums"
                           />
                         </div>
                         <div>
-                          <label className="text-[11px] text-[hsl(var(--muted-foreground))]">
+                          <label className="text-xs text-[hsl(var(--muted-foreground))]">
                             Zero Padding
                           </label>
                           <input
@@ -721,13 +720,13 @@ export default function BatchRenamePage() {
                             max={6}
                             value={padding}
                             onChange={(e) => setPadding(parseInt(e.target.value, 10) || 1)}
-                            className="w-full rounded-md glass-input px-2.5 py-1.5 text-xs font-mono min-h-[44px] touch-manipulation tabular-nums"
+                            className="w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] focus:outline-none focus:border-[hsl(var(--primary))] px-2.5 py-1.5 text-xs font-mono min-h-[44px] touch-manipulation tabular-nums"
                           />
                         </div>
                       </div>
 
                       <div className="space-y-1">
-                        <label className="text-[11px] text-[hsl(var(--muted-foreground))]">
+                        <label className="text-xs text-[hsl(var(--muted-foreground))]">
                           Number Placement
                         </label>
                         <div className="grid grid-cols-3 gap-1">
@@ -765,7 +764,7 @@ export default function BatchRenamePage() {
                     value={findText}
                     onChange={(e) => setFindText(e.target.value)}
                     placeholder="Text to search for..."
-                    className="w-full rounded-md glass-input px-3 py-2 text-xs font-mono min-h-[44px] touch-manipulation"
+                    className="w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] focus:outline-none focus:border-[hsl(var(--primary))] px-3 py-2 text-xs font-mono min-h-[44px] touch-manipulation"
                   />
                 </div>
 
@@ -778,7 +777,7 @@ export default function BatchRenamePage() {
                     value={replaceText}
                     onChange={(e) => setReplaceText(e.target.value)}
                     placeholder="Replacement text..."
-                    className="w-full rounded-md glass-input px-3 py-2 text-xs font-mono min-h-[44px] touch-manipulation"
+                    className="w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] focus:outline-none focus:border-[hsl(var(--primary))] px-3 py-2 text-xs font-mono min-h-[44px] touch-manipulation"
                   />
                 </div>
 
@@ -810,7 +809,7 @@ export default function BatchRenamePage() {
                     value={regexPattern}
                     onChange={(e) => setRegexPattern(e.target.value)}
                     placeholder="e.g. ^IMG_\d+ or \s+"
-                    className="w-full rounded-md glass-input px-3 py-2 text-xs font-mono min-h-[44px] touch-manipulation"
+                    className="w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] focus:outline-none focus:border-[hsl(var(--primary))] px-3 py-2 text-xs font-mono min-h-[44px] touch-manipulation"
                   />
                 </div>
 
@@ -823,7 +822,7 @@ export default function BatchRenamePage() {
                     value={regexReplacement}
                     onChange={(e) => setRegexReplacement(e.target.value)}
                     placeholder="e.g. photo or _"
-                    className="w-full rounded-md glass-input px-3 py-2 text-xs font-mono min-h-[44px] touch-manipulation"
+                    className="w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] focus:outline-none focus:border-[hsl(var(--primary))] px-3 py-2 text-xs font-mono min-h-[44px] touch-manipulation"
                   />
                 </div>
 
@@ -836,7 +835,7 @@ export default function BatchRenamePage() {
                     value={regexFlags}
                     onChange={(e) => setRegexFlags(e.target.value)}
                     placeholder="e.g. g, i, or gi"
-                    className="w-full rounded-md glass-input px-3 py-2 text-xs font-mono min-h-[44px] touch-manipulation"
+                    className="w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] focus:outline-none focus:border-[hsl(var(--primary))] px-3 py-2 text-xs font-mono min-h-[44px] touch-manipulation"
                   />
                 </div>
               </div>
@@ -860,7 +859,7 @@ export default function BatchRenamePage() {
                     }`}
                   >
                     <div className="text-xs">{c.label}</div>
-                    <div className="text-[10px] text-[hsl(var(--muted-foreground))] truncate font-mono">
+                    <div className="text-xs text-[hsl(var(--muted-foreground))] truncate font-mono">
                       {c.example}
                     </div>
                   </button>
@@ -897,7 +896,7 @@ export default function BatchRenamePage() {
                 size="lg"
                 disabled={files.length === 0}
                 onClick={handleDownloadZip}
-                className="w-full min-h-[48px] touch-manipulation bg-[hsl(var(--success))] hover:bg-emerald-600 text-white font-semibold"
+                className="w-full min-h-[48px] touch-manipulation bg-[hsl(var(--success))] hover:bg-[hsl(var(--success)/0.9)] text-[hsl(var(--success-foreground))] font-semibold"
               >
                 <Archive className="h-4 w-4 mr-2" />
                 Download All Renamed (ZIP)

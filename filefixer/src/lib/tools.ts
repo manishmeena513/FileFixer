@@ -59,7 +59,7 @@ export const TOOLS: ToolItem[] = [
     categoryKey: "utilities",
     categoryLabel: "File Utilities",
     icon: FolderKanban,
-    badge: "3.0 Signature",
+    badge: "Signature",
     featureIndicator: "Multi-file workstation",
     formats: ["Images", "PDF"],
     supportedFormats: ["Images", "PDF"],

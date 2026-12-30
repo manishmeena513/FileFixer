@@ -3,9 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import {
-  Workflow,
   ArrowRight,
-  Sparkles,
   Camera,
   ShoppingBag,
   FileText,
@@ -13,95 +11,86 @@ import {
   ShieldAlert,
   Hash,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getFormatBadgeClasses } from "@/components/tools/ToolCard";
 import { cn } from "@/lib/utils";
 
-interface WorkflowCardDef {
+interface WorkflowDef {
   id: string;
   category: string;
-  badge: string;
   icon: React.ElementType;
   title: string;
   description: string;
   steps: string[];
   formats: string[];
-  statTag: string;
   route: string;
 }
 
-const WORKFLOWS: WorkflowCardDef[] = [
+const WORKFLOWS: WorkflowDef[] = [
   {
     id: "passport-prep",
     category: "Images",
-    badge: "Signature",
     icon: Camera,
-    title: "Passport & ID Application Prep",
-    description: "Frame standard proportions, resize to exact dimensions, and compress under strict government portal file limits (<200KB).",
-    steps: ["Crop 1:1 / 35×45mm", "Resize 600×600", "Smart Compress <200KB", "Strip EXIF"],
+    title: "Prepare a passport or portal photo",
+    description:
+      "Crop exact proportions, scale dimensions cleanly, strip camera metadata, and compress under strict KB portal limits.",
+    steps: ["Crop Aspect", "Resize px", "Smart <200KB", "Strip EXIF"],
     formats: ["JPG", "PNG"],
-    statTag: "Target <200 KB • Zero Upload",
     route: "/crop-image",
   },
   {
     id: "ecommerce-webp",
     category: "Batch",
-    badge: "High Savings",
     icon: ShoppingBag,
-    title: "E-Commerce Web Asset Optimization",
-    description: "Convert bulk high-res product photos to modern WebP, scale to catalog dimensions, and compress for sub-second page loads.",
-    steps: ["Bulk Resize", "Convert to WebP", "High Compression", "ZIP Download"],
+    title: "Optimize a collection of product images",
+    description:
+      "Resize catalog photography together, convert to lightweight WebP, compress quality, and package into one ZIP archive.",
+    steps: ["Bulk Resize", "Convert WebP", "Compress", "ZIP Export"],
     formats: ["JPG", "PNG", "WebP"],
-    statTag: "Avg -72% size • ZIP Export",
     route: "/batch",
   },
   {
     id: "doc-merge-sign",
     category: "PDF",
-    badge: "Document Hub",
     icon: FileText,
-    title: "Official Document Merge & Sign",
-    description: "Combine scattered scan pages, addenda, and cover sheets into a clean, numbered PDF, reorder pages, and optimize file size.",
-    steps: ["Merge PDFs", "Thumbnail Reorder & Rotate", "Compact PDF Streams"],
+    title: "Combine and reorder PDF documents",
+    description:
+      "Merge multi-part contracts, rotate scanned attachments upright, delete cover clutter, and compact output streams.",
+    steps: ["Merge PDFs", "Reorder & Rotate", "Compact Streams"],
     formats: ["PDF"],
-    statTag: "Multi-PDF • 100% In-Memory",
     route: "/pdf-merge",
   },
   {
     id: "receipts-to-pdf",
     category: "PDF",
-    badge: "Accounting",
     icon: Receipt,
-    title: "Receipts & Expense Scans to PDF",
-    description: "Assemble phone camera snapshots or receipts into a clean, paginated, ready-to-share A4/Letter PDF document.",
-    steps: ["Upload Photos", "Auto-Orient & Sort", "A4 / Letter Margins", "Export PDF"],
+    title: "Compile scans & receipts into an A4 PDF",
+    description:
+      "Arrange photo receipts or camera scans in reading order and export a clean paginated PDF formatted for A4 or Letter.",
+    steps: ["Select Scans", "Order Queue", "A4 Fit", "Export PDF"],
     formats: ["JPG", "PNG"],
-    statTag: "A4 / Letter Presets • Instant Export",
     route: "/images-to-pdf",
   },
   {
     id: "privacy-sanitizer",
-    category: "Security",
-    badge: "Zero Leak",
+    category: "Privacy",
     icon: ShieldAlert,
-    title: "Privacy Sanitizer & Metadata Scrub",
-    description: "Inspect hidden EXIF camera tags, remove embedded GPS home coordinates, and wipe PDF author metadata before sharing online.",
-    steps: ["Inspect Headers", "Strip GPS & Serial No", "Download Clean File"],
+    title: "Audit and scrub hidden metadata",
+    description:
+      "Inspect embedded EXIF camera tags, GPS coordinates, and PDF author dictionaries, then export a sanitized file.",
+    steps: ["Inspect Headers", "Scrub GPS/EXIF", "Clean Export"],
     formats: ["JPG", "PNG", "PDF"],
-    statTag: "0 B Leaked • Sanitized",
     route: "/privacy-cleaner",
   },
   {
     id: "bulk-resequence",
     category: "Batch",
-    badge: "Organization",
     icon: Hash,
-    title: "Bulk Photo Re-Sequence & Rename",
-    description: "Standardize chaotic camera filenames into clean, numbered sequences with custom naming templates and live preview.",
-    steps: ["Queue Files", "Template Pattern", "Live Preview", "ZIP Export"],
+    title: "Standardize filenames in bulk",
+    description:
+      "Apply numbered templates, prefixes, or pattern replacements across dozens of files with live collision-safe preview.",
+    steps: ["Queue Files", "Apply Pattern", "Preview", "Download ZIP"],
     formats: ["All files"],
-    statTag: "Live Preview • Zero Collision",
     route: "/batch-rename",
   },
 ];
@@ -109,84 +98,55 @@ const WORKFLOWS: WorkflowCardDef[] = [
 export function PopularWorkflows() {
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-[hsl(var(--primary)/0.3)] bg-[hsl(var(--primary)/0.08)] px-3 py-1 text-xs font-semibold text-[hsl(var(--primary))] mb-3">
-          <Workflow className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>CURATED WORKFLOWS</span>
+      <div className="mb-6 pb-4 border-b border-[hsl(var(--border))] flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[hsl(var(--foreground))]">
+            Common Local Workflows
+          </h2>
+          <p className="mt-1 text-sm text-[hsl(var(--muted-foreground))]">
+            Real multi-step sequences backed directly by FileFixer engines.
+          </p>
         </div>
-        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl text-[hsl(var(--foreground))]">
-          Popular Workflows
-        </h2>
-        <p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">
-          Proven multi-tool pipelines designed to accomplish complex file tasks in a single local session.
-        </p>
+        <Link
+          href="/workflows"
+          className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-[hsl(var(--primary))] hover:underline touch-manipulation"
+        >
+          <span>Open Custom Workflow Builder</span>
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
       </div>
 
-      {/* Workflows Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {WORKFLOWS.map((wf) => {
+      {/* 2-Column Structured Ledger Strips */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {WORKFLOWS.map((wf, idx) => {
           const Icon = wf.icon;
           return (
             <div
               key={wf.id}
-              className="flex flex-col justify-between rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-md p-5 sm:p-6 shadow-lg hover:border-[var(--glass-border-luminous)] hover:shadow-[0_12px_36px_rgba(59,130,246,0.18)] transition-all duration-300"
+              className="flex flex-col justify-between gap-4 rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 hover:border-[var(--border-strong)] transition-colors"
             >
-              <div className="space-y-4">
-                {/* Top: Icon + Category + Badge */}
-                <div className="flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] text-[hsl(var(--primary))] shadow-sm">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+              <div className="space-y-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] text-[hsl(var(--primary))]">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="font-mono text-xs uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
+                        0{idx + 1} · {wf.category}
+                      </span>
+                      <h3 className="font-display text-base font-semibold text-[hsl(var(--foreground))] leading-snug">
+                        {wf.title}
+                      </h3>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <Badge variant="outline" className="text-[10px] font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))] border-[var(--glass-border)]">
-                      {wf.category}
-                    </Badge>
-                    <Badge variant="secondary" className="border border-[hsl(var(--primary)/0.3)] bg-[hsl(var(--primary)/0.1)] text-[10px] font-medium text-[hsl(var(--primary))]">
-                      {wf.badge}
-                    </Badge>
-                  </div>
-                </div>
 
-                {/* Title & Description */}
-                <div>
-                  <h3 className="text-base sm:text-lg font-bold text-[hsl(var(--foreground))]">
-                    {wf.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs text-[hsl(var(--muted-foreground))] leading-relaxed line-clamp-2">
-                    {wf.description}
-                  </p>
-                </div>
-
-                {/* Pipeline Flow Steps */}
-                <div className="rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] p-3 shadow-xs">
-                  <p className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))] mb-2">
-                    Pipeline Steps
-                  </p>
-                  <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                    {wf.steps.map((step, idx) => (
-                      <React.Fragment key={step}>
-                        <span className="rounded-md border border-[var(--glass-border)] bg-[var(--glass-surface)] px-2 py-0.5 font-medium text-[hsl(var(--foreground))] text-[10px]">
-                          {step}
-                        </span>
-                        {idx < wf.steps.length - 1 && (
-                          <span className="text-[hsl(var(--muted-foreground))] font-bold text-[10px]">
-                            →
-                          </span>
-                        )}
-                      </React.Fragment>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Format Pills & Stat Tag */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                  <div className="flex flex-wrap items-center gap-1">
+                  <div className="flex flex-wrap gap-1 shrink-0">
                     {wf.formats.map((fmt) => (
                       <span
                         key={fmt}
                         className={cn(
-                          "inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-mono font-medium",
+                          "inline-flex items-center rounded-[var(--radius-sm)] border px-1.5 py-0.5 text-xs font-mono font-medium",
                           getFormatBadgeClasses(fmt)
                         )}
                       >
@@ -194,21 +154,38 @@ export function PopularWorkflows() {
                       </span>
                     ))}
                   </div>
-                  <span className="text-[10px] font-mono text-[hsl(var(--muted-foreground))] font-medium">
-                    {wf.statTag}
-                  </span>
+                </div>
+
+                <p className="text-xs sm:text-sm text-[hsl(var(--muted-foreground))] leading-relaxed">
+                  {wf.description}
+                </p>
+
+                {/* Sequential Rail */}
+                <div className="flex flex-wrap items-center gap-1.5 pt-1 font-mono text-xs">
+                  {wf.steps.map((step, stepIdx) => (
+                    <React.Fragment key={step}>
+                      <span className="rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] px-2 py-0.5 text-[hsl(var(--foreground))]">
+                        {step}
+                      </span>
+                      {stepIdx < wf.steps.length - 1 && (
+                        <span className="text-[hsl(var(--muted-foreground))]" aria-hidden="true">
+                          →
+                        </span>
+                      )}
+                    </React.Fragment>
+                  ))}
                 </div>
               </div>
 
-              {/* Card Footer: Launch Button */}
-              <div className="mt-5 pt-4 border-t border-[var(--glass-border)]">
-                <Link href={wf.route} className="block">
+              <div className="pt-3 border-t border-[hsl(var(--border))] flex items-center justify-end">
+                <Link href={wf.route} className="w-full sm:w-auto">
                   <Button
                     variant="outline"
-                    className="w-full min-h-[44px] justify-between font-semibold text-xs border-[hsl(var(--border))] hover:border-[hsl(var(--primary))] hover:text-[hsl(var(--primary))] cursor-pointer touch-manipulation"
+                    size="sm"
+                    className="w-full sm:w-auto min-h-[44px] justify-between sm:justify-center px-4 text-xs font-semibold hover:border-[hsl(var(--primary))] hover:text-[hsl(var(--primary))] touch-manipulation"
                   >
-                    <span>Launch Workflow</span>
-                    <ArrowRight className="h-3.5 w-3.5 ml-1.5" aria-hidden="true" />
+                    <span>Open Workflow</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Button>
                 </Link>
               </div>

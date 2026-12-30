@@ -331,16 +331,16 @@ export default function BatchHubPage() {
             <div className="space-y-5">
               {/* Stats Bar */}
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
-                <div className="glass-panel rounded-xl p-3 text-center">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
+                <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-3 text-center">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
                     Files
                   </span>
                   <p className="text-lg sm:text-xl font-bold text-[hsl(var(--foreground))] mt-0.5 tabular-nums font-mono">
                     {files.length}
                   </p>
                 </div>
-                <div className="glass-panel rounded-xl p-3 text-center">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
+                <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-3 text-center">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
                     Done / Failed
                   </span>
                   <p className="text-lg sm:text-xl font-bold mt-0.5 tabular-nums font-mono">
@@ -359,24 +359,24 @@ export default function BatchHubPage() {
                     </span>
                   </p>
                 </div>
-                <div className="glass-panel rounded-xl p-3 text-center">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
+                <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-3 text-center">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
                     Before
                   </span>
                   <p className="text-base sm:text-lg font-bold text-[hsl(var(--foreground))] mt-0.5 truncate tabular-nums font-mono">
                     {formatBytes(totalOriginal)}
                   </p>
                 </div>
-                <div className="glass-panel rounded-xl p-3 text-center">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
+                <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-3 text-center">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
                     After
                   </span>
                   <p className="text-base sm:text-lg font-bold text-emerald-700 dark:text-emerald-400 mt-0.5 truncate tabular-nums font-mono">
                     {completedCount > 0 ? formatBytes(totalOutput) : "—"}
                   </p>
                 </div>
-                <div className="col-span-2 sm:col-span-1 rounded-xl border border-emerald-500/25 bg-emerald-500/5 dark:bg-emerald-950/20 backdrop-blur-sm p-3 text-center">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                <div className="col-span-2 sm:col-span-1 rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3 text-center">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                     Space Saved
                   </span>
                   <p className="text-base sm:text-lg font-bold text-emerald-700 dark:text-emerald-400 mt-0.5 tabular-nums font-mono">
@@ -389,7 +389,7 @@ export default function BatchHubPage() {
 
               {/* Live Progress Bar */}
               {(isProcessing || definedResults.length > 0) && (
-                <div className="glass-panel rounded-xl p-4 space-y-2">
+                <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4 space-y-2">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-[hsl(var(--foreground))]">
                       {isProcessing
@@ -422,7 +422,7 @@ export default function BatchHubPage() {
                       variant="secondary"
                       size="sm"
                       onClick={handleRetryFailed}
-                      className="min-h-[44px] touch-manipulation text-amber-600 dark:text-amber-400 border border-amber-500/30"
+                      className="min-h-[44px] touch-manipulation text-amber-700 dark:text-amber-400 border border-amber-500/30"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                       Retry Failed ({failedCount})
@@ -456,8 +456,8 @@ export default function BatchHubPage() {
               </div>
 
               {/* DESKTOP TABLE VIEW (md and up) */}
-              <div className="hidden md:block glass-panel rounded-xl overflow-hidden shadow-lg">
-                <div className="grid grid-cols-12 gap-3 border-b border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.5)] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
+              <div className="hidden md:block rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] overflow-hidden">
+                <div className="grid grid-cols-12 gap-3 border-b border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.5)] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
                   <div className="col-span-5">Original File</div>
                   <div className="col-span-4">Pipeline Output</div>
                   <div className="col-span-3 text-right">Status & Action</div>
@@ -478,7 +478,7 @@ export default function BatchHubPage() {
                           >
                             {f.name}
                           </p>
-                          <p className="text-[11px] text-[hsl(var(--muted-foreground))] tabular-nums font-mono">
+                          <p className="text-xs text-[hsl(var(--muted-foreground))] tabular-nums font-mono">
                             {formatBytes(f.size)}
                           </p>
                         </div>
@@ -492,12 +492,12 @@ export default function BatchHubPage() {
                               >
                                 {res.outputName}
                               </p>
-                              <div className="flex items-center gap-1.5 text-[11px]">
+                              <div className="flex items-center gap-1.5 text-xs">
                                 <span className="text-emerald-700 dark:text-emerald-400 font-semibold tabular-nums font-mono">
                                   {formatBytes(res.outputSize)}
                                 </span>
                                 {res.outputSize < f.size && (
-                                  <span className="rounded bg-emerald-500/15 px-1.5 py-0.2 text-[10px] font-bold text-emerald-700 dark:text-emerald-400 tabular-nums font-mono">
+                                  <span className="rounded bg-emerald-500/15 px-1.5 py-0.2 text-xs font-bold text-emerald-700 dark:text-emerald-400 tabular-nums font-mono">
                                     -{calcSavings(f.size, res.outputSize)}
                                   </span>
                                 )}
@@ -559,7 +559,7 @@ export default function BatchHubPage() {
                   return (
                     <div
                       key={`${f.name}-${idx}-mobile`}
-                      className="glass-panel rounded-xl p-3.5 space-y-2.5"
+                      className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-3.5 space-y-2.5"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0 flex-1">
@@ -627,9 +627,8 @@ export default function BatchHubPage() {
 
         {/* Right: Pipeline Settings & Batch Download Actions */}
         <div className="space-y-6">
-          <div className="glass-panel-elevated rounded-2xl p-5 sm:p-6 space-y-5 shadow-xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-[hsl(var(--primary)/0.08)] rounded-full blur-2xl pointer-events-none" />
-            <h2 className="text-base font-bold text-[hsl(var(--foreground))]">
+          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-5">
+            <h2 className="text-base font-bold font-display tracking-tight text-[hsl(var(--foreground))]">
               Multi-Stage Pipeline
             </h2>
 
@@ -647,29 +646,31 @@ export default function BatchHubPage() {
               {resizeEnabled && (
                 <div className="grid grid-cols-2 gap-2 pt-1">
                   <div>
-                    <label className="text-[10px] text-[hsl(var(--muted-foreground))]">
+                    <label htmlFor="batch-max-width" className="text-[11px] font-medium text-[hsl(var(--muted-foreground))]">
                       Max Width (px)
                     </label>
                     <input
+                      id="batch-max-width"
                       type="number"
                       value={targetWidth}
                       onChange={(e) =>
                         setTargetWidth(parseInt(e.target.value, 10) || 1080)
                       }
-                      className="mt-1 w-full rounded-lg glass-input px-2.5 py-2 text-xs font-mono min-h-[44px] touch-manipulation"
+                      className="mt-1 w-full rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-2.5 py-2 text-xs font-mono tabular-nums min-h-[44px] touch-manipulation focus:outline-none focus:border-[hsl(var(--primary))]"
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] text-[hsl(var(--muted-foreground))]">
+                    <label htmlFor="batch-max-height" className="text-xs font-medium text-[hsl(var(--muted-foreground))]">
                       Max Height (px)
                     </label>
                     <input
+                      id="batch-max-height"
                       type="number"
                       value={targetHeight}
                       onChange={(e) =>
                         setTargetHeight(parseInt(e.target.value, 10) || 1080)
                       }
-                      className="mt-1 w-full rounded-lg glass-input px-2.5 py-2 text-xs font-mono min-h-[44px] touch-manipulation"
+                      className="mt-1 w-full rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-2.5 py-2 text-xs font-mono tabular-nums min-h-[44px] touch-manipulation focus:outline-none focus:border-[hsl(var(--primary))]"
                     />
                   </div>
                 </div>
@@ -695,10 +696,10 @@ export default function BatchHubPage() {
                         key={fmt}
                         type="button"
                         onClick={() => setTargetFormat(fmt)}
-                        className={`rounded-lg border py-2 text-xs uppercase font-mono transition-colors min-h-[44px] touch-manipulation ${
+                        className={`rounded-lg border py-2 text-xs uppercase font-mono transition-colors min-h-[44px] touch-manipulation cursor-pointer ${
                           targetFormat === fmt
-                            ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary)/0.15)] text-[hsl(var(--primary))] font-bold shadow-sm"
-                            : "border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.5)] text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--secondary))]"
+                            ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] font-bold shadow-sm"
+                            : "border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--muted-foreground))] hover:border-[hsl(var(--foreground)/0.3)] hover:text-[hsl(var(--foreground))]"
                         }`}
                       >
                         {fmt.replace("image/", "")}
@@ -754,14 +755,18 @@ export default function BatchHubPage() {
               </div>
               {renameEnabled && (
                 <div>
+                  <label htmlFor="batch-rename-pattern" className="sr-only">
+                    Sequential rename pattern
+                  </label>
                   <input
+                    id="batch-rename-pattern"
                     type="text"
                     value={renamePattern}
                     onChange={(e) => setRenamePattern(e.target.value)}
                     placeholder="e.g. asset_###"
-                    className="w-full rounded-lg glass-input px-3 py-2 text-xs font-mono min-h-[44px] touch-manipulation"
+                    className="w-full rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-3 py-2 text-xs font-mono min-h-[44px] touch-manipulation focus:outline-none focus:border-[hsl(var(--primary))]"
                   />
-                  <p className="mt-1 text-[11px] text-[hsl(var(--muted-foreground))]">
+                  <p className="mt-1 text-xs text-[hsl(var(--muted-foreground))]">
                     Use ### for zero-padded numbering (001, 002...)
                   </p>
                 </div>
@@ -790,7 +795,7 @@ export default function BatchHubPage() {
 
           {/* Download Results Card */}
           {completedCount > 0 && (
-            <div className="animate-slide-up rounded-2xl border border-emerald-500/30 bg-emerald-500/10 dark:bg-emerald-950/20 backdrop-blur-md p-5 space-y-3.5 shadow-[0_0_24px_rgba(16,185,129,0.12)]">
+            <div className="animate-slide-up rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5 space-y-3.5">
               <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-sm">
                 <CheckCircle2 className="h-5 w-5 shrink-0" />
                 <span>Batch Ready ({completedCount} files)</span>
@@ -805,7 +810,7 @@ export default function BatchHubPage() {
                 <Button
                   size="lg"
                   onClick={handleDownloadZip}
-                  className="w-full min-h-[48px] touch-manipulation bg-[hsl(var(--success))] hover:bg-emerald-600 text-white font-semibold"
+                  className="w-full min-h-[48px] touch-manipulation bg-[hsl(var(--success))] hover:bg-[hsl(var(--success)/0.9)] text-[hsl(var(--success-foreground))] font-semibold"
                 >
                   <Archive className="h-4 w-4" />
                   Download ZIP ({completedCount})

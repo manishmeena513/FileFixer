@@ -1,11 +1,11 @@
 {
   "name": "FileFixer — Fix your files. Keep them private.",
   "short_name": "FileFixer",
-  "description": "Fix, compress, convert, and organize your files directly in your browser. 100% private.",
+  "description": "Precision on-device file workshop. Compress, convert, resize, merge, split, inspect, and clean files directly in your browser.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b0f19",
-  "theme_color": "#2563eb",
+  "background_color": "#0A0A0A",
+  "theme_color": "#F59E0B",
   "icons": [
     {
       "src": "/icon.svg",

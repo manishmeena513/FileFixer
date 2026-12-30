@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -15,21 +15,32 @@ import { PwaRegistration } from "@/components/pwa/PwaRegistration";
 import { SupportPrompt } from "@/components/support/SupportPrompt";
 import { SupportModal } from "@/components/support/SupportModal";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const archivoDisplay = Archivo({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const ibmPlexSans = IBM_Plex_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://filefixer.vercel.app"),
-  title: "FileFixer 3.0 — The Private File Workspace",
+  title: "FileFixer — Precision On-Device File Workshop",
   description:
-    "Compress, convert, resize, merge, split and organize your files directly in your browser. 100% private, no cloud uploads, no account required.",
+    "Powerful file tools that run directly in your browser. Compress, convert, resize, merge, split, inspect, and clean files with zero server uploads.",
   manifest: "/manifest.json",
   alternates: {
     canonical: "/",
@@ -47,9 +58,9 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
   },
   openGraph: {
-    title: "FileFixer 3.0 — The Private File Workspace",
+    title: "FileFixer — Fix your files. Keep them private.",
     description:
-      "Compress, convert, resize, merge, split and organize your files directly in your browser. 100% private, zero server uploads.",
+      "Browser-based file utility workstation for images, PDFs, batch workflows, and metadata scrubbing. Zero server uploads.",
     url: "/",
     siteName: "FileFixer",
     images: [
@@ -57,7 +68,7 @@ export const metadata: Metadata = {
         url: "/branding/filefixer-og.png",
         width: 1200,
         height: 630,
-        alt: "FileFixer 3.0 — The Private File Workspace",
+        alt: "FileFixer — Precision On-Device File Workshop",
       },
     ],
     locale: "en_US",
@@ -65,7 +76,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "FileFixer 3.0 — The Private File Workspace",
+    title: "FileFixer — Fix your files. Keep them private.",
     description:
       "Compress, convert, resize, merge, split and organize your files directly in your browser. Zero server uploads.",
     images: ["/branding/filefixer-og.png"],
@@ -74,8 +85,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F7F9FC" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B1020" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F5F0" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0A0A" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -91,9 +102,10 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${archivoDisplay.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
       <head>
+        <meta name="color-scheme" content="light dark" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -110,13 +122,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[hsl(var(--background))] text-[hsl(var(--foreground))] relative selection:bg-blue-500/20 selection:text-blue-200">
-        {/* Cinematic Atmospheric Light Engine */}
-        <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden max-w-full" aria-hidden="true">
-          <div className="absolute -top-[15%] left-[10%] w-[320px] sm:w-[680px] h-[320px] sm:h-[520px] max-w-full rounded-full bg-[radial-gradient(ellipse_at_center,var(--ambient-glow-1)_0%,transparent_70%)] blur-[60px] sm:blur-[90px]" />
-          <div className="absolute top-[32%] -right-[10%] w-[280px] sm:w-[580px] h-[280px] sm:h-[480px] max-w-full rounded-full bg-[radial-gradient(ellipse_at_center,var(--ambient-glow-2)_0%,transparent_70%)] blur-[60px] sm:blur-[90px]" />
-          <div className="absolute -bottom-[10%] left-[25%] w-[300px] sm:w-[620px] h-[300px] sm:h-[440px] max-w-full rounded-full bg-[radial-gradient(ellipse_at_center,var(--ambient-glow-1)_0%,transparent_70%)] blur-[60px] sm:blur-[90px]" />
-        </div>
+      <body className="min-h-full flex flex-col bg-[hsl(var(--background))] text-[hsl(var(--foreground))] relative selection:bg-amber-500/25 selection:text-amber-950 dark:selection:text-amber-100">
         <PwaRegistration />
         <Toaster>
           <Header />

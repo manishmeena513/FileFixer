@@ -78,22 +78,16 @@ describe("Routes & Design System Parity Audit", () => {
     const cssPath = path.join(rootDir, "src/app/globals.css");
     const content = fs.readFileSync(cssPath, "utf-8");
 
-    // Light Theme
-    assert.ok(
-      content.includes("--background: 216 45% 97.8%") || content.includes("--background: 214 38% 98%"),
-      "Light background missing"
-    );
-    assert.ok(content.includes("--foreground: 222 47% 11%"), "Light foreground missing");
-    assert.ok(content.includes("--primary: 221 83% 53%"), "Light primary missing");
+    // Light Theme (Workshop Bench Archival Paper & Foundry Amber)
+    assert.ok(content.includes("--background: 43 29% 95%"), "Light background missing");
+    assert.ok(content.includes("--foreground: 30 11% 7%"), "Light foreground missing");
+    assert.ok(content.includes("--primary: 28 92% 32%"), "Light primary missing");
 
-    // Dark Theme
+    // Dark Theme (Workshop Bench Deep Graphite & Amber)
     assert.ok(content.includes(".dark"), "Dark mode selector missing");
-    assert.ok(
-      content.includes("--background: 226 49% 8.4%") || content.includes("--background: 224 49% 9%"),
-      "Dark background missing"
-    );
-    assert.ok(content.includes("--foreground: 210 40% 98%"), "Dark foreground missing");
-    assert.ok(content.includes("--primary: 217 91% 60%"), "Dark primary missing");
+    assert.ok(content.includes("--background: 0 0% 4%"), "Dark background missing");
+    assert.ok(content.includes("--foreground: 60 9% 96%"), "Dark foreground missing");
+    assert.ok(content.includes("--primary: 38 92% 50%"), "Dark primary missing");
   });
 
   // ------------------------------------------------------------------------

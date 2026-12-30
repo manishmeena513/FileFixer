@@ -68,7 +68,7 @@ const navLinks = [
 ];
 
 const mobileLinks = [
-  { href: "/workspace", label: "File Workspace 3.0", icon: FolderKanban },
+  { href: "/workspace", label: "File Workspace", icon: FolderKanban },
   { href: "/image-studio", label: "Image Studio", icon: ImageIcon },
   { href: "/pdf-studio", label: "PDF Studio", icon: FileText },
   { href: "/batch", label: "Batch Studio", icon: Layers },
@@ -102,7 +102,6 @@ export function Header() {
     setMobileOpen(false);
   }
 
-  // Click outside listener for navigation dropdowns
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
@@ -113,7 +112,6 @@ export function Header() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Lock body scroll when mobile drawer is open
   useEffect(() => {
     if (mobileOpen) {
       const originalOverflow = document.body.style.overflow;
@@ -125,12 +123,12 @@ export function Header() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--glass-border)] bg-[var(--header-glass-bg)] backdrop-blur-xl shadow-xs transition-colors">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8">
-        {/* Logo */}
+    <header className="sticky top-0 z-40 border-b border-[hsl(var(--border))] bg-[var(--header-glass-bg)] backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-5 lg:px-6 xl:px-8 gap-1.5 sm:gap-2">
+        {/* Brand */}
         <Link
           href="/"
-          className="flex items-center group transition-opacity hover:opacity-95 mr-2 sm:mr-4 shrink-0"
+          className="flex items-center group transition-opacity hover:opacity-90 mr-1 sm:mr-3 shrink-0 rounded-[var(--radius)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))]"
           aria-label="FileFixer Home"
         >
           <div className="sm:hidden">
@@ -141,31 +139,32 @@ export function Header() {
           </div>
         </Link>
 
-        {/* Universal Command Center Search Trigger */}
+        {/* Command Center Trigger */}
         <button
           type="button"
           onClick={() => setCommandCenterOpen(true)}
-          className="flex min-h-[44px] h-11 items-center justify-center gap-2 rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-md px-2.5 sm:px-3.5 py-2 text-xs text-[hsl(var(--muted-foreground))] hover:border-[var(--glass-border-luminous)] hover:text-[hsl(var(--foreground))] hover:shadow-[0_0_15px_rgba(96,165,250,0.2)] transition-all shadow-xs cursor-pointer touch-manipulation"
+          className="flex min-h-[44px] h-11 items-center justify-center gap-2 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-2.5 xl:px-3 py-2 text-xs text-[hsl(var(--muted-foreground))] hover:border-[var(--border-strong)] hover:text-[hsl(var(--foreground))] transition-colors cursor-pointer touch-manipulation shrink-0 whitespace-nowrap"
           aria-label="Open Command Center (Ctrl+K)"
         >
-          <Search className="h-4 w-4 text-[hsl(var(--primary))]" />
-          <span className="hidden md:inline">Search tools & actions...</span>
-          <span className="hidden sm:inline md:hidden font-medium">Search</span>
-          <kbd className="hidden md:inline-flex items-center gap-0.5 rounded bg-[hsl(var(--secondary))] px-1.5 py-0.5 text-[10px] font-mono text-[hsl(var(--muted-foreground))] border border-[hsl(var(--border))]">
+          <Search className="h-4 w-4 text-[hsl(var(--primary))]" aria-hidden="true" />
+          <span className="hidden xl:inline">Search tools…</span>
+          <span className="hidden sm:inline xl:hidden font-medium">Search</span>
+          <kbd className="hidden xl:inline-flex items-center gap-0.5 rounded-[var(--radius-sm)] bg-[hsl(var(--secondary))] px-1.5 py-0.5 text-xs font-mono text-[hsl(var(--muted-foreground))] border border-[hsl(var(--border))]">
             Ctrl+K
           </kbd>
         </button>
 
-        {/* Desktop nav */}
+        {/* Desktop Navigation */}
         <nav
           ref={navRef}
-          className="hidden items-center gap-0.5 lg:flex ml-2"
+          className="hidden items-center gap-0.5 lg:flex ml-1"
           aria-label="Main navigation"
         >
           {navLinks.map((link) => {
             const isDropdownOpen = openDropdown === link.label;
             const dropdownId = `nav-dropdown-${link.label.toLowerCase()}`;
             const buttonId = `nav-btn-${link.label.toLowerCase()}`;
+            const isChildActive = link.children?.some((c) => pathname === c.href);
 
             return link.children ? (
               <div
@@ -191,18 +190,19 @@ export function Header() {
                     }
                   }}
                   className={cn(
-                    "flex items-center gap-1 rounded-[var(--radius)] px-2.5 py-2 text-xs xl:text-sm font-medium transition-colors cursor-pointer",
-                    link.children.some((c) => pathname === c.href) || isDropdownOpen
+                    "flex items-center gap-1 rounded-[var(--radius)] px-2 xl:px-2.5 py-2 text-xs xl:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer",
+                    isChildActive || isDropdownOpen
                       ? "text-[hsl(var(--primary))] bg-[hsl(var(--secondary))]"
-                      : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary))]"
+                      : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary)/0.7)]"
                   )}
                 >
-                  {link.label}
+                  <span>{link.label}</span>
                   <ChevronDown
                     className={cn(
                       "h-3.5 w-3.5 opacity-60 transition-transform duration-150",
                       isDropdownOpen && "rotate-180"
                     )}
+                    aria-hidden="true"
                   />
                 </button>
                 <div
@@ -211,11 +211,11 @@ export function Header() {
                   aria-labelledby={buttonId}
                   aria-orientation="vertical"
                   className={cn(
-                    "absolute left-0 top-full w-56 pt-1.5 transition-all z-50",
+                    "absolute left-0 top-full w-60 pt-1.5 z-50",
                     isDropdownOpen ? "block" : "hidden"
                   )}
                 >
-                  <div className="rounded-2xl border border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] backdrop-blur-2xl py-1.5 shadow-2xl animate-scale-in">
+                  <div className="rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[hsl(var(--popover))] py-1.5 shadow-[var(--glass-shadow-elevated)] animate-scale-in origin-top-left">
                     {link.children.map((child) => (
                       <Link
                         key={child.href}
@@ -223,13 +223,16 @@ export function Header() {
                         role="menuitem"
                         onClick={() => setOpenDropdown(null)}
                         className={cn(
-                          "min-h-[44px] flex items-center px-4 py-2 text-xs xl:text-sm rounded-xl mx-1 transition-colors",
+                          "min-h-[44px] flex items-center justify-between px-3.5 py-2 text-xs xl:text-sm rounded-[var(--radius)] mx-1.5 transition-colors",
                           pathname === child.href
-                            ? "text-[hsl(var(--primary))] bg-[hsl(var(--secondary))] font-medium"
-                            : "text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary))]"
+                            ? "text-[hsl(var(--primary))] bg-[hsl(var(--secondary))]"
+                            : "text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary)/0.8)]"
                         )}
                       >
-                        {child.label}
+                        <span>{child.label}</span>
+                        {pathname === child.href && (
+                          <span className="h-1.5 w-1.5 rounded-full bg-[hsl(var(--primary))]" aria-hidden="true" />
+                        )}
                       </Link>
                     ))}
                   </div>
@@ -239,11 +242,13 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={pathname === link.href ? "page" : undefined}
                 className={cn(
-                  "rounded-[var(--radius)] px-2.5 py-2 text-xs xl:text-sm font-medium transition-colors",
+                  "rounded-[var(--radius)] px-2 xl:px-2.5 py-2 text-xs xl:text-sm font-medium whitespace-nowrap transition-colors",
+                  link.href === "/" && "hidden xl:inline-flex",
                   pathname === link.href
                     ? "text-[hsl(var(--primary))] bg-[hsl(var(--secondary))]"
-                    : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary))]"
+                    : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary)/0.7)]"
                 )}
               >
                 {link.label}
@@ -252,24 +257,24 @@ export function Header() {
           })}
         </nav>
 
-        {/* Right side tools */}
-        <div className="flex items-center gap-1 sm:gap-2">
-          {/* Workspace Route Link with live badge */}
+        {/* Right Controls */}
+        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          {/* Workspace Link */}
           <Link
             href="/workspace"
             className={cn(
-              "inline-flex min-h-[44px] h-11 items-center justify-center gap-1.5 rounded-full border px-2.5 sm:px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer touch-manipulation",
+              "inline-flex min-h-[44px] h-11 items-center justify-center gap-1.5 rounded-[var(--radius)] border px-2.5 sm:px-3 py-2 text-xs font-medium transition-colors cursor-pointer touch-manipulation",
               fileCount > 0
-                ? "border-[hsl(var(--primary)/0.4)] bg-[hsl(var(--primary)/0.12)] text-[hsl(var(--primary))] hover:bg-[hsl(var(--primary)/0.18)]"
-                : "border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-md text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:border-[var(--glass-border-luminous)]"
+                ? "border-[hsl(var(--primary)/0.5)] bg-[hsl(var(--primary)/0.1)] text-[hsl(var(--primary))] hover:bg-[hsl(var(--primary)/0.16)]"
+                : "border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:border-[var(--border-strong)]"
             )}
             aria-label={`Open Workspace (${fileCount} files)`}
           >
-            <FolderKanban className="h-3.5 w-3.5" />
+            <FolderKanban className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Workspace</span>
             <span
               className={cn(
-                "inline-flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-bold tabular-nums",
+                "inline-flex h-4 min-w-[18px] items-center justify-center rounded-[var(--radius-sm)] px-1 text-[10px] font-mono font-semibold tabular-nums",
                 fileCount > 0
                   ? "bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]"
                   : "bg-[hsl(var(--secondary))] text-[hsl(var(--muted-foreground))]"
@@ -279,35 +284,35 @@ export function Header() {
             </span>
           </Link>
 
-          {/* Privacy Indicator */}
+          {/* Local Execution Status */}
           <Link
             href="/privacy"
-            className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-400 hover:bg-emerald-500/15 transition-colors"
+            className="hidden xl:inline-flex min-h-[44px] h-11 items-center gap-1.5 rounded-[var(--radius)] border border-emerald-600/30 bg-emerald-500/10 px-2.5 text-xs font-mono font-medium whitespace-nowrap text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/15 transition-colors"
             title="Local browser processing — files never leave your device"
             aria-label="Local browser processing: files stay on your device"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            <span>On-Device</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true" />
+            <span>ON-DEVICE</span>
           </Link>
 
-          {/* Shortcuts Modal Trigger */}
+          {/* Shortcuts Trigger */}
           <button
             type="button"
             onClick={() => setShortcutsOpen(true)}
-            className="hidden sm:flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface)] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:border-[var(--glass-border-luminous)] transition-colors touch-manipulation cursor-pointer"
+            className="hidden sm:flex h-11 w-11 items-center justify-center rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:border-[var(--border-strong)] transition-colors touch-manipulation cursor-pointer"
             title="Keyboard Shortcuts (?)"
             aria-label="Keyboard shortcuts"
           >
-            <Keyboard className="h-4 w-4" />
+            <Keyboard className="h-4 w-4" aria-hidden="true" />
           </button>
 
           <ThemeToggle />
 
-          {/* Mobile hamburger */}
+          {/* Mobile Menu Toggle */}
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="flex h-11 w-11 items-center justify-center rounded-lg text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--secondary))] hover:text-[hsl(var(--foreground))] lg:hidden cursor-pointer"
+            className="flex h-11 w-11 items-center justify-center rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--secondary))] hover:text-[hsl(var(--foreground))] lg:hidden cursor-pointer touch-manipulation"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
@@ -316,9 +321,9 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile drawer */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-b border-[var(--glass-border)] bg-[var(--header-glass-bg)] backdrop-blur-2xl px-4 pb-6 pt-3 lg:hidden max-h-[80vh] overflow-y-auto animate-slide-up">
+        <div className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card))] px-4 pb-6 pt-3 lg:hidden max-h-[80vh] overflow-y-auto animate-slide-up">
           <div className="space-y-1">
             {mobileLinks.map((link) => {
               const Icon = link.icon;
@@ -328,13 +333,13 @@ export function Header() {
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                    "flex min-h-[44px] items-center gap-3 rounded-[var(--radius)] px-3 py-2 text-sm font-medium transition-colors",
                     pathname === link.href
                       ? "text-[hsl(var(--primary))] bg-[hsl(var(--secondary))]"
                       : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary))]"
                   )}
                 >
-                  <Icon className="h-4 w-4 shrink-0" />
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{link.label}</span>
                 </Link>
               );

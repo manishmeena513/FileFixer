@@ -13,36 +13,37 @@ import { HomeFAQ } from "@/components/home/HomeFAQ";
 
 export default function HomePage() {
   return (
-    <div className="space-y-16 sm:space-y-24 pb-16">
-      {/* Hero ambient atmospheric light */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 -z-10 w-full max-w-5xl h-[550px] pointer-events-none overflow-hidden opacity-60 dark:opacity-75 blur-3xl" aria-hidden="true">
-        <div className="mx-auto h-[380px] w-full max-w-[620px] rounded-full bg-gradient-to-tr from-blue-600/30 via-indigo-500/20 to-violet-500/25" />
-      </div>
-
+    <div className="space-y-14 sm:space-y-20 pb-16">
       {/* 1. HERO + SMART DROP ZONE (Fix your files. Keep them private.) */}
-      <section className="relative overflow-hidden pt-6 sm:pt-12 md:pt-16">
-        <HeroSection />
-        <div className="mx-auto mt-7 sm:mt-10 max-w-3xl px-4 sm:px-6">
-          <SmartDropZone />
+      <section className="border-b border-[hsl(var(--border))] bg-[hsl(var(--background))] pt-6 pb-10 sm:pt-10 sm:pb-14 lg:pt-14 lg:pb-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 items-start">
+            <div className="lg:col-span-5">
+              <HeroSection />
+            </div>
+            <div className="lg:col-span-7">
+              <SmartDropZone />
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 2. POPULAR WORKFLOWS GRID */}
-      <PopularWorkflows />
-
-      {/* 3. QUICK ACTION LAUNCHER ("What do you want to do?") */}
+      {/* 2. QUICK ACTION LAUNCHER ("What do you want to do?") */}
       <QuickActionGrid />
 
-      {/* 4. EVERYDAY FILE UTILITIES GRID */}
+      {/* 3. POPULAR WORKFLOWS */}
+      <PopularWorkflows />
+
+      {/* 4. FEATURED UTILITIES DIRECTORY */}
       <FeaturedToolsGrid />
 
-      {/* 5. SUPPORTED FORMATS & OPERATIONS */}
-      <SupportedFormats />
-
-      {/* 6. PRIVACY CENTER ARCHITECTURE */}
+      {/* 5. PRIVACY ARCHITECTURE */}
       <PrivacyArchitecture />
 
-      {/* 7. VOLUNTARY SUPPORT CALLOUT */}
+      {/* 6. SUPPORTED FORMATS & ENGINES */}
+      <SupportedFormats />
+
+      {/* 7. VOLUNTARY SUPPORT */}
       <SupportBanner />
 
       {/* 8. FAQ */}

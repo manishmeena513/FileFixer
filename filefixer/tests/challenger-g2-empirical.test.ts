@@ -122,11 +122,11 @@ describe("Empirical Challenger G2: Shell & Modal Interactive Touch Target Stress
     assert.ok(fs.existsSync(navPath), "MobileBottomNav.tsx must exist");
     const navContent = fs.readFileSync(navPath, "utf-8");
 
-    it("3.1 Container is configured as a floating glass pill with safe padding", () => {
-      assert.ok(navContent.includes("fixed bottom-3 left-3 right-3"), "Must be a floating pill off viewport edges");
-      assert.ok(navContent.includes("rounded-2xl"), "Must have rounded-2xl glass corners");
+    it("3.1 Container is configured as an edge-docked workshop navigation bar with safe padding", () => {
+      assert.ok(navContent.includes("fixed bottom-0 inset-x-0"), "Must dock cleanly across mobile viewport bottom edge");
+      assert.ok(navContent.includes("border-t"), "Must include hairline top border separator");
       assert.ok(navContent.includes("pb-safe"), "Must include pb-safe for iPhone home indicators");
-      assert.ok(navContent.includes("grid h-16 grid-cols-5"), "Must have grid h-16 grid-cols-5");
+      assert.ok(navContent.includes("grid h-16") && navContent.includes("grid-cols-5"), "Must have 5-column h-16 grid");
     });
 
     it("3.2 All 5 navigation items maintain min-h-[48px] with touch-manipulation", () => {

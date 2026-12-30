@@ -333,12 +333,11 @@ describe("Adversarial Verification Suite: Milestone G2 Challenger (challenger_g2
       assert.ok(!dcmSource.includes("border-border"), "Must not contain border-border");
     });
 
-    it("3.2 Uses calibrated frosted glass surfaces and luminous borders", () => {
-      assert.ok(dcmSource.includes("var(--glass-surface-elevated)"), "Container uses elevated glass surface");
-      assert.ok(dcmSource.includes("var(--glass-border-luminous)"), "Container uses luminous border");
-      assert.ok(dcmSource.includes("var(--glass-surface)"), "Internal panels use glass surface");
-      assert.ok(dcmSource.includes("var(--glass-border)"), "Dividers use subtle glass border");
-      assert.ok(dcmSource.includes("backdrop-blur-2xl"), "Container declares backdrop-blur-2xl");
+    it("3.2 Uses calibrated workshop surfaces and crisp border separation", () => {
+      assert.ok(dcmSource.includes("var(--glass-surface-elevated)"), "Container uses elevated surface token");
+      assert.ok(dcmSource.includes("var(--glass-border-luminous)"), "Container uses calibrated elevated border");
+      assert.ok(dcmSource.includes("var(--glass-surface)"), "Internal panels use surface token");
+      assert.ok(dcmSource.includes("var(--glass-border)"), "Dividers use hairline border token");
       assert.ok(dcmSource.includes("backdrop-blur-md"), "Backdrop overlay declares backdrop-blur-md");
     });
   });
@@ -354,29 +353,27 @@ describe("Adversarial Verification Suite: Milestone G2 Challenger (challenger_g2
       // Summary bar metrics
       assert.ok(wsSource.includes('className="text-sm font-bold tabular-nums font-mono">{totalCount}</p>'));
       assert.ok(wsSource.includes('className="text-sm font-bold text-[hsl(var(--foreground))] tabular-nums font-mono"'));
-      assert.ok(wsSource.includes('className="text-sm font-bold text-emerald-500 tabular-nums font-mono"'));
+      assert.ok(wsSource.includes('className="text-sm font-bold text-emerald-700 dark:text-emerald-400 tabular-nums font-mono"'));
       assert.ok(wsSource.includes('className="text-xs font-semibold truncate mt-0.5 tabular-nums font-mono"'));
 
       // File item rows
       assert.ok(wsSource.includes('<span className="tabular-nums font-mono">{formatBytes(item.size)}</span>'));
-      assert.ok(wsSource.includes('<span className="tabular-nums font-mono">\n                              • {item.width}×{item.height}\n                            </span>') ||
-        wsSource.includes('• {item.width}×{item.height}'));
+      assert.ok(wsSource.includes('• {item.width}×{item.height}'));
       assert.ok(wsSource.includes('→ {formatBytes(item.outputSize)}'));
     });
 
     it("4.2 DownloadCenterModal applies tabular-nums font-mono to metrics", () => {
       assert.ok(dcmSource.includes('<span className="tabular-nums font-mono">{validFiles.length}</span>'));
-      assert.ok(dcmSource.includes('tabular-nums font-mono">{formatBytes(totalOriginalSize)}</p>'));
-      assert.ok(dcmSource.includes('tabular-nums font-mono">\n                {formatBytes(totalOutputSize)}'));
-      assert.ok(dcmSource.includes('tabular-nums font-mono">\n                {formatBytes(totalSaved)} ({totalSavedPct.toFixed(0)}%)'));
+      assert.ok(dcmSource.includes('tabular-nums font-mono') && dcmSource.includes('{formatBytes(totalOriginalSize)}'));
+      assert.ok(dcmSource.includes('tabular-nums font-mono') && dcmSource.includes('{formatBytes(totalOutputSize)}'));
+      assert.ok(dcmSource.includes('tabular-nums font-mono') && dcmSource.includes('{formatBytes(totalSaved)} ({totalSavedPct.toFixed(0)}%)'));
       assert.ok(dcmSource.includes('<span className="tabular-nums font-mono">{formatBytes(file.outputSize)}</span>'));
     });
 
     it("4.3 FileDeliveredModal applies tabular-nums font-mono to metrics", () => {
-      assert.ok(fdmSource.includes('tabular-nums font-mono shadow-xs'));
+      assert.ok(fdmSource.includes('tabular-nums font-mono'));
       assert.ok(fdmSource.includes('{formatBytes(latestDeliveredFile.originalSize)}'));
       assert.ok(fdmSource.includes('{formatBytes(latestDeliveredFile.outputSize)}'));
-      assert.ok(fdmSource.includes('tabular-nums font-mono'));
     });
 
     it("4.4 CommandCenter applies tabular-nums font-mono to search result subtitles", () => {

@@ -101,8 +101,7 @@ export default function PrivacyPage() {
       </div>
 
       {/* Visual Architecture Flow */}
-      <section className="glass-panel-elevated rounded-3xl p-6 sm:p-10 space-y-8 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+      <section className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6 sm:p-10 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[hsl(var(--border))] pb-6">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
@@ -124,7 +123,7 @@ export default function PrivacyPage() {
             return (
               <div
                 key={item.step}
-                className="relative flex flex-col justify-between glass-panel rounded-2xl p-5 shadow-sm"
+                className="relative flex flex-col justify-between rounded-lg bg-[hsl(var(--secondary)/0.55)] p-5"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
@@ -159,7 +158,7 @@ export default function PrivacyPage() {
 
       {/* What Stays vs What We Never Collect */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="glass-panel-elevated rounded-2xl p-6 sm:p-8 space-y-4 shadow-lg border-emerald-500/25 bg-emerald-500/5 dark:bg-emerald-950/20">
+        <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-6 sm:p-8 space-y-4">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-700 dark:text-emerald-400">
               <Check className="h-5 w-5" />
@@ -196,7 +195,7 @@ export default function PrivacyPage() {
           </ul>
         </div>
 
-        <div className="glass-panel-elevated rounded-2xl p-6 sm:p-8 space-y-4 shadow-lg">
+        <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6 sm:p-8 space-y-4">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[hsl(var(--primary)/0.12)] text-[hsl(var(--primary))]">
               <Lock className="h-5 w-5" />
@@ -235,7 +234,7 @@ export default function PrivacyPage() {
       </section>
 
       {/* Don't Trust Us — Verify It Yourself */}
-      <section className="glass-panel rounded-2xl p-6 sm:p-8 space-y-5 shadow-lg">
+      <section className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[hsl(var(--secondary))] text-[hsl(var(--primary))]">
             <Terminal className="h-5 w-5" />
@@ -251,7 +250,7 @@ export default function PrivacyPage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-4 space-y-1.5">
+          <div className="rounded-lg bg-[hsl(var(--secondary)/0.55)] p-4 space-y-1.5">
             <span className="font-mono font-bold text-[hsl(var(--primary))]">
               Test 1: Airplane Mode
             </span>
@@ -259,7 +258,7 @@ export default function PrivacyPage() {
               Open any FileFixer tool, turn off your Wi-Fi or enable Airplane Mode, and drop a file. Compression, resizing, and PDF tools continue working at full speed.
             </p>
           </div>
-          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-4 space-y-1.5">
+          <div className="rounded-lg bg-[hsl(var(--secondary)/0.55)] p-4 space-y-1.5">
             <span className="font-mono font-bold text-[hsl(var(--primary))]">
               Test 2: Network Inspector
             </span>
@@ -267,7 +266,7 @@ export default function PrivacyPage() {
               Press <kbd className="rounded bg-[hsl(var(--secondary))] px-1.5 py-0.5 font-mono">F12</kbd> to open DevTools → <strong>Network</strong> tab. Process any image or PDF and confirm zero outbound <code className="font-mono">POST</code> or payload requests occur.
             </p>
           </div>
-          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-4 space-y-1.5">
+          <div className="rounded-lg bg-[hsl(var(--secondary)/0.55)] p-4 space-y-1.5">
             <span className="font-mono font-bold text-[hsl(var(--primary))]">
               Test 3: Local Storage Control
             </span>

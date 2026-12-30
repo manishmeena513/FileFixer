@@ -502,13 +502,13 @@ export default function WorkflowsPage() {
         {/* Left Column: Preconfigured Recipes & File Drop Zone */}
         <div className="space-y-6 lg:col-span-1">
           {/* Recipes Card */}
-          <div className="glass-panel-elevated rounded-2xl p-5 space-y-4 shadow-xl relative overflow-hidden">
+          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-sm font-bold text-[hsl(var(--foreground))] flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-[hsl(var(--primary))]" />
                 Automation Recipes
               </span>
-              <Badge variant="outline" className="text-[10px] font-mono">
+              <Badge variant="outline" className="text-xs font-mono">
                 {PRECONFIGURED_RECIPES.length} Presets
               </Badge>
             </div>
@@ -519,23 +519,23 @@ export default function WorkflowsPage() {
                   key={recipe.id}
                   type="button"
                   onClick={() => loadRecipe(recipe)}
-                  className={`w-full text-left p-3 rounded-xl border transition-colors min-h-[44px] touch-manipulation ${
+                  className={`w-full text-left p-3 rounded-lg transition-colors min-h-[44px] touch-manipulation cursor-pointer ${
                     selectedRecipeId === recipe.id
-                      ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary)/0.12)] text-[hsl(var(--foreground))] shadow-sm"
-                      : "border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.5)] text-[hsl(var(--muted-foreground))] hover:border-[hsl(var(--foreground)/0.2)] hover:bg-[hsl(var(--secondary))]"
+                      ? "bg-[hsl(var(--primary)/0.14)] ring-1 ring-[hsl(var(--primary))] text-[hsl(var(--foreground))]"
+                      : "bg-[hsl(var(--secondary)/0.5)] text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--secondary))]"
                   }`}
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-bold text-[hsl(var(--foreground))]">
                       {recipe.name}
                     </span>
                     {recipe.badge && (
-                      <span className="rounded bg-[hsl(var(--primary)/0.15)] px-1.5 py-0.5 text-[9px] font-bold text-[hsl(var(--primary))]">
+                      <span className="rounded bg-[hsl(var(--primary)/0.15)] px-1.5 py-0.5 text-xs font-mono font-bold text-[hsl(var(--primary))]">
                         {recipe.badge}
                       </span>
                     )}
                   </div>
-                  <p className="text-[10px] text-[hsl(var(--muted-foreground))] mt-1 line-clamp-2">
+                  <p className="text-xs text-[hsl(var(--muted-foreground))] mt-1 line-clamp-2 text-pretty">
                     {recipe.description}
                   </p>
                 </button>
@@ -544,7 +544,7 @@ export default function WorkflowsPage() {
           </div>
 
           {/* Files Input Card */}
-          <div className="glass-panel-elevated rounded-2xl p-5 space-y-4 shadow-xl">
+          <div className={files.length > 0 ? "rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 space-y-4" : "space-y-3"}>
             <div className="flex items-center justify-between">
               <span className="text-sm font-bold text-[hsl(var(--foreground))] flex items-center gap-2">
                 <Layers className="h-4 w-4 text-[hsl(var(--primary))]" />
@@ -570,7 +570,7 @@ export default function WorkflowsPage() {
                       <span className="truncate max-w-[180px] font-mono text-[hsl(var(--foreground))]" title={f.name}>
                         {f.name}
                       </span>
-                      <span className="text-[10px] text-[hsl(var(--muted-foreground))] tabular-nums font-mono">
+                      <span className="text-xs text-[hsl(var(--muted-foreground))] tabular-nums font-mono">
                         {formatBytes(f.size)}
                       </span>
                     </div>
@@ -606,11 +606,10 @@ export default function WorkflowsPage() {
         {/* Right Columns: Pipeline Step Builder & Execution */}
         <div className="space-y-6 lg:col-span-2">
           {/* Steps List */}
-          <div className="glass-panel-elevated rounded-2xl p-5 sm:p-6 space-y-5 shadow-xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-40 h-40 bg-[hsl(var(--primary)/0.06)] rounded-full blur-3xl pointer-events-none" />
+          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[hsl(var(--border))] pb-4">
               <div>
-                <h2 className="text-base font-bold text-[hsl(var(--foreground))]">
+                <h2 className="text-base font-bold font-display tracking-tight text-[hsl(var(--foreground))]">
                   Pipeline Steps
                 </h2>
                 <p className="text-xs text-[hsl(var(--muted-foreground))]">
@@ -653,18 +652,18 @@ export default function WorkflowsPage() {
                 {steps.map((step, idx) => (
                   <div
                     key={step.id}
-                    className="glass-panel rounded-xl p-4 space-y-3 transition-colors hover:border-[hsl(var(--primary)/0.3)] shadow-sm"
+                    className="rounded-lg bg-[hsl(var(--secondary)/0.45)] p-4 space-y-3"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--primary)/0.15)] text-xs font-bold text-[hsl(var(--primary))] font-mono tabular-nums">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--primary)/0.12)] text-xs font-bold text-[hsl(var(--primary))] font-mono tabular-nums">
                           {idx + 1}
                         </span>
                         <div>
                           <p className="text-xs font-bold text-[hsl(var(--foreground))]">
                             {step.label}
                           </p>
-                          <p className="text-[10px] text-[hsl(var(--muted-foreground))]">
+                          <p className="text-xs text-[hsl(var(--muted-foreground))]">
                             {step.description}
                           </p>
                         </div>
@@ -705,7 +704,7 @@ export default function WorkflowsPage() {
                     {step.type === "resize" && (
                       <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[hsl(var(--border)/0.5)]">
                         <div>
-                          <label className="text-[10px] text-[hsl(var(--muted-foreground))]">Max Width (px)</label>
+                          <label className="text-xs text-[hsl(var(--muted-foreground))]">Max Width (px)</label>
                           <input
                             type="number"
                             value={step.config.targetWidth || 1920}
@@ -717,11 +716,11 @@ export default function WorkflowsPage() {
                                 )
                               );
                             }}
-                            className="w-full rounded-md glass-input px-2.5 py-1.5 text-xs font-mono min-h-[44px] touch-manipulation tabular-nums"
+                            className="w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-2.5 py-1.5 text-xs font-mono min-h-[44px] touch-manipulation focus:outline-none focus:border-[hsl(var(--primary))] tabular-nums"
                           />
                         </div>
                         <div>
-                          <label className="text-[10px] text-[hsl(var(--muted-foreground))]">Max Height (px)</label>
+                          <label className="text-xs text-[hsl(var(--muted-foreground))]">Max Height (px)</label>
                           <input
                             type="number"
                             value={step.config.targetHeight || 1080}
@@ -733,7 +732,7 @@ export default function WorkflowsPage() {
                                 )
                               );
                             }}
-                            className="w-full rounded-md glass-input px-2.5 py-1.5 text-xs font-mono min-h-[44px] touch-manipulation tabular-nums"
+                            className="w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-2.5 py-1.5 text-xs font-mono min-h-[44px] touch-manipulation focus:outline-none focus:border-[hsl(var(--primary))] tabular-nums"
                           />
                         </div>
                       </div>
@@ -766,7 +765,7 @@ export default function WorkflowsPage() {
 
                     {step.type === "convert" && (
                       <div className="pt-2 border-t border-[hsl(var(--border)/0.5)]">
-                        <label className="text-[10px] text-[hsl(var(--muted-foreground))] block mb-1">
+                        <label className="text-xs text-[hsl(var(--muted-foreground))] block mb-1">
                           Output Target Format
                         </label>
                         <div className="grid grid-cols-3 gap-2">
@@ -796,7 +795,7 @@ export default function WorkflowsPage() {
 
                     {step.type === "rename" && (
                       <div className="pt-2 border-t border-[hsl(var(--border)/0.5)] space-y-1">
-                        <label className="text-[10px] text-[hsl(var(--muted-foreground))]">
+                        <label className="text-xs text-[hsl(var(--muted-foreground))]">
                           Rename Pattern (use ### for zero-padded count)
                         </label>
                         <input
@@ -810,7 +809,7 @@ export default function WorkflowsPage() {
                               )
                             );
                           }}
-                          className="w-full rounded-md glass-input px-2.5 py-1.5 text-xs font-mono min-h-[44px] touch-manipulation"
+                          className="w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-2.5 py-1.5 text-xs font-mono min-h-[44px] touch-manipulation focus:outline-none focus:border-[hsl(var(--primary))]"
                         />
                       </div>
                     )}
@@ -822,7 +821,7 @@ export default function WorkflowsPage() {
 
           {/* Execution Progress Bar */}
           {isExecuting && (
-            <div className="rounded-2xl border border-[hsl(var(--primary)/0.3)] bg-[hsl(var(--primary)/0.08)] backdrop-blur-md p-4 space-y-2 text-center animate-fade-in shadow-sm">
+            <div className="rounded-xl border border-[hsl(var(--primary)/0.3)] bg-[hsl(var(--primary)/0.08)] p-4 space-y-2 text-center animate-fade-in">
               <div className="flex items-center justify-center gap-2 text-sm font-bold text-[hsl(var(--primary))]">
                 <Loader2 className="h-4 w-4 animate-spin" />
                 Processing File{" "}
@@ -843,7 +842,7 @@ export default function WorkflowsPage() {
 
           {/* Completed Delivery Summary Card */}
           {completedResults.length > 0 && !isExecuting && (
-            <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 dark:bg-emerald-950/20 backdrop-blur-md p-5 space-y-4 animate-scale-in shadow-[0_0_24px_rgba(16,185,129,0.12)]">
+            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5 space-y-4 animate-scale-in">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="h-5 w-5 text-emerald-700 dark:text-emerald-400" />
@@ -858,7 +857,7 @@ export default function WorkflowsPage() {
 
               <Button
                 onClick={handleDownloadZip}
-                className="w-full min-h-[48px] touch-manipulation bg-[hsl(var(--success))] hover:bg-emerald-600 text-white font-semibold"
+                className="w-full min-h-[48px] touch-manipulation bg-[hsl(var(--success))] hover:bg-[hsl(var(--success)/0.9)] text-[hsl(var(--success-foreground))] font-semibold"
               >
                 <Archive className="h-4 w-4 mr-2" />
                 Download Output ZIP ({completedResults.length})
@@ -870,7 +869,7 @@ export default function WorkflowsPage() {
           <Button
             onClick={runWorkflow}
             disabled={files.length === 0 || steps.length === 0 || isExecuting}
-            className="w-full min-h-[50px] touch-manipulation font-bold text-sm bg-[hsl(var(--primary))] hover:bg-blue-600 text-white"
+            className="w-full min-h-[50px] touch-manipulation font-bold text-sm"
           >
             {isExecuting ? (
               <>

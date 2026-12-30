@@ -219,8 +219,7 @@ export default function PrivacyCleanerPage() {
             />
           </div>
         ) : (
-          <div className="glass-panel-elevated rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6 sm:p-8 space-y-6">
             {/* File Info Bar */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[hsl(var(--border))] pb-4">
               <div>
@@ -274,7 +273,7 @@ export default function PrivacyCleanerPage() {
                 </p>
               </div>
             ) : hasSensitives ? (
-              <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-950/20 backdrop-blur-md p-5 space-y-3">
+              <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-5 space-y-3">
                 <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400">
                   <AlertTriangle className="h-5 w-5 shrink-0" />
                   <span className="text-sm font-bold">
@@ -283,8 +282,8 @@ export default function PrivacyCleanerPage() {
                 </div>
                 <ul className="space-y-1.5 text-xs text-[hsl(var(--muted-foreground))] pt-1">
                   {metadata?.hasGps && (
-                    <li className="text-amber-700 dark:text-amber-300 font-semibold">
-                      • GPS Coordinates: Embedded geographical latitude & longitude location tags
+                    <li className="text-amber-700 dark:text-amber-400 font-semibold">
+                      • GPS Coordinates: Embedded geographical latitude &amp; longitude location tags
                     </li>
                   )}
                   {metadata?.cameraMake && (
@@ -293,11 +292,11 @@ export default function PrivacyCleanerPage() {
                     </li>
                   )}
                   {metadata?.dateTaken && (
-                    <li>• Exact Date & Timestamp: {metadata.dateTaken}</li>
+                    <li>• Exact Date &amp; Timestamp: {metadata.dateTaken}</li>
                   )}
                   {metadata?.pdfAuthor && (
                     <li>
-                      • Document Author & Software: {metadata.pdfAuthor}{" "}
+                      • Document Author &amp; Software: {metadata.pdfAuthor}{" "}
                       {metadata.pdfCreator ? `(${metadata.pdfCreator})` : ""}
                     </li>
                   )}
@@ -310,7 +309,7 @@ export default function PrivacyCleanerPage() {
                 </ul>
               </div>
             ) : (
-              <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 dark:bg-emerald-950/20 backdrop-blur-md p-5 text-center space-y-2">
+              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-center space-y-2">
                 <CheckCircle2 className="h-8 w-8 mx-auto text-emerald-700 dark:text-emerald-400" />
                 <h3 className="text-sm font-bold text-[hsl(var(--foreground))]">
                   No Sensitive GPS or Author Tags Detected
@@ -323,11 +322,11 @@ export default function PrivacyCleanerPage() {
 
             {/* Cleaned Result Celebration */}
             {cleanBlob && (
-              <div className="rounded-2xl border border-emerald-500/40 bg-emerald-500/15 dark:bg-emerald-950/25 backdrop-blur-md p-5 text-center space-y-3 animate-scale-in shadow-[0_0_24px_rgba(16,185,129,0.15)]">
-                <span className="inline-block text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/20 px-3 py-1 rounded-full">
-                  Privacy Cleaned ✓
+              <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/15 p-5 text-center space-y-3 animate-scale-in">
+                <span className="inline-block text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 rounded-md">
+                  Privacy Cleaned
                 </span>
-                <h3 className="text-base font-extrabold text-[hsl(var(--foreground))]">
+                <h3 className="text-base font-extrabold font-display text-[hsl(var(--foreground))]">
                   All Metadata Successfully Stripped
                 </h3>
                 <p className="text-xs text-[hsl(var(--muted-foreground))] max-w-xs mx-auto truncate font-mono tabular-nums">
@@ -336,7 +335,7 @@ export default function PrivacyCleanerPage() {
 
                 <Button
                   onClick={handleDownloadClean}
-                  className="w-full max-w-xs mx-auto min-h-[48px] touch-manipulation bg-[hsl(var(--success))] hover:bg-emerald-600 text-white font-bold"
+                  className="w-full max-w-xs mx-auto min-h-[48px] touch-manipulation bg-[hsl(var(--success))] hover:bg-[hsl(var(--success)/0.9)] text-[hsl(var(--success-foreground))] font-bold"
                 >
                   <Download className="h-4 w-4 mr-1.5" /> Download Clean File
                 </Button>
@@ -348,7 +347,7 @@ export default function PrivacyCleanerPage() {
               <Button
                 onClick={handleCleanPrivacy}
                 disabled={isCleaning}
-                className="w-full min-h-[48px] touch-manipulation font-bold text-sm bg-[hsl(var(--success))] hover:bg-emerald-600 text-white"
+                className="w-full min-h-[48px] touch-manipulation font-bold text-sm bg-[hsl(var(--success))] hover:bg-[hsl(var(--success)/0.9)] text-[hsl(var(--success-foreground))]"
               >
                 {isCleaning ? (
                   <>

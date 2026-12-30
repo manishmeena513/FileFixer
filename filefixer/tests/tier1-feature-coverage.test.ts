@@ -30,19 +30,13 @@ describe("Tier 1: Feature Coverage (R1 - R5)", () => {
 
     it("TC-T1-R1-1: Calibrates light and dark theme CSS variables in globals.css", () => {
       // Light background and primary
-      assert.ok(
-        cssContent.includes("--background: 216 45% 97.8%") || cssContent.includes("--background: 214 38% 98%"),
-        "Light background missing"
-      );
-      assert.ok(cssContent.includes("--primary: 221 83% 53%"), "Light primary missing");
+      assert.ok(cssContent.includes("--background: 43 29% 95%"), "Light background missing");
+      assert.ok(cssContent.includes("--primary: 28 92% 32%"), "Light primary missing");
       
       // Dark background and primary
       assert.ok(cssContent.includes(".dark"), "Dark mode class missing");
-      assert.ok(
-        cssContent.includes("--background: 226 49% 8.4%") || cssContent.includes("--background: 224 49% 9%"),
-        "Dark background missing"
-      );
-      assert.ok(cssContent.includes("--primary: 217 91% 60%"), "Dark primary missing");
+      assert.ok(cssContent.includes("--background: 0 0% 4%"), "Dark background missing");
+      assert.ok(cssContent.includes("--primary: 38 92% 50%"), "Dark primary missing");
     });
 
     it("TC-T1-R1-2: Enforces universal .tabular-nums utility for layout stability", () => {

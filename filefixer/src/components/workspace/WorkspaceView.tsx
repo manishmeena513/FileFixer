@@ -31,6 +31,8 @@ import {
   Workflow,
   Sliders,
   Check,
+  Lightbulb,
+  AlertTriangle,
 } from "lucide-react";
 import { useFileStore } from "@/stores/fileStore";
 import { formatBytes } from "@/lib/utils";
@@ -154,22 +156,34 @@ export function WorkspaceView() {
   const [activeOutputUrl, setActiveOutputUrl] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!activeFile?.file) return;
+    if (!activeFile?.file) {
+      queueMicrotask(() => setActivePreviewUrl(null));
+      return;
+    }
+    let cancelled = false;
     const url = URL.createObjectURL(activeFile.file);
-    setActivePreviewUrl(url);
+    queueMicrotask(() => {
+      if (!cancelled) setActivePreviewUrl(url);
+    });
     return () => {
+      cancelled = true;
       URL.revokeObjectURL(url);
-      setActivePreviewUrl(null);
     };
   }, [activeFile?.file]);
 
   useEffect(() => {
-    if (!activeFile?.outputBlob) return;
+    if (!activeFile?.outputBlob) {
+      queueMicrotask(() => setActiveOutputUrl(null));
+      return;
+    }
+    let cancelled = false;
     const url = URL.createObjectURL(activeFile.outputBlob);
-    setActiveOutputUrl(url);
+    queueMicrotask(() => {
+      if (!cancelled) setActiveOutputUrl(url);
+    });
     return () => {
+      cancelled = true;
       URL.revokeObjectURL(url);
-      setActiveOutputUrl(null);
     };
   }, [activeFile?.outputBlob]);
 
@@ -286,11 +300,33 @@ export function WorkspaceView() {
       setActiveTab("deliver");
     } catch (err: unknown) {
       console.error(err);
-      alert(`Operation failed: ${err instanceof Error ? err.message : "Unknown error"}`);
+      toast({
+        title: "Operation failed",
+        description: err instanceof Error ? err.message : "Unknown error",
+        variant: "error",
+      });
     } finally {
       setIsProcessing(false);
     }
   };
+
+  const runOperationRef = useRef(handleRunOperation);
+
+  useEffect(() => {
+    runOperationRef.current = handleRunOperation;
+  });
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        if (!activeFile || isProcessing) return;
+        e.preventDefault();
+        runOperationRef.current();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeFile, isProcessing]);
 
   const handleDeliverDownload = () => {
     if (!activeFile || !activeFile.outputBlob) return;
@@ -317,7 +353,11 @@ export function WorkspaceView() {
       pushFileHistory(activeFile.id, `Rotate ${angle}°`, nextFile, blob, activeFile.name);
       useFileStore.getState().setOutput(activeFile.id, blob, activeFile.name, blob.size);
     } catch (err: unknown) {
-      alert(`Rotation failed: ${err instanceof Error ? err.message : "Unknown error"}`);
+      toast({
+        title: "Rotation failed",
+        description: err instanceof Error ? err.message : "Unknown error",
+        variant: "error",
+      });
     } finally {
       setIsProcessing(false);
     }
@@ -335,7 +375,11 @@ export function WorkspaceView() {
       pushFileHistory(activeFile.id, `Flip ${axis}`, nextFile, blob, activeFile.name);
       useFileStore.getState().setOutput(activeFile.id, blob, activeFile.name, blob.size);
     } catch (err: unknown) {
-      alert(`Flip failed: ${err instanceof Error ? err.message : "Unknown error"}`);
+      toast({
+        title: "Flip failed",
+        description: err instanceof Error ? err.message : "Unknown error",
+        variant: "error",
+      });
     } finally {
       setIsProcessing(false);
     }
@@ -377,7 +421,7 @@ export function WorkspaceView() {
 
           <button
             onClick={() => setShowNewProjectInput(!showNewProjectInput)}
-            className="text-[11px] font-medium text-[hsl(var(--primary))] hover:underline shrink-0"
+            className="text-xs font-medium text-[hsl(var(--primary))] hover:underline shrink-0"
           >
             + New
           </button>
@@ -385,15 +429,20 @@ export function WorkspaceView() {
 
         {/* New Project Input */}
         {showNewProjectInput && (
-          <div className="p-2 border-b border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.5)] flex items-center gap-2">
+          <div className="p-2.5 border-b border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.5)] flex items-center gap-2">
+            <label htmlFor="workspace-new-project-name" className="sr-only">
+              New project name
+            </label>
             <input
+              id="workspace-new-project-name"
               type="text"
               value={newProjectName}
               onChange={(e) => setNewProjectName(e.target.value)}
               placeholder="Project name (e.g. Website Assets)..."
-              className="w-full text-xs rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-2 py-1.5 focus:outline-none"
+              className="w-full min-h-[40px] text-xs rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-2.5 py-1.5 focus:outline-none focus:border-[hsl(var(--primary))]"
             />
             <button
+              type="button"
               onClick={() => {
                 if (newProjectName.trim()) {
                   createProject(newProjectName.trim());
@@ -401,7 +450,7 @@ export function WorkspaceView() {
                   setShowNewProjectInput(false);
                 }
               }}
-              className="text-xs font-semibold px-2 py-1 rounded bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]"
+              className="min-h-[40px] text-xs font-semibold px-3 py-1 rounded-md bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] cursor-pointer shrink-0"
             >
               Save
             </button>
@@ -410,7 +459,7 @@ export function WorkspaceView() {
 
         {/* Files Action Toolbar */}
         <div className="px-3.5 py-2.5 border-b border-[hsl(var(--border))] flex items-center justify-between text-xs text-[hsl(var(--muted-foreground))]">
-          <span className="font-semibold uppercase tracking-wider text-[10px]">
+          <span className="font-semibold uppercase tracking-wider text-xs">
             Files ({displayedFiles.length})
           </span>
           <div className="flex items-center gap-2">
@@ -440,7 +489,7 @@ export function WorkspaceView() {
               <p className="text-xs font-semibold text-[hsl(var(--foreground))]">
                 No files in workspace
               </p>
-              <p className="text-[11px] text-[hsl(var(--muted-foreground))]">
+              <p className="text-xs text-[hsl(var(--muted-foreground))]">
                 Drag photos or PDFs here, or click Add.
               </p>
               <Button
@@ -488,7 +537,7 @@ export function WorkspaceView() {
                       <p className="text-xs font-semibold truncate text-[hsl(var(--foreground))]">
                         {file.outputName || file.name}
                       </p>
-                      <div className="flex items-center gap-1.5 text-[10px] text-[hsl(var(--muted-foreground))] font-mono">
+                      <div className="flex items-center gap-1.5 text-xs text-[hsl(var(--muted-foreground))] font-mono">
                         <span>{formatBytes(file.outputSize || file.size)}</span>
                         {file.width && file.height && (
                           <span>• {file.width}×{file.height}</span>
@@ -502,7 +551,7 @@ export function WorkspaceView() {
                       e.stopPropagation();
                       removeFile(file.id);
                     }}
-                    className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-[hsl(var(--destructive)/0.1)] hover:text-[hsl(var(--destructive))] transition-opacity"
+                    className="flex min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 rounded-md hover:bg-[hsl(var(--destructive)/0.1)] hover:text-[hsl(var(--destructive))] transition-opacity cursor-pointer"
                     aria-label="Remove file"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -527,11 +576,11 @@ export function WorkspaceView() {
                 <span className="text-xs font-bold truncate text-[hsl(var(--foreground))]">
                   {activeFile.name}
                 </span>
-                <Badge variant="outline" className="text-[10px] font-mono shrink-0">
+                <Badge variant="outline" className="text-xs font-mono shrink-0">
                   {formatBytes(activeFile.size)}
                 </Badge>
                 {activeFile.width && activeFile.height && (
-                  <Badge variant="secondary" className="text-[10px] font-mono shrink-0 hidden sm:inline-flex">
+                  <Badge variant="secondary" className="text-xs font-mono shrink-0 hidden sm:inline-flex">
                     {activeFile.width}×{activeFile.height}
                   </Badge>
                 )}
@@ -549,7 +598,8 @@ export function WorkspaceView() {
               onClick={() => activeFile && undo(activeFile.id)}
               disabled={!canUndo}
               title="Undo (Ctrl+Z)"
-              className="p-1.5 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] disabled:opacity-40 hover:bg-[hsl(var(--secondary))] transition-colors"
+              aria-label="Undo"
+              className="flex min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] items-center justify-center p-1.5 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] disabled:opacity-40 hover:bg-[hsl(var(--secondary))] transition-colors cursor-pointer"
             >
               <Undo2 className="h-3.5 w-3.5" />
             </button>
@@ -557,7 +607,8 @@ export function WorkspaceView() {
               onClick={() => activeFile && redo(activeFile.id)}
               disabled={!canRedo}
               title="Redo (Ctrl+Shift+Z)"
-              className="p-1.5 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] disabled:opacity-40 hover:bg-[hsl(var(--secondary))] transition-colors"
+              aria-label="Redo"
+              className="flex min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] items-center justify-center p-1.5 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] disabled:opacity-40 hover:bg-[hsl(var(--secondary))] transition-colors cursor-pointer"
             >
               <Redo2 className="h-3.5 w-3.5" />
             </button>
@@ -571,7 +622,7 @@ export function WorkspaceView() {
             >
               <ZoomOut className="h-3.5 w-3.5" />
             </button>
-            <span className="text-[11px] font-mono font-semibold w-10 text-center">
+            <span className="text-xs font-mono font-semibold w-12 text-center">
               {Math.round(zoomLevel * 100)}%
             </span>
             <button
@@ -608,14 +659,14 @@ export function WorkspaceView() {
                   <img
                     src={activePreviewUrl}
                     alt={activeFile.name}
-                    className="max-h-[60vh] max-w-[85vw] rounded-xl shadow-2xl border border-[hsl(var(--border))] object-contain bg-[hsl(var(--card))]"
+                    className="max-h-[60vh] max-w-[85vw] rounded-xl border border-[hsl(var(--border))] object-contain bg-[hsl(var(--card))]"
                   />
                 )
               ) : activeFile.type === "application/pdf" || activeFile.name.endsWith(".pdf") ? (
                 /* PDF Representation */
-                <div className="rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-8 sm:p-12 text-center shadow-xl space-y-3 max-w-md">
-                  <div className="flex h-16 w-16 mx-auto items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-500">
-                    <FileText className="h-8 w-8" />
+                <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-8 sm:p-12 text-center space-y-3 max-w-md">
+                  <div className="flex h-14 w-14 mx-auto items-center justify-center rounded-lg border border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                    <FileText className="h-7 w-7" />
                   </div>
                   <h3 className="text-base font-bold text-[hsl(var(--foreground))]">
                     {activeFile.name}
@@ -644,23 +695,22 @@ export function WorkspaceView() {
             </div>
           ) : (
             /* Empty Canvas State */
-            <div
+            <button
+              type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="flex flex-col items-center justify-center p-12 rounded-3xl border-2 border-dashed border-[hsl(var(--border))] bg-[hsl(var(--card)/0.4)] text-center max-w-md cursor-pointer hover:border-[hsl(var(--primary))] transition-all"
+              className="flex flex-col items-center justify-center p-10 rounded-xl border border-dashed border-[hsl(var(--border))] bg-[hsl(var(--card))] text-center max-w-md cursor-pointer hover:border-[hsl(var(--primary))] transition-colors"
             >
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[hsl(var(--primary)/0.1)] text-[hsl(var(--primary))] mb-4">
-                <FolderKanban className="h-8 w-8" />
-              </div>
-              <h3 className="text-base font-bold text-[hsl(var(--foreground))] mb-1">
+              <FolderKanban className="h-8 w-8 text-[hsl(var(--primary))] mb-3" aria-hidden="true" />
+              <h2 className="text-base font-bold font-display text-[hsl(var(--foreground))] mb-1.5">
                 Drop Files into Workspace
-              </h3>
-              <p className="text-xs text-[hsl(var(--muted-foreground))] max-w-xs leading-relaxed mb-4">
-                Bring multiple images or PDFs into your local browser workspace to inspect, optimize, and export without re-uploading.
+              </h2>
+              <p className="text-xs text-[hsl(var(--muted-foreground))] max-w-xs leading-relaxed mb-4 text-pretty">
+                Bring multiple images or PDFs into your local browser workspace to inspect, optimize, and export files offline.
               </p>
-              <Button size="sm">
+              <span className="inline-flex items-center rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] px-3 py-2 text-xs font-semibold text-[hsl(var(--foreground))]">
                 <Plus className="h-4 w-4 mr-1.5" /> Select Files
-              </Button>
-            </div>
+              </span>
+            </button>
           )}
         </div>
 
@@ -669,7 +719,7 @@ export function WorkspaceView() {
           <div className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card)/0.6)] px-4 py-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400 font-mono font-bold text-xs">
+                <div className="flex h-8 w-8 items-center justify-center rounded-md border border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono font-bold text-xs tabular-nums">
                   {score.overall}
                 </div>
                 <div>
@@ -677,20 +727,21 @@ export function WorkspaceView() {
                     <span className="text-xs font-bold text-[hsl(var(--foreground))]">
                       File Optimization: {score.rating}
                     </span>
-                    <span className="text-[10px] text-[hsl(var(--muted-foreground))] font-mono">
-                      ({score.overall}/100)
-                    </span>
+                      <span className="text-xs text-[hsl(var(--muted-foreground))] font-mono tabular-nums">
+                        ({score.overall}/100)
+                      </span>
+                    </div>
+                    {score.suggestions[0] && (
+                      <p className="text-xs text-[hsl(var(--muted-foreground))] truncate flex items-center gap-1">
+                        <Lightbulb className="h-3 w-3 shrink-0 text-[hsl(var(--primary))]" aria-hidden="true" />
+                        <span className="truncate">{score.suggestions[0]}</span>
+                      </p>
+                    )}
                   </div>
-                  {score.suggestions[0] && (
-                    <p className="text-[11px] text-[hsl(var(--muted-foreground))] truncate">
-                      💡 {score.suggestions[0]}
-                    </p>
-                  )}
                 </div>
-              </div>
 
-              {/* Progress Breakdown Pills */}
-              <div className="flex items-center gap-2 text-[10px] font-mono">
+                {/* Progress Breakdown Pills */}
+                <div className="flex items-center gap-2 text-xs font-mono">
                 <span className="px-2 py-0.5 rounded bg-[hsl(var(--secondary))] text-[hsl(var(--muted-foreground))]">
                   Size: {score.breakdown.size}/35
                 </span>
@@ -799,7 +850,7 @@ export function WorkspaceView() {
 
                 {useTargetSize && (
                   <div className="space-y-2 pt-1 animate-fade-in">
-                    <p className="text-[11px] text-[hsl(var(--muted-foreground))]">
+                    <p className="text-xs text-[hsl(var(--muted-foreground))]">
                       Automatically runs multi-pass trials until file meets:
                     </p>
                     <div className="grid grid-cols-4 gap-1.5">
@@ -823,7 +874,7 @@ export function WorkspaceView() {
 
               {/* One-Click Presets */}
               <div className="space-y-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
                   Optimization Presets
                 </span>
                 <div className="grid grid-cols-2 gap-2 text-xs">
@@ -836,7 +887,7 @@ export function WorkspaceView() {
                     className="p-2.5 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-left hover:border-[hsl(var(--primary))] transition-colors"
                   >
                     <p className="font-bold">WhatsApp / Chat</p>
-                    <p className="text-[10px] text-[hsl(var(--muted-foreground))]">Under 1 MB</p>
+                    <p className="text-xs text-[hsl(var(--muted-foreground))]">Under 1 MB</p>
                   </button>
                   <button
                     onClick={() => {
@@ -846,7 +897,7 @@ export function WorkspaceView() {
                     className="p-2.5 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-left hover:border-[hsl(var(--primary))] transition-colors"
                   >
                     <p className="font-bold">Email Safe</p>
-                    <p className="text-[10px] text-[hsl(var(--muted-foreground))]">70% • 1280px</p>
+                    <p className="text-xs text-[hsl(var(--muted-foreground))]">70% • 1280px</p>
                   </button>
                   <button
                     onClick={() => {
@@ -856,7 +907,7 @@ export function WorkspaceView() {
                     className="p-2.5 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-left hover:border-[hsl(var(--primary))] transition-colors"
                   >
                     <p className="font-bold">Web Standard</p>
-                    <p className="text-[10px] text-[hsl(var(--muted-foreground))]">WebP • 82%</p>
+                    <p className="text-xs text-[hsl(var(--muted-foreground))]">WebP • 82%</p>
                   </button>
                   <button
                     onClick={() => {
@@ -865,7 +916,7 @@ export function WorkspaceView() {
                     className="p-2.5 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-left hover:border-[hsl(var(--primary))] transition-colors"
                   >
                     <p className="font-bold">High Quality</p>
-                    <p className="text-[10px] text-[hsl(var(--muted-foreground))]">Print • 95%</p>
+                    <p className="text-xs text-[hsl(var(--muted-foreground))]">Print • 95%</p>
                   </button>
                 </div>
               </div>
@@ -877,26 +928,28 @@ export function WorkspaceView() {
             <div className="space-y-5">
               {/* Dimensions */}
               <div className="space-y-3">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
                   Resize Dimensions
                 </span>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[11px] font-semibold text-[hsl(var(--muted-foreground))]">Width (px)</label>
+                    <label htmlFor="workspace-resize-width" className="text-xs font-semibold text-[hsl(var(--muted-foreground))]">Width (px)</label>
                     <input
+                      id="workspace-resize-width"
                       type="number"
                       value={targetWidth}
                       onChange={(e) => setTargetWidth(Number(e.target.value))}
-                      className="w-full mt-1 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-3 py-2 text-xs font-mono"
+                      className="w-full mt-1 min-h-[40px] rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-3 py-2 text-xs font-mono tabular-nums focus:outline-none focus:border-[hsl(var(--primary))]"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-semibold text-[hsl(var(--muted-foreground))]">Height (px)</label>
+                    <label htmlFor="workspace-resize-height" className="text-xs font-semibold text-[hsl(var(--muted-foreground))]">Height (px)</label>
                     <input
+                      id="workspace-resize-height"
                       type="number"
                       value={targetHeight}
                       onChange={(e) => setTargetHeight(Number(e.target.value))}
-                      className="w-full mt-1 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-3 py-2 text-xs font-mono"
+                      className="w-full mt-1 min-h-[40px] rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-3 py-2 text-xs font-mono tabular-nums focus:outline-none focus:border-[hsl(var(--primary))]"
                     />
                   </div>
                 </div>
@@ -912,7 +965,7 @@ export function WorkspaceView() {
 
               {/* Rotate & Flip */}
               <div className="space-y-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
                   Rotate & Orientation
                 </span>
                 <div className="grid grid-cols-2 gap-2 text-xs">
@@ -952,7 +1005,7 @@ export function WorkspaceView() {
           {/* TAB 3: CONVERT */}
           {activeTab === "convert" && (
             <div className="space-y-4">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
                 Select Output Format
               </span>
 
@@ -973,7 +1026,7 @@ export function WorkspaceView() {
                   >
                     <div>
                       <p className="text-xs font-bold text-[hsl(var(--foreground))]">{f.label}</p>
-                      <p className="text-[11px] text-[hsl(var(--muted-foreground))]">{f.sub}</p>
+                      <p className="text-xs text-[hsl(var(--muted-foreground))]">{f.sub}</p>
                     </div>
                     {targetFormat === f.format && (
                       <Check className="h-4 w-4 text-[hsl(var(--primary))]" />
@@ -987,18 +1040,19 @@ export function WorkspaceView() {
           {/* TAB 4: PRIVACY */}
           {activeTab === "privacy" && (
             <div className="space-y-4">
-              <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.3)] p-4 space-y-3">
+              <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.3)] p-4 space-y-3">
                 <div className="flex items-center gap-2">
-                  <Shield className="h-4 w-4 text-emerald-400" />
+                  <Shield className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
                   <span className="text-xs font-bold">Metadata Audit</span>
                 </div>
 
                 {metadataExif ? (
                   <div className="space-y-2 text-xs">
-                    <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300">
-                      ⚠️ Sensitive metadata found in file!
+                    <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-800 dark:text-amber-300 flex items-center gap-2 font-medium">
+                      <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>Sensitive metadata found in file</span>
                     </div>
-                    <ul className="space-y-1 text-[11px] text-[hsl(var(--muted-foreground))]">
+                    <ul className="space-y-1 text-xs text-[hsl(var(--muted-foreground))]">
                       {metadataExif.latitude && (
                         <li>• GPS Coordinates: Embedded physical location</li>
                       )}
@@ -1014,8 +1068,9 @@ export function WorkspaceView() {
                     </ul>
                   </div>
                 ) : metadataScanned ? (
-                  <p className="text-xs text-emerald-400 font-medium">
-                    ✓ Clean: No sensitive GPS or camera metadata detected.
+                  <p className="text-xs text-emerald-700 dark:text-emerald-400 font-medium flex items-center gap-1.5">
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>Clean: No sensitive GPS or camera metadata detected.</span>
                   </p>
                 ) : (
                   <p className="text-xs text-[hsl(var(--muted-foreground))]">
@@ -1031,12 +1086,12 @@ export function WorkspaceView() {
             <div className="space-y-4">
               {activeFile?.outputBlob ? (
                 <div className="space-y-4">
-                  <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-center space-y-2">
-                    <CheckCircle2 className="h-8 w-8 mx-auto text-emerald-400" />
-                    <h4 className="text-sm font-bold text-[hsl(var(--foreground))]">
-                      File Delivered & Ready
-                    </h4>
-                    <p className="text-xs font-mono text-emerald-400">
+                  <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-center space-y-2">
+                    <CheckCircle2 className="h-8 w-8 mx-auto text-emerald-700 dark:text-emerald-400" />
+                    <h3 className="text-sm font-bold text-[hsl(var(--foreground))]">
+                      File Delivered &amp; Ready
+                    </h3>
+                    <p className="text-xs font-mono text-emerald-700 dark:text-emerald-400">
                       {activeFile.outputName || activeFile.name}
                     </p>
                   </div>
@@ -1105,7 +1160,7 @@ export function WorkspaceView() {
             )}
           </Button>
 
-          <p className="text-[11px] text-center text-[hsl(var(--muted-foreground))] font-mono">
+          <p className="text-xs text-center text-[hsl(var(--muted-foreground))] font-mono">
             Ctrl + Enter to run • 100% In-Browser
           </p>
         </div>

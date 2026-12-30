@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import {
   FolderKanban,
   Trash2,
-  Sparkles,
   ArrowRight,
   Layers,
   Minimize2,
@@ -19,6 +18,7 @@ import {
   Scissors,
   FileCheck,
   PenLine,
+  Sparkles,
 } from "lucide-react";
 import { FileCard } from "@/components/upload/FileCard";
 import { DropZone } from "@/components/upload/DropZone";
@@ -60,10 +60,12 @@ export function StagedFilesSummary({
     (f) => f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf")
   );
   const otherFiles = files.filter(
-    (f) => !f.type.startsWith("image/") && f.type !== "application/pdf" && !f.name.toLowerCase().endsWith(".pdf")
+    (f) =>
+      !f.type.startsWith("image/") &&
+      f.type !== "application/pdf" &&
+      !f.name.toLowerCase().endsWith(".pdf")
   );
 
-  // Compute smart recommendations based on payload structure
   const recommendations: SmartAction[] = [];
 
   if (imageFiles.length > 0 && pdfFiles.length === 0 && otherFiles.length === 0) {
@@ -71,7 +73,7 @@ export function StagedFilesSummary({
       recommendations.push(
         {
           label: "Compress Image",
-          desc: "Reduce file weight while keeping sharpness",
+          desc: "Reduce file weight while preserving crisp detail",
           href: "/compress-image",
           icon: Minimize2,
           badge: "Quality & Size",
@@ -79,7 +81,7 @@ export function StagedFilesSummary({
         },
         {
           label: "Resize Dimensions",
-          desc: "Scale pixels, percentages, or standard presets",
+          desc: "Scale exact width, height, or social presets",
           href: "/resize-image",
           icon: Maximize2,
         },
@@ -91,19 +93,19 @@ export function StagedFilesSummary({
         },
         {
           label: "Crop & Rotate",
-          desc: "Frame aspect ratios, straighten, and flip",
+          desc: "Frame aspect ratios, rotate, and flip",
           href: "/crop-image",
           icon: Crop,
         },
         {
           label: "Smart 'Under X MB'",
-          desc: "Hit exact portal limits (<200KB, <1MB)",
+          desc: "Hit strict portal limits (<200KB, <1MB)",
           href: "/smart-compress",
           icon: Sparkles,
         },
         {
           label: "Remove Metadata",
-          desc: "Strip private camera EXIF & GPS tags",
+          desc: "Strip private camera EXIF & GPS coordinates",
           href: "/image-metadata",
           icon: Shield,
         }
@@ -115,24 +117,24 @@ export function StagedFilesSummary({
           desc: `Resize, convert, compress & rename all ${imageFiles.length} images`,
           href: "/batch",
           icon: Layers,
-          badge: "Bulk Automation",
+          badge: "Batch Pipeline",
           primary: true,
         },
         {
           label: "Images to PDF",
-          desc: "Compile all photos into a single paginated document",
+          desc: "Compile photos into a paginated A4/Letter PDF",
           href: "/images-to-pdf",
           icon: FileText,
         },
         {
           label: "Batch Rename",
-          desc: "Standardize into clean numbered templates",
+          desc: "Standardize filenames into numbered templates",
           href: "/batch-rename",
           icon: PenLine,
         },
         {
           label: "Compress All",
-          desc: "Batch shrink images to save storage",
+          desc: "Bulk compress images before saving or sharing",
           href: "/compress-image",
           icon: Minimize2,
         }
@@ -143,15 +145,15 @@ export function StagedFilesSummary({
       recommendations.push(
         {
           label: "Compress PDF",
-          desc: "Optimize internal streams to meet portal limits",
+          desc: "Optimize internal streams to shrink document weight",
           href: "/pdf-compress",
           icon: Minimize2,
-          badge: "Optimize Streams",
+          badge: "Stream Opt",
           primary: true,
         },
         {
           label: "Split & Extract Pages",
-          desc: "Extract specific page ranges or single sheets",
+          desc: "Extract page ranges or burst pages cleanly",
           href: "/pdf-split",
           icon: Scissors,
         },
@@ -163,7 +165,7 @@ export function StagedFilesSummary({
         },
         {
           label: "PDF Studio",
-          desc: "Comprehensive visual PDF page workbench",
+          desc: "Complete interactive visual PDF workbench",
           href: "/pdf-studio",
           icon: FileText,
         }
@@ -172,7 +174,7 @@ export function StagedFilesSummary({
       recommendations.push(
         {
           label: "Merge PDFs",
-          desc: `Combine ${pdfFiles.length} PDF files into one ordered document`,
+          desc: `Combine ${pdfFiles.length} PDF files into one document`,
           href: "/pdf-merge",
           icon: FilePlus,
           badge: "Combine All",
@@ -180,38 +182,37 @@ export function StagedFilesSummary({
         },
         {
           label: "PDF Studio",
-          desc: "Interactive visual workbench for multiple documents",
+          desc: "Interactive page workbench across loaded PDFs",
           href: "/pdf-studio",
           icon: FileText,
         },
         {
           label: "Universal Inspector",
-          desc: "Analyze document dictionaries and metadata",
+          desc: "Inspect dictionaries and PDF properties",
           href: "/inspect",
           icon: FileCheck,
         }
       );
     }
   } else {
-    // Mixed or generic file set
     recommendations.push(
       {
         label: "Universal File Inspector",
-        desc: "Inspect MIME types, resolutions, EXIF, and structures",
+        desc: "Audit MIME signatures, resolution, EXIF & properties",
         href: "/inspect",
         icon: FileCheck,
-        badge: "Inspect Metadata",
+        badge: "Inspect Specs",
         primary: true,
       },
       {
         label: "File Workspace",
-        desc: "Manage and preview mixed files in unified station",
+        desc: "Manage and route mixed files from one tray",
         href: "/workspace",
         icon: FolderKanban,
       },
       {
         label: "Batch Rename",
-        desc: "Standardize file sequence names in bulk",
+        desc: "Rename mixed filenames with live template preview",
         href: "/batch-rename",
         icon: PenLine,
       }
@@ -230,24 +231,24 @@ export function StagedFilesSummary({
       : `Your ${files.length} Files`;
 
   return (
-    <div className="animate-scale-in rounded-3xl border border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] backdrop-blur-2xl p-4 sm:p-6 shadow-2xl space-y-5">
-      {/* Workspace Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--glass-border)] pb-4">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[hsl(var(--primary)/0.12)] text-[hsl(var(--primary))]">
+    <div className="animate-scale-in rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[hsl(var(--card))] p-4 sm:p-6 shadow-[var(--glass-shadow)] space-y-5">
+      {/* Header Tray */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[hsl(var(--border))] pb-4">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] text-[hsl(var(--primary))]">
             <FolderKanban className="h-5 w-5" aria-hidden="true" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold text-[hsl(var(--foreground))]">
-                Smart File Drop Ready
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="font-display text-base font-bold text-[hsl(var(--foreground))]">
+                Session Tray Ready
               </h2>
               <Badge variant="default" className="text-[11px] font-mono tabular-nums">
-                <TabularNum value={files.length} /> {files.length === 1 ? "file" : "files"} • {formatBytes(totalSize)}
+                <TabularNum value={files.length} /> {files.length === 1 ? "file" : "files"} · {formatBytes(totalSize)}
               </Badge>
             </div>
-            <p className="text-xs text-[hsl(var(--muted-foreground))]">
-              Choose an action below to route files directly into that tool with 0 re-uploading
+            <p className="text-xs text-[hsl(var(--muted-foreground))] truncate">
+              Choose an operation below to launch directly without re-selecting
             </p>
           </div>
         </div>
@@ -255,10 +256,10 @@ export function StagedFilesSummary({
         <div className="flex items-center gap-2">
           <Link
             href="/workspace"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[hsl(var(--primary)/0.4)] bg-[hsl(var(--primary)/0.12)] px-3.5 py-1.5 text-xs font-semibold text-[hsl(var(--primary))] hover:bg-[hsl(var(--primary)/0.2)] transition-colors cursor-pointer touch-manipulation"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--radius)] border border-[hsl(var(--primary)/0.5)] bg-[hsl(var(--primary)/0.1)] px-3 py-1.5 text-xs font-semibold text-[hsl(var(--primary))] hover:bg-[hsl(var(--primary)/0.16)] transition-colors cursor-pointer touch-manipulation"
           >
             <FolderKanban className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Open Full Workspace</span>
+            <span>Open Workspace</span>
           </Link>
           <Button
             variant="ghost"
@@ -272,7 +273,7 @@ export function StagedFilesSummary({
         </div>
       </div>
 
-      {/* File Preview List (Compact) */}
+      {/* Preview Queue */}
       <div className="max-h-52 overflow-y-auto space-y-2 pr-1">
         {files.slice(0, 4).map((f) => (
           <FileCard
@@ -286,21 +287,20 @@ export function StagedFilesSummary({
           <button
             type="button"
             onClick={onOpenWorkspace}
-            className="w-full min-h-[44px] rounded-lg border border-dashed border-[hsl(var(--border))] py-2.5 text-center text-xs font-medium text-[hsl(var(--primary))] hover:bg-[hsl(var(--secondary))] transition-colors cursor-pointer touch-manipulation"
+            className="w-full min-h-[44px] rounded-[var(--radius)] border border-dashed border-[hsl(var(--border))] py-2.5 text-center text-xs font-medium text-[hsl(var(--primary))] hover:bg-[hsl(var(--secondary))] transition-colors cursor-pointer touch-manipulation"
           >
-            + <TabularNum value={files.length - 4} /> more files in session (Click to view in Workspace)
+            + <TabularNum value={files.length - 4} /> more files in session (Open Workspace Drawer)
           </button>
         )}
       </div>
 
-      {/* Recommended Contextual Actions */}
+      {/* Contextual Operations */}
       <div>
-        <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[hsl(var(--primary))] flex items-center gap-1.5">
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Recommended Actions for {categoryHeadline}</span>
+        <p className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
+          Recommended Operations for {categoryHeadline}
         </p>
 
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3">
           {recommendations.map((act) => {
             const Icon = act.icon;
             return (
@@ -308,14 +308,14 @@ export function StagedFilesSummary({
                 key={act.href + act.label}
                 type="button"
                 onClick={() => router.push(act.href)}
-                className={`group flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all min-h-[64px] cursor-pointer touch-manipulation ${
+                className={`group flex items-start gap-2.5 rounded-[var(--radius)] border p-3 text-left transition-colors min-h-[64px] cursor-pointer touch-manipulation ${
                   act.primary
-                    ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary)/0.1)] shadow-xs hover:bg-[hsl(var(--primary)/0.15)]"
-                    : "border-[hsl(var(--border))] bg-[hsl(var(--background))] hover:border-[hsl(var(--primary)/0.6)] hover:bg-[hsl(var(--secondary)/0.6)]"
+                    ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary)/0.08)] hover:bg-[hsl(var(--primary)/0.14)]"
+                    : "border-[hsl(var(--border))] bg-[hsl(var(--background))] hover:border-[var(--border-strong)] hover:bg-[hsl(var(--secondary))]"
                 }`}
               >
                 <div
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] ${
                     act.primary
                       ? "bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]"
                       : "bg-[hsl(var(--secondary))] text-[hsl(var(--primary))]"
@@ -325,19 +325,14 @@ export function StagedFilesSummary({
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-1">
-                    <p className="text-xs font-bold text-[hsl(var(--foreground))] group-hover:text-[hsl(var(--primary))] truncate">
+                    <p className="text-xs font-semibold text-[hsl(var(--foreground))] group-hover:text-[hsl(var(--primary))] truncate">
                       {act.label}
                     </p>
-                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[hsl(var(--muted-foreground))] transition-transform group-hover:translate-x-0.5 group-hover:text-[hsl(var(--primary))]" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[hsl(var(--muted-foreground))] group-hover:text-[hsl(var(--primary))]" aria-hidden="true" />
                   </div>
                   <p className="mt-0.5 text-[11px] text-[hsl(var(--muted-foreground))] line-clamp-1">
                     {act.desc}
                   </p>
-                  {act.badge && (
-                    <span className="inline-block mt-1 text-[9px] font-mono text-[hsl(var(--primary))] font-semibold">
-                      {act.badge}
-                    </span>
-                  )}
                 </div>
               </button>
             );
@@ -345,14 +340,14 @@ export function StagedFilesSummary({
         </div>
       </div>
 
-      {/* Add More Files Drop Bar */}
+      {/* Append Drop Bar */}
       <div className="pt-1">
         <DropZone
           onFiles={onAddMoreFiles}
           label="Add more files to this session"
           sublabel=""
           formats={[]}
-          className="py-3 sm:py-4 border border-dashed bg-[hsl(var(--background)/0.5)] min-h-[44px]"
+          className="py-3 sm:py-4 border border-dashed bg-[hsl(var(--background))] min-h-[44px]"
         />
       </div>
     </div>

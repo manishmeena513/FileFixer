@@ -208,18 +208,18 @@ export default function PdfStudioPage() {
         ) : (
           <div className="space-y-6">
             {/* Action Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-xl shadow-xl">
-              <div className="flex items-center gap-2 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))]">
+              <div className="flex items-center gap-2 text-xs min-w-0">
                 <span className="font-bold text-[hsl(var(--foreground))] truncate max-w-xs">
                   {pdfFile.name}
                 </span>
-                <Badge variant="outline" className="font-mono tabular-nums border-[var(--glass-border)]">
+                <Badge variant="outline" className="font-mono tabular-nums border-[hsl(var(--border))] shrink-0">
                   <span className="tabular-nums font-semibold">{pages.length}</span> Pages •{" "}
                   <span className="tabular-nums font-semibold">{formatBytes(pdfFile.size)}</span>
                 </Badge>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Button
                   variant="outline"
                   onClick={() => fileInputRef.current?.click()}
@@ -247,7 +247,7 @@ export default function PdfStudioPage() {
                 {savedBlob && (
                   <Button
                     onClick={handleDownload}
-                    className="min-h-[44px] px-4 py-2 text-xs font-semibold touch-manipulation bg-[hsl(var(--success))] hover:bg-emerald-600 text-[hsl(var(--success-foreground))]"
+                    className="min-h-[44px] px-4 py-2 text-xs font-semibold touch-manipulation bg-[hsl(var(--success))] hover:bg-[hsl(var(--success)/0.9)] text-[hsl(var(--success-foreground))]"
                   >
                     <Download className="h-4 w-4 mr-1.5" /> Download
                   </Button>
@@ -256,26 +256,26 @@ export default function PdfStudioPage() {
             </div>
 
             {/* Thumbnail Page Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {pages.map((p, idx) => (
                 <div
                   key={p.id}
-                  className="group relative flex flex-col rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] backdrop-blur-md p-3 space-y-3 transition-all hover:border-[var(--glass-border-luminous)] shadow-md"
+                  className="group relative flex flex-col rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-3 space-y-3 transition-colors hover:border-[hsl(var(--foreground)/0.25)]"
                 >
                   {/* Header: Page Number Badge */}
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="font-bold border border-[var(--glass-border)] bg-[var(--glass-surface)] px-2 py-0.5 rounded-md text-[hsl(var(--foreground))] tabular-nums">
+                    <span className="font-bold border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] px-2 py-0.5 rounded-md text-[hsl(var(--foreground))] tabular-nums">
                       Page <span className="tabular-nums">{idx + 1}</span>
                     </span>
                     {p.rotation > 0 && (
-                      <span className="text-[10px] text-emerald-700 dark:text-emerald-400 tabular-nums font-semibold">
+                      <span className="text-[11px] text-emerald-700 dark:text-emerald-400 tabular-nums font-semibold">
                         {p.rotation}°
                       </span>
                     )}
                   </div>
 
                   {/* Preview Box */}
-                  <div className="flex items-center justify-center bg-black/30 rounded-xl aspect-[3/4] overflow-hidden p-2 border border-[var(--glass-border)]">
+                  <div className="flex items-center justify-center bg-[hsl(var(--secondary)/0.6)] rounded-lg aspect-[3/4] overflow-hidden p-2 border border-[hsl(var(--border))]">
                     {p.thumbnailUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -290,12 +290,12 @@ export default function PdfStudioPage() {
                   </div>
 
                   {/* Page Controls Toolbar */}
-                  <div className="grid grid-cols-5 gap-1 pt-1 border-t border-[var(--glass-border)]">
+                  <div className="grid grid-cols-5 gap-1 pt-1 border-t border-[hsl(var(--border))]">
                     <button
                       type="button"
                       onClick={() => movePage(idx, "left")}
                       disabled={idx === 0}
-                      className="min-h-[44px] min-w-[44px] rounded-lg border border-[var(--glass-border)] bg-[var(--glass-surface)] disabled:opacity-30 hover:border-[var(--glass-border-luminous)] flex items-center justify-center touch-manipulation text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
+                      className="min-h-[44px] min-w-[44px] rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] disabled:opacity-30 hover:border-[hsl(var(--foreground)/0.3)] flex items-center justify-center touch-manipulation text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] cursor-pointer"
                       title="Move page left"
                       aria-label={`Move page ${idx + 1} left`}
                     >
@@ -305,7 +305,7 @@ export default function PdfStudioPage() {
                       type="button"
                       onClick={() => movePage(idx, "right")}
                       disabled={idx === pages.length - 1}
-                      className="min-h-[44px] min-w-[44px] rounded-lg border border-[var(--glass-border)] bg-[var(--glass-surface)] disabled:opacity-30 hover:border-[var(--glass-border-luminous)] flex items-center justify-center touch-manipulation text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
+                      className="min-h-[44px] min-w-[44px] rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] disabled:opacity-30 hover:border-[hsl(var(--foreground)/0.3)] flex items-center justify-center touch-manipulation text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] cursor-pointer"
                       title="Move page right"
                       aria-label={`Move page ${idx + 1} right`}
                     >
@@ -314,7 +314,7 @@ export default function PdfStudioPage() {
                     <button
                       type="button"
                       onClick={() => rotatePage(idx)}
-                      className="min-h-[44px] min-w-[44px] rounded-lg border border-[var(--glass-border)] bg-[var(--glass-surface)] hover:border-[var(--glass-border-luminous)] flex items-center justify-center touch-manipulation text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--primary))]"
+                      className="min-h-[44px] min-w-[44px] rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] hover:border-[hsl(var(--primary))] flex items-center justify-center touch-manipulation text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--primary))] cursor-pointer"
                       title="Rotate 90° Clockwise"
                       aria-label={`Rotate page ${idx + 1} clockwise`}
                     >
@@ -323,7 +323,7 @@ export default function PdfStudioPage() {
                     <button
                       type="button"
                       onClick={() => duplicatePage(idx)}
-                      className="min-h-[44px] min-w-[44px] rounded-lg border border-[var(--glass-border)] bg-[var(--glass-surface)] hover:border-[var(--glass-border-luminous)] flex items-center justify-center touch-manipulation text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
+                      className="min-h-[44px] min-w-[44px] rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] hover:border-[hsl(var(--foreground)/0.3)] flex items-center justify-center touch-manipulation text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] cursor-pointer"
                       title="Duplicate page"
                       aria-label={`Duplicate page ${idx + 1}`}
                     >
@@ -332,7 +332,7 @@ export default function PdfStudioPage() {
                     <button
                       type="button"
                       onClick={() => removePage(idx)}
-                      className="min-h-[44px] min-w-[44px] rounded-lg border border-[var(--glass-border)] bg-[var(--glass-surface)] hover:bg-[hsl(var(--destructive)/0.1)] hover:text-[hsl(var(--destructive))] flex items-center justify-center touch-manipulation text-[hsl(var(--muted-foreground))]"
+                      className="min-h-[44px] min-w-[44px] rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] hover:bg-[hsl(var(--destructive)/0.1)] hover:text-[hsl(var(--destructive))] flex items-center justify-center touch-manipulation text-[hsl(var(--muted-foreground))] cursor-pointer"
                       title="Delete page"
                       aria-label={`Delete page ${idx + 1}`}
                     >

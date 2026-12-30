@@ -99,14 +99,14 @@ export function WorkspaceDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/65 backdrop-blur-md animate-fade-in"
+      className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-md animate-fade-in"
       onClick={() => setWorkspaceOpen(false)}
       role="dialog"
       aria-modal="true"
       aria-label="Temporary Local File Workspace"
     >
       <div
-        className="relative flex h-full w-full max-w-lg flex-col border-l border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] backdrop-blur-2xl shadow-2xl animate-scale-in"
+        className="relative flex h-full w-full max-w-lg flex-col border-l border-[hsl(var(--border))] bg-[hsl(var(--card))] shadow-xl animate-fade-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -139,20 +139,20 @@ export function WorkspaceDrawer() {
 
         {/* Status Summary Bar */}
         {totalCount > 0 && (
-          <div className="grid grid-cols-4 gap-2 border-b border-[var(--glass-border)] bg-[var(--glass-surface)]/80 backdrop-blur-sm px-5 py-3 text-center">
-            <div className="rounded-lg bg-[hsl(var(--secondary)/0.6)] px-2 py-1.5">
-              <p className="text-[11px] text-[hsl(var(--muted-foreground))]">Total</p>
+          <div className="grid grid-cols-4 gap-2 border-b border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.45)] px-5 py-3 text-center">
+            <div className="rounded-lg bg-[hsl(var(--card))] border border-[hsl(var(--border)/0.7)] px-2 py-1.5">
+              <p className="text-[11px] font-medium text-[hsl(var(--muted-foreground))]">Total</p>
               <p className="text-sm font-bold tabular-nums font-mono">{totalCount}</p>
             </div>
-            <div className="rounded-lg bg-[hsl(var(--secondary)/0.6)] px-2 py-1.5">
-              <p className="text-[11px] text-[hsl(var(--muted-foreground))]">Ready</p>
+            <div className="rounded-lg bg-[hsl(var(--card))] border border-[hsl(var(--border)/0.7)] px-2 py-1.5">
+              <p className="text-[11px] font-medium text-[hsl(var(--muted-foreground))]">Ready</p>
               <p className="text-sm font-bold text-[hsl(var(--foreground))] tabular-nums font-mono">
                 {pendingCount}
               </p>
             </div>
-            <div className="rounded-lg bg-emerald-500/10 px-2 py-1.5">
-              <p className="text-[11px] text-emerald-500">Done</p>
-              <p className="text-sm font-bold text-emerald-500 tabular-nums font-mono">
+            <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-2 py-1.5">
+              <p className="text-[11px] font-medium text-emerald-700 dark:text-emerald-400">Done</p>
+              <p className="text-sm font-bold text-emerald-700 dark:text-emerald-400 tabular-nums font-mono">
                 {doneFiles.length}
               </p>
             </div>
@@ -178,8 +178,8 @@ export function WorkspaceDrawer() {
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
           {totalCount === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[var(--glass-border)] bg-[var(--glass-surface)]/50 p-8 text-center my-6">
-              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[hsl(var(--primary)/0.1)] text-[hsl(var(--primary))]">
+            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.35)] p-8 text-center my-6">
+              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--primary)/0.12)] text-[hsl(var(--primary))]">
                 <FolderKanban className="h-7 w-7" />
               </div>
               <h3 className="text-base font-semibold mb-1">
@@ -199,9 +199,9 @@ export function WorkspaceDrawer() {
           ) : (
             <>
               {/* Compatible Tool Switcher */}
-              <div className="rounded-2xl border border-[var(--glass-border-luminous)] bg-[var(--glass-surface)]/80 p-3.5 backdrop-blur-sm">
+              <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.3)] p-3.5">
                 <div className="flex items-center justify-between mb-2.5">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[hsl(var(--primary))] flex items-center gap-1.5">
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[hsl(var(--primary))] flex items-center gap-1.5">
                     <Sparkles className="h-3.5 w-3.5" />
                     Send Workspace Files To Tool
                   </span>
@@ -322,13 +322,13 @@ export function WorkspaceDrawer() {
                   return (
                     <div
                       key={item.id}
-                      className="flex items-center gap-3 rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface)]/60 hover:border-[var(--glass-border-luminous)] p-3 transition-colors"
+                      className="flex items-center gap-3 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] hover:border-[hsl(var(--foreground)/0.25)] p-3 transition-colors"
                     >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[hsl(var(--secondary))]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--secondary))]">
                         {isImage ? (
                           <FileImage className="h-5 w-5 text-[hsl(var(--primary))]" />
                         ) : isPdf ? (
-                          <FileText className="h-5 w-5 text-emerald-500" />
+                          <FileText className="h-5 w-5 text-emerald-700 dark:text-emerald-400" />
                         ) : (
                           <FileIcon className="h-5 w-5 text-[hsl(var(--muted-foreground))]" />
                         )}
@@ -346,7 +346,7 @@ export function WorkspaceDrawer() {
                             </span>
                           )}
                           {item.outputSize !== undefined && (
-                            <span className="text-emerald-500 font-medium tabular-nums font-mono">
+                            <span className="text-emerald-700 dark:text-emerald-400 font-medium tabular-nums font-mono">
                               → {formatBytes(item.outputSize)}
                             </span>
                           )}
@@ -405,7 +405,7 @@ export function WorkspaceDrawer() {
 
         {/* Footer Actions */}
         {totalCount > 0 && (
-          <div className="border-t border-[var(--glass-border)] bg-[var(--glass-surface)]/90 backdrop-blur-md p-4 pb-safe space-y-2.5">
+          <div className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4 pb-safe space-y-2.5">
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
               {doneFiles.length > 0 && (
                 <Button

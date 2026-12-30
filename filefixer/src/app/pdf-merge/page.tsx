@@ -186,7 +186,7 @@ export default function PdfMergePage() {
 
         {items.length > 0 && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between border-b border-[var(--glass-border)] pb-3">
+            <div className="flex items-center justify-between border-b border-[hsl(var(--border))] pb-3">
               <span className="text-sm font-semibold text-[hsl(var(--foreground))]">
                 Merge Order (<span className="tabular-nums font-mono">{items.length}</span> files)
               </span>
@@ -205,10 +205,10 @@ export default function PdfMergePage() {
               {items.map((it, idx) => (
                 <div
                   key={it.id}
-                  className="flex items-center justify-between gap-4 rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] backdrop-blur-md p-3 shadow-sm hover:border-[var(--glass-border-luminous)] transition-all"
+                  className="flex items-center justify-between gap-4 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-3 hover:border-[hsl(var(--foreground)/0.25)] transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--glass-border)] bg-[var(--glass-surface)] text-xs font-mono font-bold text-[hsl(var(--primary))] tabular-nums">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] text-xs font-mono font-bold text-[hsl(var(--primary))] tabular-nums">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <FileText className="h-5 w-5 flex-shrink-0 text-[hsl(var(--muted-foreground))]" />
@@ -289,14 +289,14 @@ export default function PdfMergePage() {
 
         {/* Result ready card */}
         {mergedBlob && mergedStats && (
-          <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 backdrop-blur-md p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <CheckCircle2 className="h-6 w-6 text-emerald-700 dark:text-emerald-400 flex-shrink-0" />
               <div>
                 <p className="font-bold text-sm text-[hsl(var(--foreground))]">
                   Merged PDF Document Ready
                 </p>
-                <p className="text-xs text-[hsl(var(--muted-foreground))] mt-0.5">
+                <p className="text-xs text-[hsl(var(--muted-foreground))] mt-0.5 font-mono">
                   Total <span className="tabular-nums font-medium text-[hsl(var(--foreground))]">{mergedStats.count}</span> pages · <span className="tabular-nums font-medium text-[hsl(var(--foreground))]">{formatBytes(mergedStats.size)}</span>
                 </p>
               </div>
@@ -305,7 +305,7 @@ export default function PdfMergePage() {
             <Button
               size="lg"
               onClick={handleDownload}
-              className="w-full sm:w-auto min-h-[44px] touch-manipulation bg-[hsl(var(--success))] hover:bg-emerald-600 text-[hsl(var(--success-foreground))] font-semibold"
+              className="w-full sm:w-auto min-h-[44px] touch-manipulation bg-[hsl(var(--success))] hover:bg-[hsl(var(--success)/0.9)] text-[hsl(var(--success-foreground))] font-semibold"
             >
               <Download className="h-4 w-4 mr-2" />
               Download merged_document.pdf

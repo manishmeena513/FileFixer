@@ -225,9 +225,9 @@ export default function SmartCompressPage() {
           ) : (
             <div className="space-y-5">
               {/* File card */}
-              <div className="flex items-center justify-between rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-xl p-4 shadow-lg">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] text-[hsl(var(--primary))] shadow-sm">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] text-[hsl(var(--primary))]">
                     {isImage ? (
                       <ImageIcon className="h-5 w-5" />
                     ) : (
@@ -254,7 +254,7 @@ export default function SmartCompressPage() {
                     setLiveAttempts([]);
                     setFinalResult(null);
                   }}
-                  className="min-h-[44px] touch-manipulation"
+                  className="min-h-[44px] touch-manipulation shrink-0"
                 >
                   Change File
                 </Button>
@@ -268,14 +268,14 @@ export default function SmartCompressPage() {
                     outputSize={finalResult.bestSize}
                   />
                   {origPreviewUrl && outPreviewUrl && (
-                    <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-xl p-3 shadow-lg">
-                      <p className="mb-2 text-xs font-medium text-[hsl(var(--muted-foreground))] text-center tabular-nums">
+                    <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-3">
+                      <p className="mb-2 text-xs font-mono font-medium text-[hsl(var(--muted-foreground))] text-center tabular-nums">
                         Drag slider to compare Original vs {targetFormatted} Target Result
                       </p>
                       <CompareSlider
                         originalUrl={origPreviewUrl}
                         outputUrl={outPreviewUrl}
-                        className="h-64 sm:h-80 w-full rounded-xl"
+                        className="h-64 sm:h-80 w-full rounded-lg border border-[hsl(var(--border))]"
                       />
                     </div>
                   )}
@@ -284,13 +284,13 @@ export default function SmartCompressPage() {
 
               {/* Live attempts progress dashboard */}
               {(isProcessing || liveAttempts.length > 0) && (
-                <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-xl p-5 sm:p-6 space-y-4 shadow-xl">
+                <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-sm font-bold text-[hsl(var(--foreground))] flex items-center gap-2">
                       <Target className="h-4 w-4 text-[hsl(var(--primary))]" />
                       Progressive Optimization Passes
                     </h3>
-                    <Badge variant="outline" className="font-mono text-xs tabular-nums border-[var(--glass-border)]">
+                    <Badge variant="outline" className="font-mono text-xs tabular-nums border-[hsl(var(--border))]">
                       Goal: &lt; {targetFormatted} (
                       {formatBytes(targetMB * 1024 * 1024)})
                     </Badge>
@@ -298,7 +298,7 @@ export default function SmartCompressPage() {
 
                   <div className="space-y-2">
                     {/* Original baseline */}
-                    <div className="flex items-center justify-between p-3 rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] text-xs">
+                    <div className="flex items-center justify-between p-3 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.45)] text-xs">
                       <span className="font-medium text-[hsl(var(--muted-foreground))]">
                         Original Baseline
                       </span>
@@ -311,17 +311,17 @@ export default function SmartCompressPage() {
                     {liveAttempts.map((attempt) => (
                       <div
                         key={attempt.attemptNumber}
-                        className={`animate-slide-up flex items-center justify-between p-3 rounded-xl border text-xs transition-all ${
+                        className={`animate-slide-up flex items-center justify-between p-3 rounded-lg border text-xs transition-colors ${
                           attempt.success
                             ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                            : "border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] text-[hsl(var(--foreground))]"
+                            : "border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))]"
                         }`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           {attempt.success ? (
-                            <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                            <CheckCircle2 className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                           ) : (
-                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--muted))] text-[10px] font-mono font-bold text-[hsl(var(--muted-foreground))] tabular-nums">
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--muted))] text-xs font-mono font-bold text-[hsl(var(--muted-foreground))] tabular-nums">
                               {attempt.attemptNumber}
                             </span>
                           )}
@@ -334,7 +334,7 @@ export default function SmartCompressPage() {
                             {formatBytes(attempt.sizeBytes)}
                           </span>
                           {attempt.success && (
-                            <Badge variant="success" className="text-[10px]">
+                            <Badge variant="success" className="text-xs">
                               Target Met
                             </Badge>
                           )}
@@ -357,8 +357,8 @@ export default function SmartCompressPage() {
 
         {/* Right: Target controls & Final result */}
         <div className="space-y-6">
-          <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-xl p-5 sm:p-6 space-y-5 shadow-xl">
-            <h2 className="text-base font-bold text-[hsl(var(--foreground))]">
+          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-5">
+            <h2 className="text-base font-bold font-display tracking-tight text-[hsl(var(--foreground))]">
               Select Target Size
             </h2>
 
@@ -374,14 +374,14 @@ export default function SmartCompressPage() {
                       setTargetMB(p.val);
                       setCustomInput(String(p.val));
                     }}
-                    className={`flex flex-col items-start justify-center p-3 rounded-xl border text-left transition-all min-h-[54px] touch-manipulation tabular-nums ${
+                    className={`flex flex-col items-start justify-center p-3 rounded-lg border text-left transition-colors min-h-[54px] touch-manipulation tabular-nums cursor-pointer ${
                       active
-                        ? "border-blue-400/50 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25"
-                        : "border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] text-[hsl(var(--foreground))] hover:border-[var(--glass-border-luminous)]"
+                        ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-sm font-semibold"
+                        : "border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))] hover:border-[hsl(var(--foreground)/0.3)] hover:bg-[hsl(var(--secondary)/0.5)]"
                     }`}
                   >
-                    <span className={`text-xs font-bold ${active ? "text-white" : "text-[hsl(var(--foreground))]"}`}>{p.label}</span>
-                    <span className={`text-[10px] ${active ? "text-blue-100" : "text-[hsl(var(--muted-foreground))]"}`}>
+                    <span className={`text-xs font-mono font-bold ${active ? "text-[hsl(var(--primary-foreground))]" : "text-[hsl(var(--foreground))]"}`}>{p.label}</span>
+                    <span className={`text-xs ${active ? "text-[hsl(var(--primary-foreground)/0.85)]" : "text-[hsl(var(--muted-foreground))]"}`}>
                       {p.sub}
                     </span>
                   </button>
@@ -390,11 +390,12 @@ export default function SmartCompressPage() {
             </div>
 
             {/* Custom MB input */}
-            <div className="space-y-1.5 pt-3 border-t border-[var(--glass-border)]">
-              <label className="text-xs font-semibold text-[hsl(var(--foreground))]">
+            <div className="space-y-1.5 pt-3 border-t border-[hsl(var(--border))]">
+              <label htmlFor="smart-custom-target-mb" className="text-xs font-semibold text-[hsl(var(--foreground))]">
                 Custom Target Size (MB)
               </label>
               <input
+                id="smart-custom-target-mb"
                 type="number"
                 step="0.05"
                 min="0.05"
@@ -407,10 +408,10 @@ export default function SmartCompressPage() {
                     setTargetMB(parsed);
                   }
                 }}
-                className="w-full rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] px-3.5 py-2.5 text-sm font-mono text-[hsl(var(--foreground))] min-h-[44px] tabular-nums focus:outline-none focus:border-[var(--glass-border-luminous)] focus:ring-2 focus:ring-[hsl(var(--ring)/0.3)]"
+                className="w-full rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-3.5 py-2.5 text-sm font-mono text-[hsl(var(--foreground))] min-h-[44px] tabular-nums focus:outline-none focus:border-[hsl(var(--primary))] focus:ring-2 focus:ring-[hsl(var(--ring)/0.3)]"
               />
-              <p className="text-[11px] text-[hsl(var(--muted-foreground))]">
-                Tip: Enter 0.1 for 100 KB, 0.5 for 500 KB, or 2 for 2 MB.
+              <p className="text-xs text-[hsl(var(--muted-foreground))] text-pretty">
+                Tip: Enter 0.1 for 100 KB, 0.5 for 500 KB, or 2 for 2&nbsp;MB.
               </p>
             </div>
 
@@ -439,7 +440,7 @@ export default function SmartCompressPage() {
           {/* Download card */}
           {finalResult && selectedFile && (
             <div
-              className={`animate-slide-up rounded-2xl border p-5 space-y-4 ${
+              className={`animate-slide-up rounded-xl border p-5 space-y-4 ${
                 finalResult.achieved
                   ? "border-emerald-500/35 bg-emerald-500/10"
                   : "border-amber-500/35 bg-amber-500/10"
@@ -471,13 +472,13 @@ export default function SmartCompressPage() {
               )}
 
               <div className="text-xs space-y-1 text-[hsl(var(--muted-foreground))]">
-                <p className="tabular-nums">
+                <p className="tabular-nums font-mono">
                   Original:{" "}
                   <strong className="text-[hsl(var(--foreground))]">
                     {formatBytes(finalResult.originalSize)}
                   </strong>
                 </p>
-                <p className="text-emerald-700 dark:text-emerald-400 font-semibold tabular-nums">
+                <p className="text-emerald-700 dark:text-emerald-400 font-mono font-semibold tabular-nums">
                   Final Result:{" "}
                   <strong>{formatBytes(finalResult.bestSize)}</strong>
                 </p>
@@ -486,7 +487,7 @@ export default function SmartCompressPage() {
               <Button
                 size="lg"
                 onClick={handleDownload}
-                className="w-full min-h-[48px] bg-[hsl(var(--success))] hover:bg-emerald-600 text-[hsl(var(--success-foreground))] font-semibold touch-manipulation tabular-nums"
+                className="w-full min-h-[48px] bg-[hsl(var(--success))] hover:bg-[hsl(var(--success)/0.9)] text-[hsl(var(--success-foreground))] font-semibold touch-manipulation tabular-nums"
               >
                 <Download className="h-4 w-4" />
                 Download ({formatBytes(finalResult.bestSize)})

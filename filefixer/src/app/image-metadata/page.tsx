@@ -194,7 +194,7 @@ export default function ImageMetadataPage() {
       ) : (
         <div className="space-y-6">
           {/* File summary bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4">
             <div className="min-w-0">
               <p className="font-semibold text-sm text-[hsl(var(--foreground))] truncate max-w-md">
                 {selectedFile.name}
@@ -228,7 +228,7 @@ export default function ImageMetadataPage() {
           {metadata?.hasGps &&
           metadata.latitude !== undefined &&
           metadata.longitude !== undefined ? (
-            <div className="rounded-2xl border border-destructive/30 bg-destructive/10 p-5 sm:p-6 space-y-4">
+            <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2.5 text-destructive font-bold text-sm sm:text-base">
                   <MapPin className="h-5 w-5 shrink-0" />
@@ -244,8 +244,8 @@ export default function ImageMetadataPage() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                <div className="rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] p-3">
-                  <span className="text-[10px] uppercase font-semibold text-[hsl(var(--muted-foreground))]">
+                <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-3">
+                  <span className="text-[10px] uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
                     Decimal Coordinates
                   </span>
                   <div className="mt-1 font-mono font-bold text-sm text-[hsl(var(--foreground))] tabular-nums">
@@ -253,8 +253,8 @@ export default function ImageMetadataPage() {
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] p-3">
-                  <span className="text-[10px] uppercase font-semibold text-[hsl(var(--muted-foreground))]">
+                <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-3">
+                  <span className="text-[10px] uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
                     DMS Format
                   </span>
                   <div className="mt-1 font-mono font-medium text-xs text-[hsl(var(--foreground))] tabular-nums truncate">
@@ -262,8 +262,8 @@ export default function ImageMetadataPage() {
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] p-3">
-                  <span className="text-[10px] uppercase font-semibold text-[hsl(var(--muted-foreground))]">
+                <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-3">
+                  <span className="text-[10px] uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
                     Altitude
                   </span>
                   <div className="mt-1 font-mono font-bold text-sm text-[hsl(var(--foreground))] tabular-nums">
@@ -273,8 +273,8 @@ export default function ImageMetadataPage() {
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] p-3">
-                  <span className="text-[10px] uppercase font-semibold text-[hsl(var(--muted-foreground))]">
+                <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-3">
+                  <span className="text-[10px] uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
                     GPS Date / Time
                   </span>
                   <div className="mt-1 font-mono font-medium text-xs text-[hsl(var(--foreground))] tabular-nums truncate">
@@ -298,7 +298,7 @@ export default function ImageMetadataPage() {
                   href={`https://www.openstreetmap.org/?mlat=${metadata.latitude}&mlon=${metadata.longitude}#map=16/${metadata.latitude}/${metadata.longitude}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary)/0.8)] transition-colors touch-manipulation"
+                  className="inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-medium border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary)/0.8)] transition-colors touch-manipulation"
                 >
                   <ExternalLink className="h-4 w-4 mr-1.5" />
                   View on OpenStreetMap
@@ -306,7 +306,7 @@ export default function ImageMetadataPage() {
               </div>
             </div>
           ) : (
-            <div className="flex items-center gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs text-emerald-700 dark:text-emerald-400">
+            <div className="flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs text-emerald-700 dark:text-emerald-400">
               <CheckCircle2 className="h-5 w-5 shrink-0" />
               <div>
                 <p className="font-semibold text-sm">
@@ -320,13 +320,13 @@ export default function ImageMetadataPage() {
           )}
 
           {/* Detailed Camera & Sensor Inspection Table */}
-          <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-xl p-5 sm:p-6 space-y-5 shadow-xl">
-            <div className="flex items-center justify-between border-b border-[var(--glass-border)] pb-3">
-              <h3 className="font-bold text-sm sm:text-base text-[hsl(var(--foreground))] flex items-center gap-2">
+          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-5">
+            <div className="flex items-center justify-between border-b border-[hsl(var(--border))] pb-3">
+              <h3 className="font-bold font-display text-sm sm:text-base text-[hsl(var(--foreground))] flex items-center gap-2">
                 <Camera className="h-4 w-4 text-[hsl(var(--primary))]" />
                 Detected Camera &amp; Sensor Diagnostics
               </h3>
-              <Badge variant="outline" className="font-mono text-xs tabular-nums border-[var(--glass-border)]">
+              <Badge variant="outline" className="font-mono text-xs tabular-nums border-[hsl(var(--border))]">
                 {metadata?.rawTagCount || 0} Tags Detected
               </Badge>
             </div>
@@ -451,8 +451,8 @@ export default function ImageMetadataPage() {
             )}
 
             {/* Privacy notice banner */}
-            <div className="rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] p-3.5 flex items-start gap-2.5 text-xs text-[hsl(var(--muted-foreground))] leading-relaxed">
-              <AlertTriangle className="h-4 w-4 text-amber-500 flex-shrink-0 mt-0.5" />
+            <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.45)] p-3.5 flex items-start gap-2.5 text-xs text-[hsl(var(--muted-foreground))] leading-relaxed">
+              <AlertTriangle className="h-4 w-4 text-amber-700 dark:text-amber-400 flex-shrink-0 mt-0.5" />
               <span>
                 <strong>Privacy Clean Strategy:</strong> Clicking the button below draws the pixel matrix directly onto a clean HTML5 canvas and re-encodes it into an uncontaminated image buffer, eliminating all EXIF, GPS, camera, and serial tags.
               </span>
@@ -463,7 +463,7 @@ export default function ImageMetadataPage() {
               size="lg"
               disabled={isStripping}
               onClick={handleStripMetadata}
-              className="w-full min-h-[48px] bg-[hsl(var(--destructive))] hover:bg-red-600 text-[hsl(var(--destructive-foreground))] font-semibold touch-manipulation"
+              className="w-full min-h-[48px] bg-[hsl(var(--destructive))] hover:bg-[hsl(var(--destructive)/0.9)] text-[hsl(var(--destructive-foreground))] font-semibold touch-manipulation"
             >
               {isStripping ? (
                 <>
@@ -481,15 +481,15 @@ export default function ImageMetadataPage() {
 
           {/* Post-Sanitization Deliverable Card */}
           {cleanedBlob && (
-            <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 sm:p-6 space-y-4 animate-slide-up">
+            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5 sm:p-6 space-y-4 animate-slide-up">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <CheckCircle2 className="h-7 w-7 text-emerald-500 shrink-0" />
+                  <CheckCircle2 className="h-7 w-7 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   <div>
                     <p className="font-bold text-sm sm:text-base text-[hsl(var(--foreground))]">
                       Sanitized Clean Image Ready
                     </p>
-                    <p className="text-xs text-[hsl(var(--muted-foreground))] mt-0.5 tabular-nums">
+                    <p className="text-xs text-[hsl(var(--muted-foreground))] mt-0.5 tabular-nums font-mono">
                       {metadata?.rawTagCount || 0} metadata tags removed · Clean output size: {formatBytes(cleanedBlob.blob.size)}
                     </p>
                   </div>
@@ -499,14 +499,14 @@ export default function ImageMetadataPage() {
                   <Button
                     size="lg"
                     onClick={handleDownloadCleaned}
-                    className="min-h-[48px] bg-[hsl(var(--success))] hover:bg-emerald-600 text-[hsl(var(--success-foreground))] font-semibold touch-manipulation"
+                    className="min-h-[48px] bg-[hsl(var(--success))] hover:bg-[hsl(var(--success)/0.9)] text-[hsl(var(--success-foreground))] font-semibold touch-manipulation"
                   >
                     <Download className="h-4 w-4 mr-2" />
                     Download Sanitized Image
                   </Button>
                   <Link
                     href="/image-studio"
-                    className="inline-flex items-center justify-center min-h-[48px] px-4 py-2 rounded-xl text-xs font-semibold border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary))] transition-colors touch-manipulation"
+                    className="inline-flex items-center justify-center min-h-[48px] px-4 py-2 rounded-lg text-xs font-semibold border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary))] transition-colors touch-manipulation"
                   >
                     <Wand2 className="h-4 w-4 mr-2 text-[hsl(var(--primary))]" />
                     Open in Image Studio

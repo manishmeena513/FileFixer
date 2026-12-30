@@ -1,172 +1,171 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --font-display: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
   --color-canvas-bg: var(--canvas-bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-high: var(--surface-high);
+  --color-amber-highlight: var(--amber-highlight);
+  --color-metallic: var(--metallic);
+  --color-border-strong: var(--border-strong);
+
   --color-glass-surface: var(--glass-surface);
   --color-glass-surface-elevated: var(--glass-surface-elevated);
   --color-glass-border: var(--glass-border);
   --color-glass-border-luminous: var(--glass-border-luminous);
-  --color-blue-highlight: var(--blue-highlight);
-  --color-violet-accent: var(--violet-accent);
-  --color-violet-highlight: var(--violet-highlight);
-  --blur-glass-sm: 12px;
-  --blur-glass-md: 16px;
-  --blur-glass-lg: 20px;
 }
 
 :root {
-  /* Base & Canvas */
-  --canvas-bg: #F4F7FC;
-  --color-canvas-bg: #F4F7FC;
-  --header-glass-bg: rgba(244, 247, 252, 0.85);
+  color-scheme: light;
 
-  /* Light mode palette: Pristine Clean (#F7F9FC) */
-  --background: 216 45% 97.8%;
-  --foreground: 222 47% 11%;
+  /* Light Theme — Archival Drafting Paper & Foundry Ink */
+  --canvas-bg: #F7F5F0;
+  --color-canvas-bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --surface-high: #EDE9E0;
+  --header-glass-bg: rgba(247, 245, 240, 0.92);
 
-  --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
+  --background: 43 29% 95%;         /* #F7F5F0 */
+  --foreground: 30 11% 7%;          /* #141210 */
 
-  --surface-elevated: 0 0% 100%;
-  --surface-secondary: 215 50% 95.3%;
+  --card: 0 0% 100%;                /* #FFFFFF */
+  --card-foreground: 30 11% 7%;     /* #141210 */
 
-  --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
+  --surface-secondary: 42 25% 90%;  /* #EDE9E0 */
 
-  /* Brand Primary: Vivid Royal Blue (#2563EB) & Subtle (#3B82F6) */
-  --primary: 221 83% 53%;
-  --primary-foreground: 0 0% 100%;
-  --accent-subtle: 217 91% 60%;
-  --accent-subtle-foreground: 222 47% 11%; /* #0F172A dark slate, 4.86:1 contrast against #3B82F6 */
+  --popover: 0 0% 100%;             /* #FFFFFF */
+  --popover-foreground: 30 11% 7%;  /* #141210 */
 
-  --secondary: 215 50% 95.3%;
-  --secondary-foreground: 222 47% 11%;
+  /* Restrained Foundry Amber Action Accent (WCAG AA >= 5.0:1 on #F7F5F0 and #FFFFFF) */
+  --primary: 28 92% 32%;            /* #9D4A07 */
+  --primary-foreground: 36 33% 97%; /* #FAF8F5 */
+  --amber-signal: 38 92% 50%;       /* #F59E0B */
+  --amber-highlight: #9D4A07;
+  --accent-subtle: 38 92% 50%;      /* #F59E0B */
+  --accent-subtle-foreground: 30 11% 7%; /* #141210 -> 8.7:1 contrast on #F59E0B */
 
-  --muted: 214 32% 92%;
-  --muted-foreground: 215 25% 27%; /* #334155 slate-700, 9.82:1 contrast */
+  --secondary: 42 25% 90%;          /* #EDE9E0 */
+  --secondary-foreground: 20 6% 15%; /* #292524 */
 
-  --accent: 221 83% 53%;
-  --accent-foreground: 0 0% 100%;
-  --accent-violet: #6D4AFF;
-  --violet-accent: #6D4AFF;
-  --color-violet-accent: #6D4AFF;
-  --blue-highlight: #2563EB;
-  --color-blue-highlight: #2563EB;
-  --violet-highlight: #8B5CF6;
-  --color-violet-highlight: #8B5CF6;
+  --muted: 42 20% 88%;              /* #E7E3D8 */
+  --muted-foreground: 25 5% 32%;    /* #57534E -> 6.9:1 on bg, 7.6:1 on card */
 
-  --destructive: 0 72% 51%; /* #DC2626 red-600, 4.83:1 contrast with white text */
+  --metallic: #57534E;
+  --accent: 28 92% 32%;
+  --accent-foreground: 36 33% 97%;
+
+  --info: 215 70% 42%;              /* Calm technical reference blue */
+  --destructive: 0 74% 42%;         /* #B91C1C -> 5.84:1 on #F7F5F0, 6.40:1 with white text */
   --destructive-foreground: 0 0% 100%;
 
-  --success: 142 72% 29%; /* #15803D emerald-700, 4.76:1 text on lightBg, 5.02:1 with white text */
+  --success: 142 72% 29%;           /* #15803D -> 4.81:1 on #F7F5F0, 5.02:1 with white text */
   --success-foreground: 0 0% 100%;
 
-  --warning: 38 92% 50%;
-  --warning-foreground: 0 0% 0%;
+  --warning: 38 92% 50%;            /* #F59E0B */
+  --warning-foreground: 30 11% 7%;  /* #141210 */
 
-  --border: 214 32% 91%;
-  --border-subtle: 214 24% 94%;
-  --input: 214 32% 88%;
-  --ring: 221 83% 53%;
+  --border: 42 17% 85%;             /* #DFDBD2 */
+  --border-subtle: 42 18% 90%;
+  --border-strong: #C9C3B5;
+  --input: 42 17% 82%;
+  --ring: 28 92% 32%;
 
-  --radius: 0.75rem;
+  /* Controlled Precision Radii */
+  --radius-sm: 0.25rem;
+  --radius: 0.5rem;
+  --radius-lg: 0.75rem;
 
-  /* Standardized Backdrop Blur Definitions */
-  --backdrop-blur-sm: 12px;
-  --backdrop-blur-md: 16px;
-  --backdrop-blur-lg: 20px;
+  /* Surface Compatibility Aliases (Clean Tactile Paper, Zero Bloat Glow) */
+  --glass-surface: #FFFFFF;
+  --glass-surface-elevated: #FFFFFF;
+  --glass-border: #DFDBD2;
+  --glass-border-luminous: #B9B2A3;
+  --glass-shadow: 0 1px 2px rgba(20, 18, 16, 0.05);
+  --glass-shadow-elevated: 0 16px 36px -12px rgba(20, 18, 16, 0.14), 0 1px 3px rgba(20, 18, 16, 0.06);
 
-  /* Cinematic Glass Tokens (Light Theme) */
-  --glass-surface: rgba(255, 255, 255, 0.75);
-  --glass-surface-elevated: rgba(255, 255, 255, 0.92);
-  --glass-border: rgba(148, 163, 184, 0.28);
-  --glass-border-luminous: rgba(37, 99, 235, 0.35);
-  --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.04);
-  --glass-shadow-elevated: 0 20px 40px -15px rgba(37, 99, 235, 0.12), 0 0 0 1px rgba(37, 99, 235, 0.15);
-  --ambient-glow-1: rgba(37, 99, 235, 0.07);
-  --ambient-glow-2: rgba(109, 74, 255, 0.05);
-
-  /* Centralized Animation Tokens */
+  /* Calibrated Motion Tokens (Exponential Ease-Out, No Bounce) */
   --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --duration-fast: 150ms;
-  --duration-normal: 250ms;
-  --duration-slow: 400ms;
+  --ease-in-exit: cubic-bezier(0.4, 0, 1, 1);
+  --duration-fast: 130ms;
+  --duration-normal: 210ms;
+  --duration-slow: 280ms;
+
+  scrollbar-color: #BDB6A7 #F7F5F0;
 }
 
 .dark {
-  /* Base & Canvas: Cinematic Deep Obsidian & Navy (#070A12) */
-  --canvas-bg: #070A12;
-  --color-canvas-bg: #070A12;
-  --header-glass-bg: rgba(7, 10, 18, 0.85);
+  color-scheme: dark;
 
-  /* Dark mode palette: Deep Midnight Obsidian (#0B1020) */
-  --background: 226 49% 8.4%;
-  --foreground: 210 40% 98%;
+  /* Dark Theme — Precision Obsidian Graphite & Amber Signal */
+  --canvas-bg: #0A0A0A;
+  --color-canvas-bg: #0A0A0A;
+  --surface: #141414;
+  --surface-elevated: #1C1C1C;
+  --surface-high: #242424;
+  --header-glass-bg: rgba(10, 10, 10, 0.90);
 
-  --card: 220 39% 11%;
-  --card-foreground: 210 40% 98%;
+  --background: 0 0% 4%;            /* #0A0A0A */
+  --foreground: 60 9% 96%;          /* #F5F5F4 */
 
-  --surface-elevated: 220 39% 11%;
-  --surface-secondary: 221 38% 15%;
+  --card: 0 0% 8%;                  /* #141414 */
+  --card-foreground: 60 9% 96%;     /* #F5F5F4 */
 
-  --popover: 220 39% 11%;
-  --popover-foreground: 210 40% 98%;
+  --surface-secondary: 0 0% 14%;    /* #242424 */
 
-  /* Brand Accent: Vibrant Blue (#3B82F6) & Subtle Accent (#60A5FA) */
-  --primary: 217 91% 60%;
-  --primary-foreground: 222 47% 11%; /* #0F172A dark slate, 4.85:1 contrast on #3B82F6 */
-  --accent-subtle: 213 94% 68%;
-  --accent-subtle-foreground: 222 47% 11%; /* #0F172A dark slate, 7.04:1 contrast against #60A5FA */
+  --popover: 0 0% 11%;              /* #1C1C1C */
+  --popover-foreground: 60 9% 96%;  /* #F5F5F4 */
 
-  --blue-highlight: #60A5FA;
-  --color-blue-highlight: #60A5FA;
-  --violet-accent: #8B5CF6;
-  --color-violet-accent: #8B5CF6;
-  --violet-highlight: #A78BFA;
-  --color-violet-highlight: #A78BFA;
-  --accent-violet: #8B5CF6;
-  --accent-violet-highlight: #A78BFA;
+  /* Brand Primary Amber (#F59E0B) + Highlight (#FBBF24) */
+  --primary: 38 92% 50%;            /* #F59E0B -> 9.2:1 on #0A0A0A */
+  --primary-foreground: 0 0% 4%;    /* #0A0A0A -> 9.2:1 on #F59E0B */
+  --amber-signal: 38 92% 50%;       /* #F59E0B */
+  --amber-highlight: #FBBF24;
+  --accent-subtle: 43 96% 56%;      /* #FBBF24 */
+  --accent-subtle-foreground: 0 0% 4%; /* #0A0A0A -> 11.8:1 contrast on #FBBF24 */
 
-  --secondary: 221 38% 15%;
-  --secondary-foreground: 210 40% 95%;
+  --metallic: #D4D0C8;
+  --secondary: 0 0% 14%;            /* #242424 */
+  --secondary-foreground: 40 13% 81%; /* #D4D0C8 */
 
-  --muted: 221 38% 15%;
-  --muted-foreground: 215 20% 65%;
+  --muted: 0 0% 14%;                /* #242424 */
+  --muted-foreground: 24 6% 64%;    /* #A8A29E -> 7.8:1 on bg, 7.3:1 on card, 6.2:1 on high */
 
-  --accent: 217 91% 60%;
-  --accent-foreground: 222 47% 11%; /* #0F172A */
+  --accent: 38 92% 50%;
+  --accent-foreground: 0 0% 4%;
 
-  --destructive: 0 91% 71%; /* #F87171 red-400: 6.85:1 on #0B1020, 6.37:1 on card, 5.63:1 on surface-secondary */
-  --destructive-foreground: 222 47% 11%; /* #0F172A dark slate: 6.45:1 contrast on #F87171 */
+  --info: 199 89% 60%;              /* Secondary technical telemetry only */
+  --destructive: 0 91% 71%;         /* #F87171 -> 7.4:1 on #0A0A0A, 6.9:1 on #141414 */
+  --destructive-foreground: 0 0% 4%;
 
-  --success: 142 71% 45%;
-  --success-foreground: 222 47% 11%; /* #0F172A dark slate, 7.83:1 contrast on #22C55E */
+  --success: 142 71% 45%;           /* #22C55E -> 8.9:1 on #0A0A0A */
+  --success-foreground: 0 0% 4%;
 
-  --warning: 38 92% 50%;
-  --warning-foreground: 0 0% 0%;
+  --warning: 43 96% 56%;            /* #FBBF24 */
+  --warning-foreground: 0 0% 4%;
 
-  --border: 217 33% 18%;
-  --border-subtle: 217 28% 14%;
-  --input: 217 33% 18%;
-  --ring: 217 91% 60%;
+  --border: 20 6% 15%;              /* #292524 */
+  --border-subtle: 24 6% 12%;       /* #201E1C */
+  --border-strong: #44403C;
+  --input: 20 6% 17%;
+  --ring: 38 92% 50%;
 
-  /* Standardized Backdrop Blur Definitions */
-  --backdrop-blur-sm: 12px;
-  --backdrop-blur-md: 16px;
-  --backdrop-blur-lg: 20px;
+  /* Surface Elevation Ramp (Lightness Step Elevation, Zero Neon Bloat) */
+  --glass-surface: #141414;
+  --glass-surface-elevated: #1C1C1C;
+  --glass-border: #292524;
+  --glass-border-luminous: #44403C;
+  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --glass-shadow-elevated: 0 20px 44px -12px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 
-  /* Cinematic Glass Tokens (Dark Theme ~55% glass intensity) */
-  --glass-surface: rgba(20, 29, 47, 0.68);
-  --glass-surface-elevated: rgba(29, 42, 65, 0.76);
-  --glass-border: rgba(148, 163, 184, 0.18);
-  --glass-border-luminous: rgba(96, 165, 250, 0.35);
-  --glass-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --glass-shadow-elevated: 0 20px 50px -12px rgba(0, 0, 0, 0.7), 0 0 25px -4px rgba(96, 165, 250, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  --ambient-glow-1: rgba(59, 130, 246, 0.22);
-  --ambient-glow-2: rgba(139, 92, 246, 0.18);
+  scrollbar-color: #3F3A36 #0A0A0A;
 }
 
 * {
@@ -182,10 +181,23 @@ html {
 body {
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  accent-color: hsl(var(--primary));
+}
+
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 html,
@@ -194,35 +206,35 @@ body {
   overflow-x: clip;
 }
 
-/* Smooth theme transition only applied during user toggle */
+/* Instant clean theme switch — suppress expensive cross-DOM color transitions */
 .theme-transitioning,
 .theme-transitioning * {
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
+  transition: none !important;
 }
 
-/* Custom scrollbar */
+/* Native Scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: hsl(var(--background));
 }
 ::-webkit-scrollbar-thumb {
   background: hsl(var(--border));
-  border-radius: 3px;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground));
 }
 
-/* Focus ring */
+/* Visible Keyboard Focus Ring */
 :focus-visible {
   outline: 2px solid hsl(var(--ring));
   outline-offset: 2px;
 }
 
-/* Universal Tabular Figures for metrics, badges, and numeric counters */
+/* Universal Tabular Figures for file sizes, metrics, counters */
 .tabular-nums,
 [data-tabular-nums="true"],
 .font-feature-tnum,
@@ -236,108 +248,65 @@ kbd,
   font-feature-settings: "tnum";
 }
 
-/* Surface utilities */
+/* Surface Utilities */
 .surface-card {
   background-color: hsl(var(--card));
-  border-color: hsl(var(--border));
+  border: 1px solid hsl(var(--border));
 }
 
 .surface-secondary {
   background-color: hsl(var(--secondary));
-  border-color: hsl(var(--border-subtle));
+  border: 1px solid hsl(var(--border-subtle));
 }
 
-/* Cinematic Glass Studio Surface Utilities */
+.workshop-panel {
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-lg);
+}
+
+.workshop-well {
+  background-color: var(--surface-high);
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+}
+
+/* Backdrop blur utilities reserved strictly for floating overlays */
 @utility blur-glass-sm {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 @utility blur-glass-md {
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-@utility blur-glass-lg {
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
-
-@utility glass-panel {
-  background-color: var(--glass-surface);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-}
-
-@utility glass-panel-elevated {
-  background-color: var(--glass-surface-elevated);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border-luminous);
-  box-shadow: var(--glass-shadow-elevated);
-}
-
-@utility glass-input {
-  background-color: var(--glass-surface);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+}
+@utility blur-glass-lg {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .glass-panel {
   background-color: var(--glass-surface);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
 }
 
 .glass-panel-elevated {
   background-color: var(--glass-surface-elevated);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border-luminous);
   box-shadow: var(--glass-shadow-elevated);
 }
 
-.glass-panel-interactive {
-  background-color: var(--glass-surface);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-  transition:
-    transform var(--duration-fast) var(--ease-out-smooth),
-    border-color var(--duration-fast) var(--ease-out-smooth),
-    box-shadow var(--duration-fast) var(--ease-out-smooth),
-    background-color var(--duration-fast) var(--ease-out-smooth);
-}
-
-@media (hover: hover) {
-  .glass-panel-interactive:hover {
-    border-color: var(--glass-border-luminous);
-    box-shadow: var(--glass-shadow-elevated);
-    transform: translateY(-2px);
-  }
-}
-
-.glass-panel-interactive:active {
-  transform: scale(0.99);
-}
-
 .glass-input {
-  background-color: var(--glass-surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--input));
+  transition: border-color var(--duration-fast) var(--ease-out-smooth), box-shadow var(--duration-fast) var(--ease-out-smooth);
 }
 
 .glass-input:focus,
 .glass-input:focus-within {
-  border-color: var(--glass-border-luminous);
-  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.18);
 }
 
 /* Safe area utilities for Mobile / Installed PWA */
@@ -351,39 +320,35 @@ kbd,
   margin-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Drop zone states */
+/* Calibrated Intake DropZone States */
 .drop-zone-idle {
-  background-color: var(--glass-surface);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-color: var(--glass-border);
+  background-color: hsl(var(--card));
+  border-color: var(--border-strong);
   box-shadow: var(--glass-shadow);
   transition:
-    transform var(--duration-normal) var(--ease-out-smooth),
-    border-color var(--duration-normal) var(--ease-out-smooth),
-    background-color var(--duration-normal) var(--ease-out-smooth),
-    box-shadow var(--duration-normal) var(--ease-out-smooth);
+    transform var(--duration-fast) var(--ease-out-smooth),
+    border-color var(--duration-fast) var(--ease-out-smooth),
+    background-color var(--duration-fast) var(--ease-out-smooth);
 }
 
-.drop-zone-idle:hover {
-  border-color: var(--glass-border-luminous);
-  box-shadow: var(--glass-shadow-elevated);
+@media (hover: hover) {
+  .drop-zone-idle:hover {
+    border-color: hsl(var(--primary) / 0.75);
+  }
 }
 
 .drop-zone-active {
   border-color: hsl(var(--primary)) !important;
-  background-color: hsl(var(--primary) / 0.12) !important;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  transform: scale(1.015);
-  box-shadow: 0 0 0 4px hsl(var(--primary) / 0.2), 0 16px 40px -8px hsl(var(--primary) / 0.35), inset 0 0 24px hsl(var(--primary) / 0.15);
+  background-color: hsl(var(--primary) / 0.08) !important;
+  transform: scale(1.005);
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.2);
 }
 
-/* Comparison slider */
+/* Comparison Slider */
 .compare-slider {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   cursor: ew-resize;
   user-select: none;
   touch-action: pan-y;
@@ -417,14 +382,14 @@ kbd,
   background: hsl(var(--primary));
   border: 2px solid hsl(var(--primary-foreground));
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-  transition: transform var(--duration-fast) var(--ease-spring);
+  transition: transform var(--duration-fast) var(--ease-out-smooth);
 }
 
 .compare-slider:active .compare-slider-handle::before {
-  transform: translate(-50%, -50%) scale(1.1);
+  transform: translate(-50%, -50%) scale(1.06);
 }
 
-/* Centralized Keyframe Animations */
+/* Restrained Keyframe Animations (Exponential Ease-Out, Content Visible by Default) */
 @keyframes ff-fade-in {
   from {
     opacity: 0;
@@ -437,7 +402,7 @@ kbd,
 @keyframes ff-slide-up {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -448,7 +413,7 @@ kbd,
 @keyframes ff-scale-in {
   from {
     opacity: 0;
-    transform: scale(0.96);
+    transform: scale(0.97);
   }
   to {
     opacity: 1;
@@ -458,32 +423,14 @@ kbd,
 
 @keyframes ff-shake {
   0%, 100% { transform: translateX(0); }
-  20%, 60% { transform: translateX(-5px); }
-  40%, 80% { transform: translateX(5px); }
-}
-
-@keyframes ff-pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 0 0 hsl(var(--primary) / 0);
-  }
-  50% {
-    box-shadow: 0 0 28px -4px hsl(var(--primary) / 0.16);
-  }
-}
-
-@keyframes ff-shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
 }
 
 @keyframes ff-check-draw {
   0% {
     stroke-dashoffset: 48;
-    transform: scale(0.8);
+    transform: scale(0.92);
     opacity: 0;
   }
   50% {
@@ -498,11 +445,11 @@ kbd,
 
 @keyframes ff-dock-slide-in {
   from {
-    transform: translateY(24px) scale(0.95);
+    transform: translateY(14px);
     opacity: 0;
   }
   to {
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
     opacity: 1;
   }
 }
@@ -520,51 +467,34 @@ kbd,
 }
 
 .animate-shake {
-  animation: ff-shake 350ms ease-in-out;
-}
-
-.animate-pulse-glow {
-  animation: ff-pulse-glow 4s ease-in-out infinite;
+  animation: ff-shake 300ms ease-in-out;
 }
 
 .animate-dock-in {
-  animation: ff-dock-slide-in var(--duration-normal) var(--ease-spring) both;
+  animation: ff-dock-slide-in var(--duration-normal) var(--ease-out-smooth) both;
 }
 
 .animate-check-draw {
   stroke-dasharray: 48;
-  animation: ff-check-draw 500ms var(--ease-spring) forwards;
+  animation: ff-check-draw 380ms var(--ease-out-smooth) forwards;
 }
 
-.animate-shimmer {
-  background: linear-gradient(
-    90deg,
-    hsl(var(--primary) / 0.85) 25%,
-    hsl(205 95% 62%) 50%,
-    hsl(var(--primary) / 0.85) 75%
-  );
-  background-size: 200% 100%;
-  animation: ff-shimmer 1.8s linear infinite;
-}
-
-/* Interactive Card & Button Micro-interactions */
+/* Tactile Card Interaction */
 .interactive-card {
   transition:
     transform var(--duration-fast) var(--ease-out-smooth),
     border-color var(--duration-fast) var(--ease-out-smooth),
-    box-shadow var(--duration-fast) var(--ease-out-smooth),
     background-color var(--duration-fast) var(--ease-out-smooth);
 }
 
 @media (hover: hover) {
   .interactive-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.14);
+    border-color: var(--border-strong);
   }
 }
 
 .interactive-card:active {
-  transform: scale(0.99);
+  transform: scale(0.992);
 }
 
 /* Respect Reduced Motion Preferences */
@@ -578,8 +508,8 @@ kbd,
     scroll-behavior: auto !important;
   }
   .interactive-card:hover,
+  .interactive-card:active,
   .drop-zone-active {
     transform: none !important;
   }
 }
-

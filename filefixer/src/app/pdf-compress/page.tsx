@@ -154,9 +154,9 @@ export default function PdfCompressPage() {
         ) : (
           <div className="space-y-6">
             {/* File header */}
-            <div className="flex items-center justify-between rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-xl p-4 shadow-lg">
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] text-[hsl(var(--primary))] shadow-sm">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] text-[hsl(var(--primary))]">
                   <FileText className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
@@ -171,7 +171,7 @@ export default function PdfCompressPage() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="min-h-[44px] px-3 py-2 text-xs font-medium touch-manipulation"
+                className="min-h-[44px] px-3 py-2 text-xs font-medium touch-manipulation shrink-0"
                 onClick={() => setSelectedFile(null)}
               >
                 Change File
@@ -179,8 +179,8 @@ export default function PdfCompressPage() {
             </div>
 
             {/* Optimization mode selection */}
-            <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-xl p-5 sm:p-6 space-y-6 shadow-xl">
-              <h2 className="text-base font-bold text-[hsl(var(--foreground))]">
+            <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-6">
+              <h2 className="text-base font-bold font-display tracking-tight text-[hsl(var(--foreground))]">
                 Optimization Profile
               </h2>
 
@@ -188,17 +188,17 @@ export default function PdfCompressPage() {
                 <button
                   type="button"
                   onClick={() => setLevel("balanced")}
-                  className={`flex flex-col items-start p-4 rounded-xl border text-left transition-all min-h-[44px] touch-manipulation ${
+                  className={`flex flex-col items-start p-4 rounded-lg border text-left transition-colors min-h-[44px] touch-manipulation cursor-pointer ${
                     level === "balanced"
-                      ? "border-blue-400/50 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25"
-                      : "border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] text-[hsl(var(--muted-foreground))] hover:border-[var(--glass-border-luminous)]"
+                      ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-sm"
+                      : "border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--muted-foreground))] hover:border-[hsl(var(--foreground)/0.3)] hover:bg-[hsl(var(--secondary)/0.5)]"
                   }`}
                 >
-                  <div className="flex items-center justify-between w-full">
-                    <span className={`font-bold text-sm ${level === "balanced" ? "text-white" : "text-[hsl(var(--foreground))]"}`}>Balanced Mode</span>
-                    <Badge variant="outline" className={`text-[10px] ${level === "balanced" ? "border-blue-200/40 text-blue-100" : "border-[var(--glass-border)]"}`}>Recommended</Badge>
+                  <div className="flex items-center justify-between w-full gap-2">
+                    <span className={`font-bold text-sm ${level === "balanced" ? "text-[hsl(var(--primary-foreground))]" : "text-[hsl(var(--foreground))]"}`}>Balanced Mode</span>
+                    <Badge variant="outline" className={`text-[10px] ${level === "balanced" ? "border-[hsl(var(--primary-foreground)/0.35)] text-[hsl(var(--primary-foreground))]" : "border-[hsl(var(--border))]"}`}>Recommended</Badge>
                   </div>
-                  <p className={`text-xs mt-2 leading-relaxed ${level === "balanced" ? "text-blue-100" : "text-[hsl(var(--muted-foreground))]"}`}>
+                  <p className={`text-xs mt-2 leading-relaxed ${level === "balanced" ? "text-[hsl(var(--primary-foreground)/0.85)]" : "text-[hsl(var(--muted-foreground))]"}`}>
                     Deduplicates shared objects and compacts internal streams while keeping full vector clarity and original layout metadata.
                   </p>
                 </button>
@@ -206,29 +206,29 @@ export default function PdfCompressPage() {
                 <button
                   type="button"
                   onClick={() => setLevel("smaller")}
-                  className={`flex flex-col items-start p-4 rounded-xl border text-left transition-all min-h-[44px] touch-manipulation ${
+                  className={`flex flex-col items-start p-4 rounded-lg border text-left transition-colors min-h-[44px] touch-manipulation cursor-pointer ${
                     level === "smaller"
-                      ? "border-blue-400/50 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25"
-                      : "border-[var(--glass-border)] bg-[var(--glass-surface-elevated)] text-[hsl(var(--muted-foreground))] hover:border-[var(--glass-border-luminous)]"
+                      ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-sm"
+                      : "border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--muted-foreground))] hover:border-[hsl(var(--foreground)/0.3)] hover:bg-[hsl(var(--secondary)/0.5)]"
                   }`}
                 >
-                  <div className="flex items-center justify-between w-full">
-                    <span className={`font-bold text-sm ${level === "smaller" ? "text-white" : "text-[hsl(var(--foreground))]"}`}>Smaller File</span>
-                    <Badge variant="outline" className={`text-[10px] ${level === "smaller" ? "border-blue-200/40 text-blue-100" : "border-[var(--glass-border)]"}`}>Maximum Savings</Badge>
+                  <div className="flex items-center justify-between w-full gap-2">
+                    <span className={`font-bold text-sm ${level === "smaller" ? "text-[hsl(var(--primary-foreground))]" : "text-[hsl(var(--foreground))]"}`}>Smaller File</span>
+                    <Badge variant="outline" className={`text-[10px] ${level === "smaller" ? "border-[hsl(var(--primary-foreground)/0.35)] text-[hsl(var(--primary-foreground))]" : "border-[hsl(var(--border))]"}`}>Maximum Savings</Badge>
                   </div>
-                  <p className={`text-xs mt-2 leading-relaxed ${level === "smaller" ? "text-blue-100" : "text-[hsl(var(--muted-foreground))]"}`}>
+                  <p className={`text-xs mt-2 leading-relaxed ${level === "smaller" ? "text-[hsl(var(--primary-foreground)/0.85)]" : "text-[hsl(var(--muted-foreground))]"}`}>
                     Aggressively discards unreferenced PDF trailers, creator tags, and rebuilds object cross-reference tables from scratch.
                   </p>
                 </button>
               </div>
 
               {/* Strip metadata switch */}
-              <div className="flex items-center justify-between pt-2 border-t border-[var(--glass-border)] min-h-[44px]">
+              <div className="flex items-center justify-between pt-3 border-t border-[hsl(var(--border))] min-h-[44px]">
                 <label
                   htmlFor="strip-meta-toggle"
                   className="text-xs text-[hsl(var(--foreground))] font-medium cursor-pointer flex-1"
                 >
-                  Remove Embedded Author & Title Metadata
+                  Remove Embedded Author &amp; Title Metadata
                 </label>
                 <Switch
                   id="strip-meta-toggle"
@@ -267,14 +267,14 @@ export default function PdfCompressPage() {
                   originalFormat="PDF"
                   outputFormat={`PDF • ${result.pageCount} pages`}
                 />
-                <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 backdrop-blur-md p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+                <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="h-6 w-6 text-emerald-700 dark:text-emerald-400 shrink-0" />
                     <div>
                       <p className="font-bold text-sm text-[hsl(var(--foreground))]">
                         Compressed PDF Ready
                       </p>
-                      <p className="text-xs text-[hsl(var(--muted-foreground))] mt-0.5">
+                      <p className="text-xs text-[hsl(var(--muted-foreground))] mt-0.5 font-mono">
                         <span className="tabular-nums font-medium text-[hsl(var(--foreground))]">
                           {formatBytes(result.originalSize)}
                         </span>{" "}
@@ -298,7 +298,7 @@ export default function PdfCompressPage() {
                   <Button
                     size="lg"
                     onClick={handleDownload}
-                    className="w-full sm:w-auto min-h-[44px] touch-manipulation bg-[hsl(var(--success))] hover:bg-emerald-600 text-[hsl(var(--success-foreground))] font-semibold"
+                    className="w-full sm:w-auto min-h-[44px] touch-manipulation bg-[hsl(var(--success))] hover:bg-[hsl(var(--success)/0.9)] text-[hsl(var(--success-foreground))] font-semibold"
                   >
                     <Download className="h-4 w-4 mr-2" />
                     Download Compressed PDF

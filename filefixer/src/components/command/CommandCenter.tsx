@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import {
   Search,
   X,
-  Sparkles,
   ArrowRight,
   FileText,
   FileImage,
@@ -23,6 +22,7 @@ import {
   Workflow,
   FileSearch,
   Clock,
+  Heart,
 } from "lucide-react";
 import { useFileStore } from "@/stores/fileStore";
 import { formatBytes } from "@/lib/utils";
@@ -81,7 +81,6 @@ export function CommandCenter() {
         return;
       }
 
-      // Tab Focus Trap
       if (e.key === "Tab" && modalContainerRef.current) {
         const focusable = modalContainerRef.current.querySelectorAll<HTMLElement>(
           'button:not([disabled]):not([tabindex="-1"]), input:not([disabled]):not([tabindex="-1"]), [tabindex]:not([tabindex="-1"]), [href]'
@@ -112,7 +111,7 @@ export function CommandCenter() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isCommandCenterOpen, setCommandCenterOpen]);
 
-  // Manage open/close side effects: focus, body scroll lock, restore focus
+  // Focus management & body scroll lock
   useEffect(() => {
     if (isCommandCenterOpen) {
       previousActiveElementRef.current = document.activeElement as HTMLElement | null;
@@ -135,15 +134,13 @@ export function CommandCenter() {
     router.push(path);
   }, [router, setCommandCenterOpen]);
 
-  // Build searchable items
   const allItems: CommandItem[] = useMemo(() => {
     const list: CommandItem[] = [
-      // Studios & Workstations
       {
         id: "nav-workspace",
         category: "Tools & Studios",
         title: "File Workspace",
-        subtitle: "Central multi-pane workspace with preview, projects & inspector",
+        subtitle: "Multi-pane local workstation with preview, projects & inspector",
         icon: FolderKanban,
         action: () => navigateTo("/workspace"),
         keywords: ["workspace", "station", "canvas", "project", "studio", "all"],
@@ -152,7 +149,7 @@ export function CommandCenter() {
         id: "nav-workflows",
         category: "Tools & Studios",
         title: "Visual Workflow Builder",
-        subtitle: "Build draggable multi-step pipelines (Resize → Convert → Compress)",
+        subtitle: "Sequential automation pipeline: Resize -> Convert -> Compress",
         icon: Workflow,
         action: () => navigateTo("/workflows"),
         keywords: ["workflow", "pipeline", "builder", "chain", "automation", "steps"],
@@ -161,7 +158,7 @@ export function CommandCenter() {
         id: "nav-batch-studio",
         category: "Tools & Studios",
         title: "Batch Studio",
-        subtitle: "Automate bulk files across Resize, WebP, Compress, and Rename",
+        subtitle: "Automate multiple files across Resize, WebP, Compress, and Rename",
         icon: Layers,
         action: () => navigateTo("/batch"),
         keywords: ["batch", "bulk", "multiple", "many", "pipeline", "all"],
@@ -170,7 +167,7 @@ export function CommandCenter() {
         id: "nav-image-studio",
         category: "Tools & Studios",
         title: "Image Studio",
-        subtitle: "Unified image workstation (Crop, Resize, Compress, Convert, EXIF)",
+        subtitle: "Live image canvas: Crop, Resize, Compress, Convert, and Strip EXIF",
         icon: FileImage,
         action: () => navigateTo("/image-studio"),
         keywords: ["image", "photo", "studio", "editor", "picture", "edit"],
@@ -179,7 +176,7 @@ export function CommandCenter() {
         id: "nav-pdf-studio",
         category: "Tools & Studios",
         title: "PDF Studio",
-        subtitle: "Reorder pages, merge, split, rotate, and compress documents",
+        subtitle: "Reorder pages, duplicate, rotate, and compact PDF documents",
         icon: FileText,
         action: () => navigateTo("/pdf-studio"),
         keywords: ["pdf", "pages", "document", "reorder", "organize"],
@@ -188,7 +185,7 @@ export function CommandCenter() {
         id: "nav-privacy-cleaner",
         category: "Tools & Studios",
         title: "Privacy Cleaner",
-        subtitle: "Scrub GPS location tags, camera metadata, and document histories",
+        subtitle: "Scrub GPS location tags, camera EXIF, and PDF dictionaries",
         icon: Shield,
         action: () => navigateTo("/privacy-cleaner"),
         keywords: ["privacy", "clean", "exif", "gps", "scrub", "metadata", "wipe"],
@@ -199,7 +196,7 @@ export function CommandCenter() {
         id: "action-compress-img",
         category: "Quick Actions",
         title: "Compress Image",
-        subtitle: "Shrink image file weight while preserving high visual quality",
+        subtitle: "Shrink JPG, PNG, and WebP file weight with before/after compare",
         icon: Minimize2,
         action: () => navigateTo("/compress-image"),
         keywords: ["compress", "shrink", "reduce", "smaller", "opti", "image", "jpg", "png", "webp"],
@@ -208,7 +205,7 @@ export function CommandCenter() {
         id: "action-smart-compress",
         category: "Quick Actions",
         title: "Compress to Exact Size (Under X MB)",
-        subtitle: "Target exact portal limits: Under 100KB, 500KB, 1MB, 2MB",
+        subtitle: "Multi-pass optimization under 100 KB, 500 KB, 1 MB, or custom MB",
         icon: Gauge,
         action: () => navigateTo("/smart-compress"),
         keywords: ["under", "target", "mb", "kb", "exact", "limit", "portal", "smart compress"],
@@ -217,7 +214,7 @@ export function CommandCenter() {
         id: "action-resize",
         category: "Quick Actions",
         title: "Resize Image Dimensions",
-        subtitle: "Scale pixel width/height with aspect ratio lock or social presets",
+        subtitle: "Scale pixels or percentage with aspect lock and standard presets",
         icon: Maximize2,
         action: () => navigateTo("/resize-image"),
         keywords: ["resize", "scale", "dimension", "width", "height", "pixels", "social"],
@@ -226,7 +223,7 @@ export function CommandCenter() {
         id: "action-convert",
         category: "Quick Actions",
         title: "Convert Image Format",
-        subtitle: "Switch between WebP, JPG, and PNG formats",
+        subtitle: "Switch between WebP, JPG, and PNG with matte fill options",
         icon: RefreshCw,
         action: () => navigateTo("/convert-image"),
         keywords: ["convert", "format", "webp", "jpg", "png", "switch", "extension"],
@@ -235,7 +232,7 @@ export function CommandCenter() {
         id: "action-crop",
         category: "Quick Actions",
         title: "Crop & Rotate",
-        subtitle: "Trim borders, straighten orientations, and rotate or flip photos",
+        subtitle: "Trim framing, lock aspect presets, rotate 90°, and flip",
         icon: Crop,
         action: () => navigateTo("/crop-image"),
         keywords: ["crop", "rotate", "trim", "aspect", "flip", "straighten"],
@@ -244,7 +241,7 @@ export function CommandCenter() {
         id: "action-pdf-merge",
         category: "Quick Actions",
         title: "Merge PDFs",
-        subtitle: "Combine multiple PDF documents into a single sequential file",
+        subtitle: "Combine ordered PDF documents into one clean file",
         icon: FilePlus,
         action: () => navigateTo("/pdf-merge"),
         keywords: ["merge", "combine", "join", "concatenate", "pdf", "unite"],
@@ -253,7 +250,7 @@ export function CommandCenter() {
         id: "action-pdf-split",
         category: "Quick Actions",
         title: "Split & Extract PDF",
-        subtitle: "Extract individual pages or custom page ranges into new PDFs",
+        subtitle: "Extract custom page ranges or split every page into separate PDFs",
         icon: Scissors,
         action: () => navigateTo("/pdf-split"),
         keywords: ["split", "extract", "pages", "divide", "separate", "cut", "pdf"],
@@ -262,7 +259,7 @@ export function CommandCenter() {
         id: "action-pdf-compress",
         category: "Quick Actions",
         title: "Compress PDF",
-        subtitle: "Optimize internal PDF streams to meet upload size limits",
+        subtitle: "Optimize internal PDF object streams and clear redundant metadata",
         icon: FileDown,
         action: () => navigateTo("/pdf-compress"),
         keywords: ["pdf compress", "shrink pdf", "reduce pdf", "small pdf"],
@@ -271,7 +268,7 @@ export function CommandCenter() {
         id: "action-images-to-pdf",
         category: "Quick Actions",
         title: "Images to PDF",
-        subtitle: "Convert scans, receipts, or photos into a clean multi-page PDF",
+        subtitle: "Assemble photos or scans into an A4 or Letter paginated PDF",
         icon: FileText,
         action: () => navigateTo("/images-to-pdf"),
         keywords: ["images to pdf", "photos to pdf", "scans", "receipts", "make pdf"],
@@ -280,7 +277,7 @@ export function CommandCenter() {
         id: "action-image-metadata",
         category: "Quick Actions",
         title: "Image Metadata & Privacy",
-        subtitle: "Inspect camera settings and strip sensitive EXIF & GPS tags",
+        subtitle: "Inspect camera EXIF values and strip embedded GPS coordinates",
         icon: Shield,
         action: () => navigateTo("/image-metadata"),
         keywords: ["exif", "metadata", "gps", "camera", "privacy", "strip", "clean"],
@@ -289,7 +286,7 @@ export function CommandCenter() {
         id: "action-pdf-workspace",
         category: "Quick Actions",
         title: "PDF Visual Workspace",
-        subtitle: "Reorder, rotate, duplicate, and delete PDF pages interactively",
+        subtitle: "Interactive thumbnail grid to reorder, rotate, and delete pages",
         icon: Layers,
         action: () => navigateTo("/pdf-workspace"),
         keywords: ["pdf workspace", "reorder pages", "rotate pdf", "delete page", "organize pdf"],
@@ -298,7 +295,7 @@ export function CommandCenter() {
         id: "action-batch-rename",
         category: "Quick Actions",
         title: "Batch Sequence Rename",
-        subtitle: "Standardize file names into numbered templates and patterns",
+        subtitle: "Standardize filenames with patterns, find/replace, or regex",
         icon: Layers,
         action: () => navigateTo("/batch-rename"),
         keywords: ["rename", "batch rename", "sequence", "numbering", "template", "pattern"],
@@ -307,7 +304,7 @@ export function CommandCenter() {
         id: "action-inspect",
         category: "Quick Actions",
         title: "Universal File Inspector",
-        subtitle: "Examine MIME types, dimensions, EXIF tags, and PDF dictionaries",
+        subtitle: "Inspect MIME signatures, resolutions, EXIF, and PDF dictionaries",
         icon: FileSearch,
         action: () => navigateTo("/inspect"),
         keywords: ["inspect", "inspector", "mime", "details", "technical", "audit"],
@@ -316,7 +313,7 @@ export function CommandCenter() {
         id: "action-history",
         category: "Quick Actions",
         title: "Local Processing History",
-        subtitle: "Review past file processing logs and saved bandwidth telemetry",
+        subtitle: "Inspect local IndexedDB run logs and saved byte counts",
         icon: Clock,
         action: () => navigateTo("/history"),
         keywords: ["history", "logs", "saved", "telemetry", "indexeddb", "bandwidth"],
@@ -324,9 +321,9 @@ export function CommandCenter() {
       {
         id: "action-support-filefixer",
         category: "Quick Actions",
-        title: "❤️ Support FileFixer",
-        subtitle: "Voluntary support for free, privacy-first file utilities",
-        icon: Sparkles,
+        title: "Support FileFixer",
+        subtitle: "Optional voluntary UPI support for independent file tools",
+        icon: Heart,
         action: () => {
           setCommandCenterOpen(false);
           openSupportModal();
@@ -334,12 +331,12 @@ export function CommandCenter() {
         keywords: ["support", "donate", "upi", "tip", "contribute", "sponsor"],
       },
 
-      // Starter Workflows
+      // Workflows
       {
         id: "wf-website",
         category: "Workflows",
         title: "Website Images Pipeline",
-        subtitle: "Resize 1920px → Convert WebP → Compress 82% → Strip EXIF",
+        subtitle: "Resize 1920px -> Convert WebP -> Compress 82% -> Strip EXIF",
         icon: Workflow,
         action: () => navigateTo("/workflows?preset=website"),
         keywords: ["website", "web", "seo", "online", "fast", "pipeline"],
@@ -347,8 +344,8 @@ export function CommandCenter() {
       {
         id: "wf-whatsapp",
         category: "Workflows",
-        title: "WhatsApp & Chat Optimizer",
-        subtitle: "Compress Under 1 MB → Strip GPS Location Data",
+        title: "Chat & Messaging Prep",
+        subtitle: "Compress Quality -> Strip GPS Location Data",
         icon: Workflow,
         action: () => navigateTo("/workflows?preset=whatsapp"),
         keywords: ["whatsapp", "chat", "messaging", "phone", "strip gps"],
@@ -357,19 +354,10 @@ export function CommandCenter() {
         id: "wf-email",
         category: "Workflows",
         title: "Email Attachment Safe",
-        subtitle: "Resize 1280px → Compress 70% → Standard JPG",
+        subtitle: "Resize 1280px -> Compress 70% -> Standard JPG",
         icon: Workflow,
         action: () => navigateTo("/workflows?preset=email"),
         keywords: ["email", "outlook", "gmail", "attachment", "light"],
-      },
-      {
-        id: "wf-pdf-cleanup",
-        category: "Workflows",
-        title: "PDF Privacy & Size Cleanup",
-        subtitle: "Remove Metadata → Stream Compaction → Optimize",
-        icon: Workflow,
-        action: () => navigateTo("/workflows?preset=pdf-cleanup"),
-        keywords: ["pdf cleanup", "document cleanup", "clean pdf"],
       },
 
       // Presets
@@ -377,7 +365,7 @@ export function CommandCenter() {
         id: "preset-under-100kb",
         category: "Presets",
         title: "Target: Under 100 KB",
-        subtitle: "Strict government and portal upload size requirement",
+        subtitle: "Strict portal and application document upload threshold",
         icon: Gauge,
         action: () => navigateTo("/smart-compress?target=0.1"),
         keywords: ["100kb", "portal", "govt", "passport", "tiny", "strict"],
@@ -386,7 +374,7 @@ export function CommandCenter() {
         id: "preset-under-1mb",
         category: "Presets",
         title: "Target: Under 1 MB",
-        subtitle: "Perfect threshold for email attachments and web forums",
+        subtitle: "Balanced target threshold for attachments and web forms",
         icon: Gauge,
         action: () => navigateTo("/smart-compress?target=1"),
         keywords: ["1mb", "email", "one mb", "megabyte"],
@@ -394,22 +382,21 @@ export function CommandCenter() {
       {
         id: "preset-instagram",
         category: "Presets",
-        title: "Instagram Square (1080×1080)",
-        subtitle: "Scale and format for Instagram feed posts",
+        title: "Square Frame (1080x1080)",
+        subtitle: "Open Resize Image configured for 1080x1080 social output",
         icon: Maximize2,
         action: () => navigateTo("/resize-image?w=1080&h=1080"),
         keywords: ["instagram", "square", "1080", "feed", "social"],
       },
     ];
 
-    // Add active session files as direct navigable items
     if (files.length > 0) {
       files.forEach((f) => {
         list.push({
           id: `file-${f.id}`,
           category: "Session Files",
           title: f.name,
-          subtitle: `${formatBytes(f.size)}${f.width && f.height ? ` • ${f.width}×${f.height}` : ""} • ${f.status.toUpperCase()}`,
+          subtitle: `${formatBytes(f.size)}${f.width && f.height ? ` · ${f.width}×${f.height}` : ""} · ${f.status.toUpperCase()}`,
           icon: f.type.startsWith("image/") ? FileImage : FileText,
           action: () => {
             setActiveFileId(f.id);
@@ -424,7 +411,6 @@ export function CommandCenter() {
     return list;
   }, [files, setActiveFileId, setCommandCenterOpen, router, navigateTo, openSupportModal]);
 
-  // Filter items deterministically
   const filteredItems = useMemo(() => {
     const q = query.toLowerCase().trim();
     if (!q) return allItems;
@@ -437,7 +423,6 @@ export function CommandCenter() {
     });
   }, [allItems, query]);
 
-  // Keep selected index reset when query changes
   const [prevQuery, setPrevQuery] = useState(query);
   if (prevQuery !== query) {
     setPrevQuery(query);
@@ -458,7 +443,6 @@ export function CommandCenter() {
     }
   };
 
-  // Ensure selected option scrolls into view
   useEffect(() => {
     if (!listRef.current || filteredItems.length === 0) return;
     const selectedElement = listRef.current.querySelector<HTMLElement>(
@@ -473,7 +457,7 @@ export function CommandCenter() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 backdrop-blur-md p-3 sm:p-6 pt-[10vh] animate-fade-in"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 backdrop-blur-md p-3 sm:p-6 pt-[8vh] sm:pt-[12vh] animate-fade-in"
       onClick={() => setCommandCenterOpen(false)}
       role="dialog"
       aria-modal="true"
@@ -481,13 +465,13 @@ export function CommandCenter() {
     >
       <div
         ref={modalContainerRef}
-        className="w-full max-w-2xl overflow-hidden rounded-3xl border border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.7),0_0_50px_rgba(59,130,246,0.18)] animate-scale-in"
+        className="w-full max-w-2xl overflow-hidden rounded-[var(--radius-lg)] border border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] shadow-[var(--glass-shadow-elevated)] animate-scale-in"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
-        {/* Search Input Bar */}
-        <div className="relative flex items-center border-b border-[var(--glass-border)] px-4 py-3.5 bg-[var(--glass-surface)]">
-          <Search className="h-5 w-5 text-[hsl(var(--primary))] shrink-0 mr-3" />
+        {/* Search Input */}
+        <div className="relative flex items-center border-b border-[var(--glass-border)] px-4 py-3 bg-[var(--glass-surface)]">
+          <Search className="h-4 w-4 text-[hsl(var(--primary))] shrink-0 mr-3" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
@@ -502,8 +486,8 @@ export function CommandCenter() {
             }
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="What do you want to do? (e.g. compress, webp, merge pdf, under 1mb, clean)..."
-            className="w-full bg-transparent text-sm sm:text-base text-[hsl(var(--foreground))] placeholder:text-[hsl(var(--muted-foreground))] focus:outline-none"
+            placeholder="Jump to tool, preset, or session file…"
+            className="w-full bg-transparent text-base sm:text-sm text-[hsl(var(--foreground))] placeholder:text-[hsl(var(--muted-foreground))] focus:outline-none"
             aria-label="Search tools, actions, files, or workflows"
           />
           {query && (
@@ -513,33 +497,33 @@ export function CommandCenter() {
                 setQuery("");
                 inputRef.current?.focus();
               }}
-              className="flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary))] transition-colors mr-1 shrink-0 cursor-pointer touch-manipulation"
+              className="flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--radius)] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary))] transition-colors mr-1 shrink-0 cursor-pointer touch-manipulation"
               aria-label="Clear search input"
             >
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
-          <kbd className="hidden sm:inline-flex items-center gap-1 rounded bg-[hsl(var(--secondary))] px-2 py-0.5 text-[11px] font-mono text-[hsl(var(--muted-foreground))] border border-[hsl(var(--border))]">
+          <kbd className="hidden sm:inline-flex items-center rounded-[var(--radius-sm)] bg-[hsl(var(--secondary))] px-2 py-0.5 text-[11px] font-mono text-[hsl(var(--muted-foreground))] border border-[hsl(var(--border))]">
             ESC
           </kbd>
         </div>
 
-        {/* Results List */}
+        {/* Results */}
         <div
           ref={listRef}
           id="command-results-listbox"
           role="listbox"
           aria-label="Command suggestions"
-          className="max-h-[60vh] overflow-y-auto p-2 divide-y divide-[hsl(var(--border)/0.5)]"
+          className="max-h-[60vh] overflow-y-auto p-1.5 space-y-0.5"
         >
           {filteredItems.length === 0 ? (
             <div className="py-12 text-center space-y-2">
-              <Sparkles className="h-8 w-8 mx-auto text-[hsl(var(--muted-foreground)/0.5)]" />
+              <Search className="h-7 w-7 mx-auto text-[hsl(var(--muted-foreground))]" aria-hidden="true" />
               <p className="text-sm font-medium text-[hsl(var(--foreground))]">
                 No matching actions or tools
               </p>
               <p className="text-xs text-[hsl(var(--muted-foreground))]">
-                Try searching for &quot;compress&quot;, &quot;pdf&quot;, &quot;resize&quot;, &quot;convert&quot;, or &quot;workspace&quot;.
+                Try searching &quot;compress&quot;, &quot;pdf&quot;, &quot;resize&quot;, &quot;convert&quot;, or &quot;workspace&quot;.
               </p>
             </div>
           ) : (
@@ -550,34 +534,35 @@ export function CommandCenter() {
                 <button
                   key={item.id}
                   id={`command-opt-${item.id}`}
+                  type="button"
                   tabIndex={-1}
                   onClick={item.action}
                   onMouseEnter={() => setSelectedIndex(idx)}
                   onFocus={() => setSelectedIndex(idx)}
-                  className={`w-full min-h-[48px] flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-left transition-colors cursor-pointer touch-manipulation ${
+                  className={`w-full min-h-[48px] flex items-center justify-between gap-3 px-3 py-2 rounded-[var(--radius)] text-left transition-colors cursor-pointer touch-manipulation ${
                     isSelected
-                      ? "bg-[hsl(var(--primary)/0.12)] text-[hsl(var(--foreground))] ring-1 ring-[hsl(var(--primary)/0.3)]"
-                      : "hover:bg-[hsl(var(--secondary)/0.5)] text-[hsl(var(--muted-foreground))]"
+                      ? "bg-[hsl(var(--secondary))] text-[hsl(var(--foreground))] border border-[hsl(var(--primary)/0.45)]"
+                      : "border border-transparent hover:bg-[hsl(var(--secondary)/0.5)] text-[hsl(var(--muted-foreground))]"
                   }`}
                   role="option"
                   aria-selected={isSelected}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius)] border transition-colors ${
                         isSelected
-                          ? "bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]"
-                          : "bg-[hsl(var(--secondary))] text-[hsl(var(--foreground))]"
+                          ? "bg-[hsl(var(--primary))] border-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]"
+                          : "bg-[hsl(var(--secondary))] border-[hsl(var(--border))] text-[hsl(var(--foreground))]"
                       }`}
                     >
-                      <Icon className="h-4 w-4" />
+                      <Icon className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-semibold text-[hsl(var(--foreground))] truncate">
                           {item.title}
                         </span>
-                        <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-[hsl(var(--secondary))] text-[hsl(var(--muted-foreground))]">
+                        <span className="text-[11px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--muted-foreground))] whitespace-nowrap shrink-0">
                           {item.category}
                         </span>
                       </div>
@@ -588,11 +573,10 @@ export function CommandCenter() {
                   </div>
 
                   <ArrowRight
-                    className={`h-4 w-4 shrink-0 transition-transform ${
-                      isSelected
-                        ? "translate-x-0.5 text-[hsl(var(--primary))]"
-                        : "opacity-0"
+                    className={`h-4 w-4 shrink-0 ${
+                      isSelected ? "text-[hsl(var(--primary))]" : "opacity-0"
                     }`}
+                    aria-hidden="true"
                   />
                 </button>
               );
@@ -600,18 +584,18 @@ export function CommandCenter() {
           )}
         </div>
 
-        {/* Footer info bar */}
-        <div className="flex items-center justify-center sm:justify-between border-t border-[var(--glass-border)] bg-[var(--glass-surface)]/80 backdrop-blur-sm px-4 py-2.5 text-[11px] text-[hsl(var(--muted-foreground))]">
+        {/* Footer Info Bar */}
+        <div className="flex items-center justify-center sm:justify-between border-t border-[var(--glass-border)] bg-[var(--glass-surface)] px-4 py-2.5 text-[11px] text-[hsl(var(--muted-foreground))]">
           <div className="hidden sm:flex items-center gap-3">
             <span>
-              Use <kbd className="font-mono bg-[hsl(var(--secondary))] px-1 py-0.5 rounded">↑</kbd>{" "}
-              <kbd className="font-mono bg-[hsl(var(--secondary))] px-1 py-0.5 rounded">↓</kbd> to navigate
+              <kbd className="bg-[hsl(var(--secondary))] border border-[hsl(var(--border))] px-1.5 py-0.5 rounded-[var(--radius-sm)] font-mono">↑</kbd>{" "}
+              <kbd className="bg-[hsl(var(--secondary))] border border-[hsl(var(--border))] px-1.5 py-0.5 rounded-[var(--radius-sm)] font-mono">↓</kbd> navigate
             </span>
             <span>
-              <kbd className="font-mono bg-[hsl(var(--secondary))] px-1.5 py-0.5 rounded">↵</kbd> to execute
+              <kbd className="bg-[hsl(var(--secondary))] border border-[hsl(var(--border))] px-1.5 py-0.5 rounded-[var(--radius-sm)] font-mono">↵</kbd> open
             </span>
           </div>
-          <span className="font-mono text-emerald-500 font-medium text-center sm:text-right truncate">
+          <span className="font-mono text-emerald-700 dark:text-emerald-400 font-medium text-center sm:text-right truncate">
             100% In-Browser • Zero Uploads
           </span>
         </div>

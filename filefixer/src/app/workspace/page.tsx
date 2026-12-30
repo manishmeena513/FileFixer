@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 import { WorkspaceView } from "@/components/workspace/WorkspaceView";
 
 export const metadata: Metadata = {
-  title: "File Workspace — FileFixer 3.0",
+  title: "File Workspace — FileFixer",
   description:
     "Your private, browser-based file workstation. Inspect, optimize, resize, convert, and organize images and PDFs locally with zero cloud uploads.",
   alternates: {
     canonical: "/workspace",
   },
   openGraph: {
-    title: "File Workspace — FileFixer 3.0",
+    title: "File Workspace — FileFixer",
     description:
       "Your private, browser-based file workstation. Inspect, optimize, resize, convert, and organize images and PDFs locally with zero cloud uploads.",
     url: "/workspace",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "File Workspace — FileFixer 3.0",
+    title: "File Workspace — FileFixer",
     description:
       "Your private, browser-based file workstation. Inspect, optimize, resize, convert, and organize images and PDFs locally with zero cloud uploads.",
     images: ["/branding/filefixer-og.png"],
