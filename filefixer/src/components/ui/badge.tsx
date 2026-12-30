@@ -8,11 +8,11 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 const variantClasses: Record<NonNullable<BadgeProps["variant"]>, string> = {
   default: "bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]",
   secondary: "bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))] border border-[hsl(var(--border))]",
-  success: "bg-[hsl(var(--success)/0.12)] text-emerald-800 dark:text-emerald-300 border border-[hsl(var(--success)/0.3)]",
-  warning: "bg-amber-500/15 text-amber-900 dark:text-amber-300 border border-amber-500/35",
-  destructive: "bg-[hsl(var(--destructive)/0.12)] text-red-800 dark:text-red-300 border border-[hsl(var(--destructive)/0.35)]",
+  success: "bg-emerald-700/12 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-700/25 dark:border-emerald-500/30",
+  warning: "bg-amber-700/12 text-amber-900 dark:bg-amber-500/15 dark:text-amber-300 border border-amber-700/30 dark:border-amber-500/35",
+  destructive: "bg-red-700/12 text-red-800 dark:bg-red-500/15 dark:text-red-300 border border-red-700/30 dark:border-red-500/35",
   outline: "border border-[hsl(var(--border))] text-[hsl(var(--muted-foreground))] bg-transparent",
-  accent: "bg-[hsl(var(--primary)/0.12)] text-[hsl(var(--primary))] border border-[hsl(var(--primary)/0.3)]",
+  accent: "bg-[hsl(var(--secondary))] text-[hsl(var(--primary))] border border-[hsl(var(--primary)/0.35)]",
   subtle: "bg-[hsl(var(--muted))] text-[hsl(var(--muted-foreground))]",
 };
 
@@ -20,7 +20,7 @@ export function Badge({ className, variant = "secondary", ...props }: BadgeProps
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-[var(--radius-sm)] px-2 py-0.5 text-[11px] font-medium tracking-wide",
+        "inline-flex items-center rounded-[var(--radius-frame)] px-2 py-0.5 text-xs font-medium tracking-wide",
         variantClasses[variant],
         className
       )}

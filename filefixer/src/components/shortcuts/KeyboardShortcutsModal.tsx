@@ -81,7 +81,7 @@ export function KeyboardShortcutsModal() {
     >
       <div
         ref={modalRef}
-        className="w-full max-w-md overflow-hidden rounded-[var(--radius-lg)] border border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] shadow-[var(--glass-shadow-elevated)] animate-scale-in"
+        className="w-full max-w-md max-h-[90dvh] flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] shadow-xl animate-scale-in"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[var(--glass-border)] px-5 py-4 bg-[var(--glass-surface)]">
@@ -109,7 +109,7 @@ export function KeyboardShortcutsModal() {
           </button>
         </div>
 
-        <div className="divide-y divide-[hsl(var(--border)/0.6)] p-2">
+        <div className="divide-y divide-[var(--glass-border)] p-2 overflow-y-auto">
           {SHORTCUTS.map((item) => (
             <div
               key={item.key}
@@ -118,16 +118,16 @@ export function KeyboardShortcutsModal() {
               <span className="text-[hsl(var(--muted-foreground))] font-medium">
                 {item.description}
               </span>
-              <kbd className="shrink-0 rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] px-2 py-1 font-mono text-[11px] font-semibold text-[hsl(var(--foreground))]">
+              <kbd className="shrink-0 whitespace-nowrap rounded-[var(--radius-sm)] border border-[var(--glass-border)] bg-[hsl(var(--secondary))] px-2 py-1 font-mono text-xs font-semibold text-[hsl(var(--foreground))]">
                 {item.key}
               </kbd>
             </div>
           ))}
         </div>
 
-        <div className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card))] px-5 py-3 text-center">
+        <div className="border-t border-[var(--glass-border)] bg-[var(--glass-surface)] px-5 py-3 text-center">
           <p className="text-xs text-[hsl(var(--muted-foreground))]">
-            Press <kbd className="font-mono bg-[hsl(var(--secondary))] border border-[hsl(var(--border))] px-1.5 py-0.5 rounded-[var(--radius-sm)]">Esc</kbd> or click outside to close.
+            Press <kbd className="font-mono text-xs bg-[hsl(var(--secondary))] border border-[var(--glass-border)] px-1.5 py-0.5 rounded-[var(--radius-sm)]">Esc</kbd> or click outside to close.
           </p>
         </div>
       </div>

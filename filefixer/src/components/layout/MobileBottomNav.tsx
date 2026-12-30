@@ -17,9 +17,9 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobile bottom navigation"
-      className="fixed bottom-0 inset-x-0 z-40 border-t border-[hsl(var(--border))] bg-[var(--header-glass-bg)] backdrop-blur-md pb-safe lg:hidden"
+      className="fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border-strong)] bg-[hsl(var(--card))] pb-safe lg:hidden"
     >
-      <div className="mx-auto grid h-16 max-w-lg grid-cols-5 items-center px-1">
+      <div className="mx-auto grid h-16 max-w-lg grid-cols-5 items-center px-0.5">
         {/* Home */}
         <Link
           href="/"
@@ -34,8 +34,8 @@ export function MobileBottomNav() {
           {pathname === "/" && (
             <span className="absolute top-0 h-0.5 w-8 bg-[hsl(var(--primary))]" aria-hidden="true" />
           )}
-          <Home className="h-5 w-5" aria-hidden="true" />
-          <span className="text-[11px] font-medium leading-none">Home</span>
+          <Home className="h-4 w-4" aria-hidden="true" />
+          <span className="text-xs font-medium leading-none">Home</span>
         </Link>
 
         {/* Workspace */}
@@ -54,11 +54,11 @@ export function MobileBottomNav() {
             <span className="absolute top-0 h-0.5 w-8 bg-[hsl(var(--primary))]" aria-hidden="true" />
           )}
           <div className="relative">
-            <FolderKanban className="h-5 w-5" aria-hidden="true" />
+            <FolderKanban className="h-4 w-4" aria-hidden="true" />
             {fileCount > 0 && (
               <span
                 className={cn(
-                  "absolute -right-2.5 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[9px] font-bold tabular-nums font-mono",
+                  "absolute -right-3 -top-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-xs font-bold leading-none tabular-nums font-mono",
                   doneCount > 0
                     ? "bg-[hsl(var(--success))] text-[hsl(var(--success-foreground))]"
                     : "bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]"
@@ -68,7 +68,7 @@ export function MobileBottomNav() {
               </span>
             )}
           </div>
-          <span className="text-[11px] font-medium leading-none">Workspace</span>
+          <span className="text-xs font-medium leading-none">Workspace</span>
         </Link>
 
         {/* Command Center Modal Button */}
@@ -78,10 +78,10 @@ export function MobileBottomNav() {
           className="flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-[var(--radius)] text-[hsl(var(--foreground))] hover:text-[hsl(var(--primary))] transition-colors cursor-pointer touch-manipulation"
           aria-label="Open Universal Command Center"
         >
-          <div className="flex h-7 w-7 items-center justify-center rounded-[var(--radius-sm)] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]">
-            <Search className="h-4 w-4" aria-hidden="true" />
+          <div className="flex h-6 w-6 items-center justify-center rounded-[var(--radius-sm)] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]">
+            <Search className="h-3.5 w-3.5" aria-hidden="true" />
           </div>
-          <span className="text-[11px] font-medium leading-none">Search</span>
+          <span className="text-xs font-medium leading-none">Search</span>
         </button>
 
         {/* All Tools */}
@@ -98,8 +98,8 @@ export function MobileBottomNav() {
           {pathname === "/tools" && (
             <span className="absolute top-0 h-0.5 w-8 bg-[hsl(var(--primary))]" aria-hidden="true" />
           )}
-          <LayoutGrid className="h-5 w-5" aria-hidden="true" />
-          <span className="text-[11px] font-medium leading-none">Tools</span>
+          <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+          <span className="text-xs font-medium leading-none">Tools</span>
         </Link>
 
         {/* History */}
@@ -116,8 +116,8 @@ export function MobileBottomNav() {
           {pathname === "/history" && (
             <span className="absolute top-0 h-0.5 w-8 bg-[hsl(var(--primary))]" aria-hidden="true" />
           )}
-          <Clock className="h-5 w-5" aria-hidden="true" />
-          <span className="text-[11px] font-medium leading-none">History</span>
+          <Clock className="h-4 w-4" aria-hidden="true" />
+          <span className="text-xs font-medium leading-none">History</span>
         </Link>
       </div>
     </nav>

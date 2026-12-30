@@ -10,8 +10,8 @@ const Card = React.forwardRef<
     className={cn(
       "rounded-[var(--radius-lg)] border text-[hsl(var(--card-foreground))]",
       glass
-        ? "border-[var(--glass-border)] bg-[var(--glass-surface)] shadow-[var(--glass-shadow)]"
-        : "border-[hsl(var(--border))] bg-[hsl(var(--card))] shadow-[var(--glass-shadow)]",
+        ? "border-[var(--border-strong)] bg-[var(--surface-elevated)]"
+        : "border-[hsl(var(--border))] bg-[hsl(var(--card))]",
       className
     )}
     {...props}

@@ -1,25 +1,31 @@
 import React from "react";
 import Link from "next/link";
-import { ShieldCheck, Cpu } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/branding/Logo";
 import { FooterSupportButton } from "@/components/support/FooterSupportButton";
 
+const GITHUB_ISSUES_URL = "https://github.com/manishmeena513/FileFixer/issues";
+const GITHUB_REPO_URL = "https://github.com/manishmeena513/FileFixer";
+
 export function Footer() {
   return (
-    <footer className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card))] pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0">
+    <footer className="border-t border-[hsl(var(--border))] bg-[hsl(var(--surface-subtle))] pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-5">
-          <div className="space-y-3 md:col-span-1">
-            <Link href="/" className="inline-block hover:opacity-90 transition-opacity" aria-label="FileFixer Home">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="space-y-3 sm:col-span-2 lg:col-span-1">
+            <Link href="/" className="inline-block hover:opacity-90 transition-opacity rounded-[var(--radius)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))]" aria-label="FileFixer Home">
               <Logo variant="full" size="sm" showTagline={false} />
             </Link>
             <p className="text-xs text-[hsl(var(--muted-foreground))] leading-relaxed max-w-xs">
-              Fix your files. Keep them private. Zero file uploads to external servers. Precision in-browser workstation.
+              Fix your files. Keep them private. Zero file uploads to external servers. In-browser document and image workstation.
             </p>
-            <div className="flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-400 font-medium">
-              <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-xs font-mono text-emerald-700 dark:text-emerald-400 font-medium">
+              <span className="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400 shrink-0" aria-hidden="true" />
               <span>100% Client-side processing</span>
             </div>
+            <p className="text-xs font-mono text-[hsl(var(--muted-foreground))]">
+              Canvas API &amp; WebAssembly
+            </p>
           </div>
 
           <div>
@@ -151,26 +157,59 @@ export function Footer() {
                   Terms of Service
                 </Link>
               </li>
+              <li>
+                <a
+                  href={GITHUB_ISSUES_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-[hsl(var(--foreground))] transition-colors"
+                >
+                  <span>Contact &amp; Bug Reports</span>
+                  <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+                </a>
+              </li>
               <li className="pt-1">
                 <FooterSupportButton />
               </li>
-              <li className="pt-1.5 text-xs font-mono text-[hsl(var(--muted-foreground))] flex items-center gap-1.5">
-                <Cpu className="h-3 w-3 shrink-0" aria-hidden="true" />
-                <span>Canvas &amp; WebAssembly</span>
+              <li>
+                <p className="text-xs text-[hsl(var(--muted-foreground))] leading-relaxed">
+                  Support is voluntary and optional. For duplicate UPI payment enquiries, use{" "}
+                  <a
+                    href={GITHUB_ISSUES_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-[hsl(var(--border))] underline-offset-2 hover:text-[hsl(var(--foreground))] transition-colors"
+                  >
+                    GitHub Issues
+                  </a>
+                  .
+                </p>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-10 border-t border-[hsl(var(--border))] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[hsl(var(--muted-foreground))]">
-          <p>© {new Date().getFullYear()} FileFixer. Open and privacy-first.</p>
-          <div className="flex items-center gap-1.5 font-medium text-[hsl(var(--foreground))]">
-            <span>Built by</span>
-            <span className="rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] px-2 py-0.5 font-mono text-xs font-semibold text-[hsl(var(--foreground))]">
-              Manish Meena
-            </span>
+          <p>© {new Date().getFullYear()} FileFixer. Built by Manish Meena.</p>
+          <div className="flex items-center gap-4">
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[hsl(var(--foreground))] transition-colors"
+            >
+              Source on GitHub
+            </a>
+            <a
+              href={GITHUB_ISSUES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[hsl(var(--foreground))] transition-colors"
+            >
+              Issues
+            </a>
           </div>
-          <p>Fix your files. Keep them private.</p>
+          <p className="font-mono text-xs">Fix your files. Keep them private.</p>
         </div>
       </div>
     </footer>

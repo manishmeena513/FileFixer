@@ -115,7 +115,7 @@ export function DownloadCenterModal() {
     >
       <div
         ref={modalContainerRef}
-        className="w-full max-w-xl overflow-hidden rounded-[var(--radius-lg)] border border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] shadow-[var(--glass-shadow-elevated)] animate-scale-in flex flex-col max-h-[85vh]"
+        className="w-full max-w-xl overflow-hidden rounded-[var(--radius-lg)] border border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] shadow-xl animate-scale-in flex flex-col max-h-[85dvh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -147,27 +147,27 @@ export function DownloadCenterModal() {
         {/* Aggregate Stats */}
         {validFiles.length > 0 && (
           <div className="grid grid-cols-3 gap-2 border-b border-[var(--glass-border)] bg-[var(--glass-surface)] p-4 text-center tabular-nums font-mono">
-            <div className="space-y-0.5">
-              <span className="text-[10px] uppercase font-semibold text-[hsl(var(--muted-foreground))] font-sans">
-                Total Original
+            <div className="space-y-0.5 min-w-0">
+              <span className="text-xs font-semibold text-[hsl(var(--muted-foreground))] font-sans">
+                Original
               </span>
-              <p className="text-xs font-bold tabular-nums font-mono text-[hsl(var(--foreground))]">
+              <p className="text-xs sm:text-sm font-bold tabular-nums font-mono text-[hsl(var(--foreground))]">
                 {formatBytes(totalOriginalSize)}
               </p>
             </div>
-            <div className="space-y-0.5 border-x border-[var(--glass-border)]">
-              <span className="text-[10px] uppercase font-semibold text-emerald-700 dark:text-emerald-400 font-sans">
+            <div className="space-y-0.5 min-w-0 border-x border-[var(--glass-border)] px-1">
+              <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 font-sans">
                 Final Size
               </span>
-              <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400 tabular-nums font-mono">
+              <p className="text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-400 tabular-nums font-mono">
                 {formatBytes(totalOutputSize)}
               </p>
             </div>
-            <div className="space-y-0.5">
-              <span className="text-[10px] uppercase font-semibold text-[hsl(var(--primary))] font-sans">
+            <div className="space-y-0.5 min-w-0">
+              <span className="text-xs font-semibold text-[hsl(var(--primary))] font-sans">
                 Saved
               </span>
-              <p className="text-xs font-bold text-[hsl(var(--primary))] tabular-nums font-mono">
+              <p className="text-xs sm:text-sm font-bold text-[hsl(var(--primary))] tabular-nums font-mono">
                 {formatBytes(totalSaved)} ({totalSavedPct.toFixed(0)}%)
               </p>
             </div>
@@ -194,7 +194,7 @@ export function DownloadCenterModal() {
                   <p className="text-xs font-semibold truncate text-[hsl(var(--foreground))]">
                     {file.fileName}
                   </p>
-                  <div className="flex items-center gap-2 text-[11px] text-[hsl(var(--muted-foreground))] mt-0.5 tabular-nums font-mono">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[hsl(var(--muted-foreground))] mt-0.5 tabular-nums font-mono">
                     <span className="tabular-nums font-mono">{formatBytes(file.outputSize)}</span>
                     {file.originalSize > file.outputSize && (
                       <span className="text-emerald-700 dark:text-emerald-400 font-medium tabular-nums font-mono">
@@ -238,7 +238,7 @@ export function DownloadCenterModal() {
 
         {/* Footer */}
         {validFiles.length > 0 && (
-          <div className="border-t border-[var(--glass-border)] p-4 bg-[var(--glass-surface)] flex items-center gap-3">
+          <div className="border-t border-[var(--glass-border)] p-4 bg-[var(--glass-surface)] flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
             <Button
               onClick={handleDownloadAllZip}
               className="flex-1 min-h-[44px]"

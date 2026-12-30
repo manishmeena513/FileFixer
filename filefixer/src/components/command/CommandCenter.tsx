@@ -465,7 +465,7 @@ export function CommandCenter() {
     >
       <div
         ref={modalContainerRef}
-        className="w-full max-w-2xl overflow-hidden rounded-[var(--radius-lg)] border border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] shadow-[var(--glass-shadow-elevated)] animate-scale-in"
+        className="w-full max-w-2xl max-h-[82dvh] flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] shadow-2xl animate-scale-in"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
@@ -503,7 +503,7 @@ export function CommandCenter() {
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
-          <kbd className="hidden sm:inline-flex items-center rounded-[var(--radius-sm)] bg-[hsl(var(--secondary))] px-2 py-0.5 text-[11px] font-mono text-[hsl(var(--muted-foreground))] border border-[hsl(var(--border))]">
+          <kbd className="hidden sm:inline-flex items-center rounded-[var(--radius-sm)] bg-[hsl(var(--secondary))] px-2 py-0.5 text-xs font-mono text-[hsl(var(--muted-foreground))] border border-[var(--glass-border)] whitespace-nowrap">
             ESC
           </kbd>
         </div>
@@ -514,7 +514,7 @@ export function CommandCenter() {
           id="command-results-listbox"
           role="listbox"
           aria-label="Command suggestions"
-          className="max-h-[60vh] overflow-y-auto p-1.5 space-y-0.5"
+          className="flex-1 overflow-y-auto p-1.5 space-y-0.5"
         >
           {filteredItems.length === 0 ? (
             <div className="py-12 text-center space-y-2">
@@ -562,7 +562,7 @@ export function CommandCenter() {
                         <span className="text-sm font-semibold text-[hsl(var(--foreground))] truncate">
                           {item.title}
                         </span>
-                        <span className="text-[11px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--muted-foreground))] whitespace-nowrap shrink-0">
+                        <span className="text-xs font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-[var(--radius-frame)] border border-[var(--glass-border)] bg-[var(--glass-surface)] text-[hsl(var(--muted-foreground))] whitespace-nowrap shrink-0">
                           {item.category}
                         </span>
                       </div>
@@ -585,7 +585,7 @@ export function CommandCenter() {
         </div>
 
         {/* Footer Info Bar */}
-        <div className="flex items-center justify-center sm:justify-between border-t border-[var(--glass-border)] bg-[var(--glass-surface)] px-4 py-2.5 text-[11px] text-[hsl(var(--muted-foreground))]">
+        <div className="flex items-center justify-center sm:justify-between border-t border-[var(--glass-border)] bg-[var(--glass-surface)] px-4 py-2.5 text-xs text-[hsl(var(--muted-foreground))]">
           <div className="hidden sm:flex items-center gap-3">
             <span>
               <kbd className="bg-[hsl(var(--secondary))] border border-[hsl(var(--border))] px-1.5 py-0.5 rounded-[var(--radius-sm)] font-mono">↑</kbd>{" "}

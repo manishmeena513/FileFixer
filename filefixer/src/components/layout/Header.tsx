@@ -6,20 +6,12 @@ import { usePathname } from "next/navigation";
 import {
   Menu,
   X,
-  Image as ImageIcon,
-  FileText,
-  Layers,
-  Info,
-  Shield,
-  Clock,
-  Sparkles,
-  FileSearch,
-  LayoutGrid,
+  Gauge,
   ChevronDown,
   FolderKanban,
   Search,
-  Workflow,
   Keyboard,
+  ArrowUpRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./ThemeToggle";
@@ -68,22 +60,22 @@ const navLinks = [
 ];
 
 const mobileLinks = [
-  { href: "/workspace", label: "File Workspace", icon: FolderKanban },
-  { href: "/image-studio", label: "Image Studio", icon: ImageIcon },
-  { href: "/pdf-studio", label: "PDF Studio", icon: FileText },
-  { href: "/batch", label: "Batch Studio", icon: Layers },
-  { href: "/workflows", label: "Workflow Builder", icon: Workflow },
-  { href: "/privacy-cleaner", label: "Privacy Cleaner", icon: Shield },
-  { href: "/tools", label: "All Tools Directory", icon: LayoutGrid },
-  { href: "/compress-image", label: "Compress Image", icon: ImageIcon },
-  { href: "/smart-compress", label: "Smart Under-X-MB", icon: Sparkles },
-  { href: "/pdf-merge", label: "Merge PDFs", icon: FileText },
-  { href: "/pdf-split", label: "Split PDF", icon: FileText },
-  { href: "/pdf-compress", label: "Compress PDF", icon: FileText },
-  { href: "/inspect", label: "File Inspector", icon: FileSearch },
-  { href: "/history", label: "Local History", icon: Clock },
-  { href: "/privacy", label: "Privacy Center", icon: Shield },
-  { href: "/about", label: "About FileFixer", icon: Info },
+  { href: "/workspace", label: "File Workspace", group: "Studios" },
+  { href: "/image-studio", label: "Image Studio", group: "Studios" },
+  { href: "/pdf-studio", label: "PDF Studio", group: "Studios" },
+  { href: "/batch", label: "Batch Studio", group: "Studios" },
+  { href: "/workflows", label: "Workflow Builder", group: "Studios" },
+  { href: "/privacy-cleaner", label: "Privacy Cleaner", group: "Studios" },
+  { href: "/tools", label: "All Tools Directory", group: "Directory" },
+  { href: "/compress-image", label: "Compress Image", group: "Images" },
+  { href: "/smart-compress", label: "Smart Under-X-MB", group: "Images" },
+  { href: "/pdf-merge", label: "Merge PDFs", group: "PDF" },
+  { href: "/pdf-split", label: "Split PDF", group: "PDF" },
+  { href: "/pdf-compress", label: "Compress PDF", group: "PDF" },
+  { href: "/inspect", label: "File Inspector", group: "Utilities" },
+  { href: "/history", label: "Local History", group: "Utilities" },
+  { href: "/privacy", label: "Privacy Center", group: "Info" },
+  { href: "/about", label: "About FileFixer", group: "Info" },
 ];
 
 export function Header() {
@@ -108,8 +100,18 @@ export function Header() {
         setOpenDropdown(null);
       }
     };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpenDropdown(null);
+        setMobileOpen(false);
+      }
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    window.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("keydown", handleEscape);
+    };
   }, []);
 
   useEffect(() => {
@@ -215,7 +217,7 @@ export function Header() {
                     isDropdownOpen ? "block" : "hidden"
                   )}
                 >
-                  <div className="rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[hsl(var(--popover))] py-1.5 shadow-[var(--glass-shadow-elevated)] animate-scale-in origin-top-left">
+                  <div className="rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[hsl(var(--popover))] py-1.5 shadow-md animate-scale-in origin-top-left">
                     {link.children.map((child) => (
                       <Link
                         key={child.href}
@@ -274,7 +276,7 @@ export function Header() {
             <span className="hidden sm:inline">Workspace</span>
             <span
               className={cn(
-                "inline-flex h-4 min-w-[18px] items-center justify-center rounded-[var(--radius-sm)] px-1 text-[10px] font-mono font-semibold tabular-nums",
+                "inline-flex h-5 min-w-[20px] items-center justify-center rounded-[var(--radius-sm)] px-1.5 text-xs font-mono font-semibold tabular-nums",
                 fileCount > 0
                   ? "bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]"
                   : "bg-[hsl(var(--secondary))] text-[hsl(var(--muted-foreground))]"
@@ -288,10 +290,10 @@ export function Header() {
           <Link
             href="/privacy"
             className="hidden xl:inline-flex min-h-[44px] h-11 items-center gap-1.5 rounded-[var(--radius)] border border-emerald-600/30 bg-emerald-500/10 px-2.5 text-xs font-mono font-medium whitespace-nowrap text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/15 transition-colors"
-            title="Local browser processing — files never leave your device"
+            title="Local browser processing: files stay on your device"
             aria-label="Local browser processing: files stay on your device"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true" />
+            <Gauge className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>ON-DEVICE</span>
           </Link>
 
@@ -323,27 +325,45 @@ export function Header() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card))] px-4 pb-6 pt-3 lg:hidden max-h-[80vh] overflow-y-auto animate-slide-up">
-          <div className="space-y-1">
-            {mobileLinks.map((link) => {
-              const Icon = link.icon;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={cn(
-                    "flex min-h-[44px] items-center gap-3 rounded-[var(--radius)] px-3 py-2 text-sm font-medium transition-colors",
-                    pathname === link.href
-                      ? "text-[hsl(var(--primary))] bg-[hsl(var(--secondary))]"
-                      : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary))]"
-                  )}
-                >
-                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{link.label}</span>
-                </Link>
-              );
-            })}
+        <div
+          aria-label="Mobile navigation drawer"
+          className="flex flex-col justify-between border-t border-[hsl(var(--border))] bg-[hsl(var(--card))] px-4 pb-6 pt-3 lg:hidden min-h-[calc(100dvh-8rem)] max-h-[calc(100dvh-8rem)] overflow-y-auto animate-slide-up"
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
+            {mobileLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className={cn(
+                  "flex min-h-[44px] items-center justify-between gap-3 rounded-[var(--radius)] px-3 py-2 text-sm font-medium transition-colors",
+                  pathname === link.href
+                    ? "text-[hsl(var(--primary))] bg-[hsl(var(--secondary))]"
+                    : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary))]"
+                )}
+              >
+                <span>{link.label}</span>
+                <span className="text-xs font-mono text-[hsl(var(--muted-foreground))]">
+                  {link.group}
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-4 pt-3 border-t border-[hsl(var(--border))] flex items-center justify-between gap-3">
+            <span className="text-xs font-mono text-emerald-700 dark:text-emerald-400">
+              On-device processing
+            </span>
+            <a
+              href="https://github.com/manishmeena513/FileFixer/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] px-3 py-2 text-xs font-medium text-[hsl(var(--foreground))] hover:border-[var(--border-strong)] transition-colors"
+            >
+              <span>Report Issue / Contact</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[hsl(var(--primary))]" aria-hidden="true" />
+            </a>
           </div>
         </div>
       )}

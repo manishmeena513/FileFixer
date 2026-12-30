@@ -11,7 +11,7 @@ export function FooterSupportButton() {
     <button
       type="button"
       onClick={openSupportModal}
-      className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] px-3 py-1.5 text-xs font-medium text-[hsl(var(--foreground))] hover:border-[hsl(var(--primary)/0.5)] hover:text-[hsl(var(--primary))] transition-colors touch-manipulation cursor-pointer"
+      className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius)] border border-[var(--border-strong)] bg-[hsl(var(--card))] px-3.5 py-2 text-xs font-medium text-[hsl(var(--foreground))] hover:border-[hsl(var(--primary))] hover:text-[hsl(var(--primary))] transition-colors touch-manipulation cursor-pointer"
       title="Voluntary Support for FileFixer"
       aria-label="Support FileFixer"
     >

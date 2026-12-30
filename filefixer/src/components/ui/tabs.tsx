@@ -29,7 +29,7 @@ const TabsTrigger = React.forwardRef<
       "inline-flex min-h-[38px] sm:min-h-0 items-center justify-center whitespace-nowrap rounded-[calc(var(--radius)-2px)] px-3 py-2 sm:py-1.5 text-sm font-medium transition-colors relative touch-manipulation after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:min-w-[44px] after:min-h-[44px] after:content-[''] sm:after:hidden",
       "hover:text-[hsl(var(--foreground))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))]",
       "disabled:pointer-events-none disabled:opacity-50",
-      "data-[state=active]:bg-[hsl(var(--card))] data-[state=active]:text-[hsl(var(--foreground))] data-[state=active]:border data-[state=active]:border-[hsl(var(--border))] data-[state=active]:shadow-xs",
+      "data-[state=active]:bg-[hsl(var(--card))] data-[state=active]:text-[hsl(var(--foreground))] data-[state=active]:border data-[state=active]:border-[hsl(var(--border))]",
       className
     )}
     {...props}

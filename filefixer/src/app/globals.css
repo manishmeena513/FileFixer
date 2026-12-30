@@ -78,17 +78,23 @@
   --input: 42 17% 82%;
   --ring: 28 92% 32%;
 
-  /* Controlled Precision Radii */
-  --radius-sm: 0.25rem;
-  --radius: 0.5rem;
-  --radius-lg: 0.75rem;
+  /* Legible Disabled Button Surface Tokens (>= 4.5:1 AA contrast) */
+  --disabled-bg: 42 18% 89%;        /* #E7E3DA */
+  --disabled-fg: 25 6% 34%;         /* #5B5751 -> >= 5.2:1 on #E7E3DA */
+  --disabled-border: 42 15% 80%;    /* #D2CCC0 */
 
-  /* Surface Compatibility Aliases (Clean Tactile Paper, Zero Bloat Glow) */
+  /* Controlled Precision Radii */
+  --radius-frame: 0.1875rem;        /* 3px — image frames, crop stages, data tables, format badges */
+  --radius-sm: 0.25rem;             /* 4px — inline tags, kbd keycaps */
+  --radius: 0.5rem;                 /* 8px — buttons, inputs, selects, tabs, file rows */
+  --radius-lg: 0.625rem;            /* 10px — primary workbench bays, dialogs, dropzones */
+
+  /* Surface Elevation (Zero static shadows; reserve shadows for overlays only) */
   --glass-surface: #FFFFFF;
   --glass-surface-elevated: #FFFFFF;
   --glass-border: #DFDBD2;
   --glass-border-luminous: #B9B2A3;
-  --glass-shadow: 0 1px 2px rgba(20, 18, 16, 0.05);
+  --glass-shadow: none;
   --glass-shadow-elevated: 0 16px 36px -12px rgba(20, 18, 16, 0.14), 0 1px 3px rgba(20, 18, 16, 0.06);
 
   /* Calibrated Motion Tokens (Exponential Ease-Out, No Bounce) */
@@ -157,12 +163,17 @@
   --input: 20 6% 17%;
   --ring: 38 92% 50%;
 
-  /* Surface Elevation Ramp (Lightness Step Elevation, Zero Neon Bloat) */
+  /* Legible Disabled Button Surface Tokens (>= 4.5:1 AA contrast) */
+  --disabled-bg: 0 0% 13%;          /* #212121 */
+  --disabled-fg: 24 6% 58%;         /* #97918B -> >= 5.1:1 on #212121 */
+  --disabled-border: 20 6% 18%;     /* #312C2A */
+
+  /* Surface Elevation Ramp (Lightness Step Elevation, Zero Static Shadow Bloat) */
   --glass-surface: #141414;
   --glass-surface-elevated: #1C1C1C;
   --glass-border: #292524;
   --glass-border-luminous: #44403C;
-  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --glass-shadow: none;
   --glass-shadow-elevated: 0 20px 44px -12px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 
   scrollbar-color: #3F3A36 #0A0A0A;
@@ -182,10 +193,18 @@ body {
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  caret-color: hsl(var(--primary));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   accent-color: hsl(var(--primary));
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 h1, h2, h3, h4 {
@@ -271,29 +290,15 @@ kbd,
   border-radius: var(--radius);
 }
 
-/* Backdrop blur utilities reserved strictly for floating overlays */
-@utility blur-glass-sm {
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-@utility blur-glass-md {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-@utility blur-glass-lg {
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-
+/* Solid Workshop Surface Helpers (Zero static frosted blur or shadows) */
 .glass-panel {
-  background-color: var(--glass-surface);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  background-color: var(--surface);
+  border: 1px solid hsl(var(--border));
 }
 
 .glass-panel-elevated {
-  background-color: var(--glass-surface-elevated);
-  border: 1px solid var(--glass-border-luminous);
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
   box-shadow: var(--glass-shadow-elevated);
 }
 
@@ -324,7 +329,6 @@ kbd,
 .drop-zone-idle {
   background-color: hsl(var(--card));
   border-color: var(--border-strong);
-  box-shadow: var(--glass-shadow);
   transition:
     transform var(--duration-fast) var(--ease-out-smooth),
     border-color var(--duration-fast) var(--ease-out-smooth),
@@ -348,7 +352,7 @@ kbd,
 .compare-slider {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-frame);
   cursor: ew-resize;
   user-select: none;
   touch-action: pan-y;

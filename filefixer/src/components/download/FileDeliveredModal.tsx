@@ -118,7 +118,7 @@ export function FileDeliveredModal() {
     >
       <div
         ref={modalContainerRef}
-        className="relative w-full max-w-md overflow-hidden rounded-[var(--radius-lg)] border border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] p-6 sm:p-7 shadow-[var(--glass-shadow-elevated)] animate-scale-in text-center space-y-5"
+        className="relative w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-[var(--radius-lg)] border border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] p-6 sm:p-7 shadow-xl animate-scale-in text-center space-y-5"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -138,7 +138,7 @@ export function FileDeliveredModal() {
         </div>
 
         <div className="space-y-1.5">
-          <span className="inline-block text-[11px] font-mono font-semibold tracking-wider uppercase text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-600/30 px-2.5 py-0.5 rounded-[var(--radius-sm)]">
+          <span className="inline-block text-xs font-mono font-semibold tracking-wider uppercase text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-600/30 px-2.5 py-0.5 rounded-[var(--radius-frame)] whitespace-nowrap">
             FILE DELIVERED
           </span>
           <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[hsl(var(--foreground))]">
@@ -150,29 +150,29 @@ export function FileDeliveredModal() {
         </div>
 
         <div className="grid grid-cols-3 gap-2 rounded-[var(--radius)] border border-[var(--glass-border)] bg-[var(--glass-surface)] p-3 text-center tabular-nums font-mono">
-          <div className="space-y-0.5">
-            <span className="text-[10px] uppercase tracking-wider text-[hsl(var(--muted-foreground))] font-sans font-semibold">
+          <div className="space-y-0.5 min-w-0">
+            <span className="text-xs text-[hsl(var(--muted-foreground))] font-sans font-semibold">
               Original
             </span>
-            <p className="text-xs font-bold text-[hsl(var(--foreground))] tabular-nums font-mono">
+            <p className="text-xs sm:text-sm font-bold text-[hsl(var(--foreground))] tabular-nums font-mono">
               {formatBytes(latestDeliveredFile.originalSize)}
             </p>
           </div>
 
-          <div className="space-y-0.5 border-x border-[var(--glass-border)]">
-            <span className="text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-sans font-semibold">
+          <div className="space-y-0.5 min-w-0 border-x border-[var(--glass-border)] px-1">
+            <span className="text-xs text-emerald-700 dark:text-emerald-400 font-sans font-semibold">
               Output
             </span>
-            <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400 tabular-nums font-mono">
+            <p className="text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-400 tabular-nums font-mono">
               {formatBytes(latestDeliveredFile.outputSize)}
             </p>
           </div>
 
-          <div className="space-y-0.5">
-            <span className="text-[10px] uppercase tracking-wider text-[hsl(var(--primary))] font-sans font-semibold">
+          <div className="space-y-0.5 min-w-0">
+            <span className="text-xs text-[hsl(var(--primary))] font-sans font-semibold">
               Saved
             </span>
-            <p className="text-xs font-bold text-[hsl(var(--primary))] tabular-nums font-mono">
+            <p className="text-xs sm:text-sm font-bold text-[hsl(var(--primary))] tabular-nums font-mono">
               {savingsPct && savingsPct > 0 ? `-${savingsPct.toFixed(0)}%` : "Ready"}
             </p>
           </div>
@@ -180,7 +180,7 @@ export function FileDeliveredModal() {
 
         <div className="flex items-center justify-center gap-2 text-xs text-[hsl(var(--muted-foreground))]">
           <HardDrive className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" aria-hidden="true" />
-          <span>Processed in browser memory · Zero cloud upload</span>
+          <span>Processed in browser memory. Zero cloud upload.</span>
         </div>
 
         <div className="space-y-2 pt-1">

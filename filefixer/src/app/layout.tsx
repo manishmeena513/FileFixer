@@ -18,7 +18,7 @@ import { SupportModal } from "@/components/support/SupportModal";
 const archivoDisplay = Archivo({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -122,7 +122,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[hsl(var(--background))] text-[hsl(var(--foreground))] relative selection:bg-amber-500/25 selection:text-amber-950 dark:selection:text-amber-100">
+      <body className="min-h-full flex flex-col bg-[hsl(var(--background))] font-sans text-[hsl(var(--foreground))] relative selection:bg-amber-500/25 selection:text-amber-950 dark:selection:text-amber-100">
         <PwaRegistration />
         <Toaster>
           <Header />

@@ -9,8 +9,8 @@ export interface ToolSectionProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * ToolSection: High-clarity frosted glass container for workstation panels.
- * Default styling: bg-[var(--glass-surface)] backdrop-blur-md border border-[var(--glass-border)] shadow-[var(--glass-shadow)] rounded-3xl
+ * ToolSection: Clean Workshop Bench container for workstation panels and controls.
+ * Uses solid theme surface tokens and 1px structural borders with zero frosted bloat.
  */
 export function ToolSection({
   title,
@@ -21,23 +21,23 @@ export function ToolSection({
   ...props
 }: ToolSectionProps) {
   return (
-    <div
+    <section
       className={cn(
-        "rounded-3xl border border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-md shadow-[var(--glass-shadow)] p-5 sm:p-6 transition-all duration-200",
+        "rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6",
         className
       )}
       {...props}
     >
       {(title || description || action) && (
-        <div className="mb-4 flex items-start justify-between gap-4">
+        <div className="mb-4 flex items-start justify-between gap-4 border-b border-[hsl(var(--border))] pb-3.5">
           <div>
             {title && (
-              <h2 className="text-sm font-semibold text-[hsl(var(--foreground))]">
+              <h2 className="font-display text-base font-semibold tracking-tight text-[hsl(var(--foreground))]">
                 {title}
               </h2>
             )}
             {description && (
-              <p className="mt-0.5 text-xs text-[hsl(var(--muted-foreground))]">
+              <p className="mt-1 text-xs text-[hsl(var(--muted-foreground))] leading-relaxed max-w-[68ch]">
                 {description}
               </p>
             )}
@@ -46,7 +46,7 @@ export function ToolSection({
         </div>
       )}
       {children}
-    </div>
+    </section>
   );
 }
 

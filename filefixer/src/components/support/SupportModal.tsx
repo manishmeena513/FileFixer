@@ -82,7 +82,7 @@ export function SupportModal() {
     >
       <div
         ref={modalContainerRef}
-        className="relative w-full max-w-md max-h-[92vh] overflow-y-auto rounded-t-[var(--radius-lg)] sm:rounded-[var(--radius-lg)] border border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] p-6 sm:p-7 shadow-[var(--glass-shadow-elevated)] animate-slide-up sm:animate-scale-in text-center space-y-4"
+        className="relative w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-t-[var(--radius-lg)] sm:rounded-[var(--radius-lg)] border border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] p-6 sm:p-7 shadow-xl animate-slide-up sm:animate-scale-in text-center space-y-4"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -96,6 +96,9 @@ export function SupportModal() {
         </button>
 
         <div className="space-y-1.5 pt-1">
+          <span className="inline-block text-xs font-mono uppercase tracking-wider text-[hsl(var(--muted-foreground))] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-2.5 py-0.5 rounded-[var(--radius-frame)]">
+            Voluntary Support
+          </span>
           <h2
             id="support-dialog-title"
             className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[hsl(var(--foreground))]"
@@ -138,12 +141,21 @@ export function SupportModal() {
           )}
         </div>
 
-        <div className="space-y-1 pt-1">
+        <div className="space-y-1.5 pt-1 border-t border-[var(--glass-border)]">
           <p className="text-sm font-semibold text-[hsl(var(--foreground))]">
-            Every contribution is appreciated.
+            Completely optional.
           </p>
-          <p className="text-xs text-[hsl(var(--muted-foreground))]">
-            Completely optional. All tools remain 100% free with zero uploads.
+          <p className="text-xs text-[hsl(var(--muted-foreground))] leading-relaxed">
+            UPI contributions are voluntary, do not unlock features, and are not a subscription. For accidental or duplicate payment enquiries, open a note on{" "}
+            <a
+              href="https://github.com/manishmeena513/FileFixer/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-[hsl(var(--primary)/0.6)] underline-offset-2 text-[hsl(var(--foreground))] hover:text-[hsl(var(--primary))] transition-colors"
+            >
+              GitHub Issues
+            </a>
+            .
           </p>
         </div>
       </div>

@@ -36,30 +36,30 @@ export function DownloadDock() {
       aria-label="Floating Download Dock"
       className="fixed bottom-20 md:bottom-6 left-4 right-4 sm:left-auto sm:right-6 sm:w-full sm:max-w-sm z-40 pointer-events-auto animate-dock-in"
     >
-      <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] shadow-[var(--glass-shadow-elevated)]">
+      <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--glass-border-luminous)] bg-[var(--glass-surface-elevated)] shadow-lg">
         {/* Dock Header */}
-        <div className="flex items-center justify-between border-b border-[var(--glass-border)] px-4 py-2.5 bg-[var(--glass-surface)]">
-          <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-[var(--radius-sm)] bg-[hsl(var(--primary)/0.14)] text-[hsl(var(--primary))]">
+        <div className="flex items-center justify-between border-b border-[var(--glass-border)] px-3 sm:px-4 py-2.5 bg-[var(--glass-surface)] gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[hsl(var(--primary)/0.14)] text-[hsl(var(--primary))]">
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
             </div>
-            <div>
+            <div className="min-w-0 truncate">
               <span className="text-xs font-semibold text-[hsl(var(--foreground))] tabular-nums">
                 Deliveries ({downloadQueue.length})
               </span>
               {activeCount > 0 && (
-                <span className="ml-1.5 text-[10px] text-[hsl(var(--primary))] font-mono tabular-nums">
-                  · {activeCount} active
+                <span className="ml-1.5 hidden sm:inline text-xs text-[hsl(var(--primary))] font-mono tabular-nums">
+                  {activeCount} active
                 </span>
               )}
             </div>
           </div>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 shrink-0">
             <button
               type="button"
               onClick={() => setDownloadCenterOpen(true)}
-              className="min-h-[44px] flex items-center text-[11px] font-medium text-[hsl(var(--primary))] hover:underline px-2 touch-manipulation cursor-pointer"
+              className="min-h-[44px] flex items-center text-xs font-medium text-[hsl(var(--primary))] hover:underline px-2 whitespace-nowrap touch-manipulation cursor-pointer"
             >
               View All
             </button>
@@ -115,7 +115,7 @@ export function DownloadDock() {
                       <p className="text-xs font-medium truncate text-[hsl(var(--foreground))]">
                         {item.fileName}
                       </p>
-                      <div className="flex items-center gap-1.5 text-[11px] text-[hsl(var(--muted-foreground))] tabular-nums font-mono">
+                      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-[hsl(var(--muted-foreground))] tabular-nums font-mono">
                         <span className="tabular-nums font-mono">
                           {formatBytes(item.outputSize || item.originalSize)}
                         </span>
@@ -124,7 +124,7 @@ export function DownloadDock() {
                             (-{item.savingsPct.toFixed(0)}%)
                           </span>
                         )}
-                        <span className="capitalize font-sans">· {item.status}</span>
+                        <span className="capitalize font-sans">{item.status}</span>
                       </div>
                     </div>
                   </div>

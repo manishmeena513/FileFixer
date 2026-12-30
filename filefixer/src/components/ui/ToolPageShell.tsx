@@ -64,7 +64,7 @@ export function ToolPageShell({
                 {formats.map((fmt) => (
                   <span
                     key={fmt}
-                    className="rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] px-1.5 py-0.5 text-xs font-mono font-medium text-[hsl(var(--secondary-foreground))] uppercase tabular-nums"
+                    className="rounded-[var(--radius-frame)] border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] px-1.5 py-0.5 text-xs font-mono font-medium text-[hsl(var(--secondary-foreground))] uppercase tabular-nums"
                   >
                     {fmt}
                   </span>
@@ -99,7 +99,7 @@ export function ToolSection({
 }: ToolSectionProps) {
   return (
     <section
-      className={`rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] shadow-[var(--glass-shadow)] p-5 sm:p-6 ${className}`}
+      className={`rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 ${className}`}
     >
       {(title || description) && (
         <div className="mb-4 pb-3 border-b border-[hsl(var(--border-subtle,var(--border)))]">
@@ -144,7 +144,7 @@ export function FieldRow({ label, htmlFor, hint, children }: FieldRowProps) {
           </span>
         )}
         {hint && (
-          <p className="mt-0.5 text-[11px] text-[hsl(var(--muted-foreground))] leading-tight">
+          <p className="mt-0.5 text-xs text-[hsl(var(--muted-foreground))] leading-tight">
             {hint}
           </p>
         )}
