@@ -77,6 +77,7 @@ interface FileStore {
   addFiles: (rawFiles: File[], targetProjectId?: string) => ManagedFile[];
   replaceFiles: (rawFiles: File[]) => ManagedFile[];
   removeFile: (id: string) => void;
+  moveFile: (id: string, direction: "up" | "down") => void;
   clearFiles: () => void;
   clearCompleted: () => void;
   resetStatuses: () => void;
@@ -297,6 +298,18 @@ export const useFileStore = create<FileStore>((set, get) => ({
           ? remaining[0]?.id || null
           : state.activeFileId;
       return { files: remaining, activeFileId: nextActive };
+    }),
+
+  moveFile: (id, direction) =>
+    set((state) => {
+      const idx = state.files.findIndex((f) => f.id === id);
+      if (idx === -1) return state;
+      const targetIdx = direction === "up" ? idx - 1 : idx + 1;
+      if (targetIdx < 0 || targetIdx >= state.files.length) return state;
+      const reordered = [...state.files];
+      const [moved] = reordered.splice(idx, 1);
+      reordered.splice(targetIdx, 0, moved);
+      return { files: reordered };
     }),
 
   clearFiles: () => set({ files: [], activeFileId: null }),

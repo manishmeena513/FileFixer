@@ -38,19 +38,19 @@ export function BeforeAfterStats({
   return (
     <div
       className={cn(
-        "animate-slide-up rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] shadow-[var(--glass-shadow)] p-4 sm:p-5",
+        "rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4 sm:p-5",
         className
       )}
     >
-      <div className="flex items-center justify-between gap-2 sm:gap-4">
+      <div className="flex items-center justify-between gap-2 sm:gap-3">
         {/* Original */}
         <div className="flex-1 text-center min-w-0">
-          <p className="text-[11px] font-mono font-medium uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
+          <p className="text-xs font-mono font-medium uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
             Original
           </p>
-          <p className="mt-1 text-xl sm:text-2xl font-bold text-[hsl(var(--foreground))] font-mono tabular-nums">
+          <div className="mt-1 text-base sm:text-lg whitespace-nowrap font-bold text-[hsl(var(--foreground))] font-mono tabular-nums">
             {formatBytes(originalSize)}
-          </p>
+          </div>
           {(originalDimensions || originalFormat) && (
             <p className="mt-1 text-xs font-mono text-[hsl(var(--muted-foreground))] tabular-nums break-words">
               {[originalFormat?.toUpperCase(), originalDimensions]
@@ -78,9 +78,9 @@ export function BeforeAfterStats({
           <p className="text-xs font-mono font-medium uppercase tracking-wider text-[hsl(var(--primary))]">
             Processed
           </p>
-          <p className="mt-1 text-xl sm:text-2xl font-bold text-emerald-700 dark:text-emerald-400 font-mono tabular-nums">
+          <div className="mt-1 text-base sm:text-lg whitespace-nowrap font-bold text-emerald-700 dark:text-emerald-400 font-mono tabular-nums">
             {formatBytes(actualOutputSize)}
-          </p>
+          </div>
           {(actualOutputDims || outputFormat) && (
             <p className="mt-1 text-xs font-mono text-[hsl(var(--muted-foreground))] tabular-nums break-words">
               {[outputFormat?.toUpperCase(), actualOutputDims]
@@ -222,10 +222,10 @@ export function CompareSlider({
       </div>
 
       {/* Labels */}
-      <div className="pointer-events-none absolute left-2.5 top-2.5 rounded-[var(--radius-sm)] bg-neutral-950/85 border border-white/15 px-2.5 py-1 text-[11px] font-mono font-semibold text-neutral-100">
+      <div className="pointer-events-none absolute left-2.5 top-2.5 rounded-[var(--radius-frame)] bg-neutral-950/85 border border-white/15 px-2.5 py-1 text-xs font-mono font-semibold text-neutral-100">
         {beforeLabel}
       </div>
-      <div className="pointer-events-none absolute right-2.5 top-2.5 rounded-[var(--radius-sm)] bg-[#F59E0B] px-2.5 py-1 text-[11px] font-mono font-semibold text-[#0A0A0A]">
+      <div className="pointer-events-none absolute right-2.5 top-2.5 rounded-[var(--radius-frame)] bg-[#F59E0B] px-2.5 py-1 text-xs font-mono font-semibold text-[#0A0A0A]">
         {afterLabel}
       </div>
 

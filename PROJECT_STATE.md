@@ -1,6 +1,6 @@
 # FileFixer — Persistent Project State & Anti-Template Audit Memory
 
-_Last updated: 2026-12-30 (Stage 3 Homepage Redesign Complete & Verified — Publishing to redesign/workshop-bench-preview for Vercel Preview Review)_
+_Last updated: 2026-12-30 (Stage 4 Workspace & File Interactions Complete & Verified — Publishing to redesign/workshop-bench-preview for Vercel Preview Review)_
 
 ---
 
@@ -66,15 +66,22 @@ _Last updated: 2026-12-30 (Stage 3 Homepage Redesign Complete & Verified — Pub
   - **Task Matrix & Dedicated Studios + Product Screenshots** ([QuickActionGrid.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/home/QuickActionGrid.tsx), [FeaturedToolsGrid.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/home/FeaturedToolsGrid.tsx)): Replaced double borders in `QuickActionGrid` with hairline `gap-px bg-[hsl(var(--border))]` cells; replaced `FeaturedToolsGrid`'s repetitive 3+8 icon-card layout with 2-up real application screenshots (`compress-compare-{dark,light}.png` & `pdf-workspace-{dark,light}.png` in `filefixer/public/previews/`, switched cleanly via `dark:hidden` / `hidden dark:block`), horizontal `Privacy Cleaner & Metadata Stripper` strip, and `01`..`08` hairline numbered utility ledger (`Sparkles` removed, animated hover arrow removed, single-line `whitespace-nowrap shrink-0` badges).
   - **Workflows, Privacy Pipeline, Formats, Support & FAQ** ([PopularWorkflows.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/home/PopularWorkflows.tsx), [PrivacyArchitecture.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/home/PrivacyArchitecture.tsx), [SupportedFormats.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/home/SupportedFormats.tsx), [SupportBanner.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/home/SupportBanner.tsx), [HomeFAQ.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/home/HomeFAQ.tsx)): Replaced 6 repetitive workflow icon boxes with `01 / Images`..`06 / Batch` editorial indices and removed static container hover borders (`PopularWorkflows`); converted `PrivacyArchitecture` into a connected `Stage 01`..`Stage 04` hairline pipeline strip without em dashes; stripped redundant heading icons from `SupportedFormats`; aligned `SupportBanner` and `HomeFAQ` to `max-w-7xl` with an asymmetric `lg:col-span-4` / `lg:col-span-8` FAQ layout (`max-w-[58ch]` readable `<dd>` measure).
 
+- **Stage 4: Workspace & File Interactions (Complete — Verified on `1440x900`, `1280x800`, `390x844` & `320x640` in Dark & Light Themes)**:
+  - **Modular Workspace Architecture** ([WorkspaceView.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/workspace/WorkspaceView.tsx), [workspaceTypes.ts](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/workspace/workspaceTypes.ts), [WorkspaceFileTray.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/workspace/WorkspaceFileTray.tsx), [WorkspaceCanvas.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/workspace/WorkspaceCanvas.tsx), [WorkspaceOperationsDock.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/workspace/WorkspaceOperationsDock.tsx)):
+    - Decomposed the 1,170-line monolith into focused Workshop Bench panes with React 19 pure async thumbnail/EXIF state (`0` lint issues across Stage 4 files).
+    - **Full Drag-and-Drop & Validation**: Empty state reuses hardened [DropZone.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/upload/DropZone.tsx); populated workbench adds a full drag-and-drop overlay (`image/*` + `.pdf`) with child-boundary flicker fix and accessible `role="alert"` invalid-file feedback.
+    - **Queue Reordering, Selection & Error Handling** ([fileStore.ts](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/stores/fileStore.ts), [FileCard.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/upload/FileCard.tsx)): Added `moveFile` (`up`/`down`) queue reordering, thumbnail decode-error fallback (`onError` -> clean icon/card instead of broken `<img>` placeholders), custom project deletion & Enter/Escape creation, working Resize `Lock Aspect Ratio` math, wired `Ctrl+Z`/`Ctrl+Shift+Z`/`Ctrl+Y` keyboard shortcuts, IndexedDB `addHistoryRecord` logging, and real processing/error status tracking with one-click error dismissal.
+    - **Context-Aware Operations & Output Clarity**: Replaced silent PDF no-ops on image-only tabs (`Transform`, `Convert`, `Privacy`) with honest disabled states + direct links into PDF studios; added accessible `role="tablist"` keyboard navigation (`ArrowLeft`/`ArrowRight`), `Split / Processed / Original` compare toggle, pre-execution `Operation Plan` summary box, batch `Run on All N Compatible Files`, ZIP batch export (`Deliver`), and `lg:pb-20` footer clearance above `DownloadDock`.
+    - **Primitives & Drawer Consistency** ([WorkspaceDrawer.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/workspace/WorkspaceDrawer.tsx), [BeforeAfter.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/results/BeforeAfter.tsx), [button.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/ui/button.tsx)): Removed all `<Sparkles />` icons and sub-12px (`text-[10px]`/`text-[11px]`) labels across Drawer/FileCard/BeforeAfter, exported `buttonVariants` to eliminate nested `<Link><Button>` HTML in `DropZone`, added drawer drag-and-drop, body scroll lock, Tab focus trap, focus restoration, error/retry status, thumbnails, and single-line `BeforeAfterStats` byte readouts in narrow docks.
+
 ---
 
 ## Work in Progress
-- **Stage 3 Ready for Live Preview Review** — committing Stage 3 to `redesign/workshop-bench-preview` and verifying automatic Vercel Preview Deployment.
+- **Stage 4 Ready for Live Preview Review** — committing Stage 4 to `redesign/workshop-bench-preview` and verifying automatic Vercel Preview Deployment.
 
 ---
 
 ## Pending Work (Staged Implementation Order)
-4. **Stage 4 — Workspace & File Interactions** (`/workspace`, `WorkspaceView.tsx`, `WorkspaceDrawer.tsx`, `DropZone.tsx`, `FileCard.tsx`).
 5. **Stage 5 — Tools Directory** (`/tools`, `ToolsDirectory.tsx`, `ToolCard.tsx`).
 6. **Stage 6 — Individual Image Tools** (`/compress-image`, `/smart-compress`, `/resize-image`, `/convert-image`, `/crop-image`, `/image-metadata`).
 7. **Stage 7 — Image Studio** (`/image-studio`).
@@ -135,22 +142,37 @@ _Last updated: 2026-12-30 (Stage 3 Homepage Redesign Complete & Verified — Pub
 - `filefixer/public/previews/pdf-workspace-light.png`
 - `PROJECT_STATE.md`
 
+## Files Changed in Stage 4
+- `filefixer/src/stores/fileStore.ts`
+- `filefixer/src/components/ui/button.tsx`
+- `filefixer/src/components/upload/DropZone.tsx`
+- `filefixer/src/components/upload/FileCard.tsx`
+- `filefixer/src/components/results/BeforeAfter.tsx`
+- `filefixer/src/components/workspace/WorkspaceDrawer.tsx`
+- `filefixer/src/components/workspace/WorkspaceView.tsx`
+- `filefixer/src/components/workspace/workspaceTypes.ts`
+- `filefixer/src/components/workspace/WorkspaceFileTray.tsx`
+- `filefixer/src/components/workspace/WorkspaceCanvas.tsx`
+- `filefixer/src/components/workspace/WorkspaceOperationsDock.tsx`
+- `filefixer/tests/stage4-workspace-interactions.test.ts`
+- `PROJECT_STATE.md`
+
 ---
 
-## Testing Status (Latest — Stage 3 Verified `2026-12-30`)
-- `npm test` (`filefixer/`): **PASS** — `421 / 421` passed across `114` suites (`TEST_EXIT=0`).
+## Testing Status (Latest — Stage 4 Verified `2026-12-30`)
+- `npm test` (`filefixer/`): **PASS** — `429 / 429` passed across `118` suites (`TEST_EXIT=0`, including 8 new Stage 4 unit/regression checks).
 - `npm run build` (`filefixer/`): **PASS** — `33 / 33` static routes compiled & prerendered (`BUILD_EXIT=0`).
-- `npm run lint` (`filefixer/`): **PRE-EXISTING FAIL** (`LINT_EXIT=1`) — exact `142` baseline problems (`87` errors, `55` warnings, unchanged from pre-Stage-1 baseline; **0 new Stage 3 lint issues**).
+- `npm run lint` (`filefixer/`): **PRE-EXISTING FAIL** (`LINT_EXIT=1`) — `121` baseline problems remaining (`85` errors, `36` warnings, improved down from `142` baseline; **0 issues in Stage 4 files**).
 - `impeccable detect`:
-  - Static (`12` Stage 3 files): `0` findings (`[]`, `exit 0`).
-  - Live rendered (`http://localhost:3100`, `--viewport 1280x800` & `--viewport 390x844`): `0` findings (`[]`, `exit 0`).
-- Interactive Live Browser Verification & Screenshots (`stage3_shots/{light,dark}` across `1440x900`, `390x844`, `320x640`):
-  - Verified Light & Dark themes, zero console/page errors, zero horizontal overflow (`scrollWidth: 1425 / 390 / 320`), `2` visible Studio preview images (`brokenImgCount: 0`), `sparkleSvgs: 0`, live PNG staging into `SmartDropZone` rendering `Session Tray Ready (1 file (3.53 KB))` cleanly on desktop (`1440x900`) and mobile (`390x844`), and clean reset via `Clear`.
+  - Static (`9` Stage 4 files): `0` findings (`[]`, `exit 0`).
+  - Live rendered (`http://localhost:3100/workspace`, `--viewport 1280x800` & `--viewport 390x844`): `0` findings (`[]`, `exit 0`).
+- Interactive Live Browser Verification & Screenshots (`stage4_shots/{light,dark}` across `1440x900`, `1280x800`, `390x844`, `320x640`):
+  - Verified Light & Dark themes, zero console/page errors, zero horizontal overflow (`scrollWidth: 1425 / 1265 / 390 / 320`), real drag-and-drop rejection (`invalid-doc.txt` -> `role="alert"`), multi-file staging (`studio-hero-sample.png`, `secondary-banner.png`, `specimen-report.pdf`), `brokenImgs: 0`, queue reordering (`Move up`), PDF context gating on Transform/Convert/Privacy tabs, real image compression with `CompareSlider` & `DownloadDock`, aspect-locked Resize (`400 -> 300`), corrupt PNG error fallback (`Image Preview Unavailable`), IndexedDB `/history` persistence across page reload, and expected RAM tray clear on reload.
 
 ---
 
 ## Known Issues (Scheduled for Upcoming Stages)
-- Stage 4+: Remaining `<Sparkles />` icons in downstream tools/studio views (`WorkspaceView`, `/smart-compress`, `/image-studio`, etc.), static hover borders in `/about`, remaining em dashes in downstream tool/trust copy, `/terms` static publication date & `/contact` route.
+- Stage 5+: Remaining `<Sparkles />` icons in downstream studio/tool views (`/smart-compress`, `/image-studio`, etc.), static hover borders in `/about`, remaining em dashes in downstream tool/trust copy, `/terms` static publication date & `/contact` route.
 
 ---
 
@@ -158,12 +180,12 @@ _Last updated: 2026-12-30 (Stage 3 Homepage Redesign Complete & Verified — Pub
 - **Feature branch**: `redesign/workshop-bench-preview`
 - **GitHub branch URL**: https://github.com/manishmeena513/FileFixer/tree/redesign/workshop-bench-preview
 - **Baseline commit (pre-Stage-1 Workshop Bench)**: `ca88e06e35aa3b3e202b8d9533c44a52a5615c66`
-- **Previous Stage 1 + Stage 2 commits**: `57ad65e868c67bc3d91001bc4cdd32eee2ad95e9` (code), `70119effb707bee7981c3d8341c05f5d7f3aa8ee` (state record / `dpl_6xH2zD5jbFZ7feq1ysGSV1o1PkAD`)
+- **Previous commits**: `57ad65e` (Stage 1+2 code), `70119ef` (Stage 1+2 state), `959d0c151c789442b4d3cc185ec3e254cde95dd5` (Stage 3 code+state / `dpl_8zFgYE9X4iTLGhC1FvAb5H8r3yqC`)
 - **Production branch (untouched)**: `main` (`e11de67f92814fb62a22291462707173a79776bb` -> https://filefixer.vercel.app/)
 - **Vercel project connection**: Connected (`manishmeena513/FileFixer` -> project `filefixer` / `prj_V1QIRs5owkhLibPq985SXWJi9j9F`, Team `fire-4822`, Next.js `16.3.5`, Node `24.x`, `0` environment variables configured/required, SSO Protection `all_except_custom_domains`, Password Protection off)
 - **Latest Preview Deployment URL (branch alias)**: https://filefixer-git-redesign-workshop-bench-preview-fire-4822.vercel.app
-- **Last implemented stage**: Stage 3 (Homepage Redesign — publishing to `redesign/workshop-bench-preview`)
-- **Next implementation stage**: Stage 4 (Workspace & File Interactions) — awaiting explicit user approval of Stage 3 Preview Deployment
+- **Last implemented stage**: Stage 4 (Workspace & File Interactions — publishing to `redesign/workshop-bench-preview`)
+- **Next implementation stage**: Stage 5 (Tools Directory) — awaiting explicit user approval of Stage 4 Preview Deployment
 - **Backup**: Full pre-Stage-1 working tree backup preserved in `C:\Users\nives\.gemini\antigravity\brain\a4480845-4fce-4d9b-a0cb-b10b1e0b0853\scratch\pre-stage1-backup\`.
 
 ### Permanent Stage Workflow
@@ -181,4 +203,4 @@ _Last updated: 2026-12-30 (Stage 3 Homepage Redesign Complete & Verified — Pub
 ---
 
 ## Next Action
-Wait for explicit user approval of Stage 3 live Vercel Preview Deployment (https://filefixer-git-redesign-workshop-bench-preview-fire-4822.vercel.app) before starting **Stage 4: Workspace & File Interactions**.
+Wait for explicit user approval of Stage 4 live Vercel Preview Deployment (https://filefixer-git-redesign-workshop-bench-preview-fire-4822.vercel.app) before starting **Stage 5: Tools Directory**.

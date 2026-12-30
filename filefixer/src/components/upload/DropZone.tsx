@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useCallback, useId, useRef, useState } from "react";
+import React, { useCallback, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Upload, FolderOpen, AlertCircle, LayoutGrid } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 interface DropZoneProps {
   onFiles?: (files: File[]) => void;
@@ -63,11 +63,11 @@ export function DropZone({
   const displayTitle = label || title;
   const displayDescription = sublabel ?? description;
 
-  const acceptList: string[] = Array.isArray(accept)
-    ? accept
-    : accept
-    ? Object.keys(accept)
-    : [];
+  const acceptList = useMemo<string[]>(
+    () =>
+      Array.isArray(accept) ? accept : accept ? Object.keys(accept) : [],
+    [accept]
+  );
   const acceptStr = acceptList.length > 0 ? acceptList.join(",") : undefined;
 
   const emitFiles = useCallback(
@@ -126,6 +126,9 @@ export function DropZone({
 
   const handleDragLeave = useCallback((e: React.DragEvent) => {
     e.preventDefault();
+    if (e.relatedTarget && e.currentTarget.contains(e.relatedTarget as Node)) {
+      return;
+    }
     setIsDragging(false);
   }, []);
 
@@ -223,9 +226,10 @@ export function DropZone({
       {invalidMessage && (
         <div
           role="alert"
-          className="flex items-center gap-2 rounded-[var(--radius)] border border-[hsl(var(--destructive)/0.45)] bg-[hsl(var(--destructive)/0.08)] px-3 py-2 text-xs font-medium text-[hsl(var(--destructive))] max-w-md"
+          aria-live="polite"
+          className="flex items-start gap-2 rounded-[var(--radius)] border border-[hsl(var(--destructive)/0.45)] bg-[hsl(var(--destructive)/0.08)] px-3 py-2 text-left text-xs font-medium text-[hsl(var(--destructive))] max-w-md break-words"
         >
-          <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
           <span>{invalidMessage}</span>
         </div>
       )}
@@ -244,11 +248,16 @@ export function DropZone({
         </Button>
 
         {browseHref && (
-          <Link href={browseHref}>
-            <Button variant="outline" size="md" className="min-h-[44px] font-medium">
-              <LayoutGrid className="h-4 w-4 text-[hsl(var(--muted-foreground))]" aria-hidden="true" />
-              <span>{browseLabel}</span>
-            </Button>
+          <Link
+            href={browseHref}
+            className={buttonVariants({
+              variant: "outline",
+              size: "md",
+              className: "min-h-[44px] font-medium",
+            })}
+          >
+            <LayoutGrid className="h-4 w-4 text-[hsl(var(--muted-foreground))]" aria-hidden="true" />
+            <span>{browseLabel}</span>
           </Link>
         )}
       </div>

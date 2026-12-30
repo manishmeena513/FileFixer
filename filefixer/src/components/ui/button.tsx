@@ -38,6 +38,26 @@ const sizeClasses: Record<NonNullable<ButtonProps["size"]>, string> = {
   icon: "h-11 w-11 sm:h-9 sm:w-9 p-0 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 rounded-[var(--radius)] relative touch-manipulation after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:min-w-[44px] after:min-h-[44px] after:w-full after:h-full after:content-[''] sm:after:hidden",
 };
 
+export function buttonVariants({
+  variant = "default",
+  size = "md",
+  className,
+}: {
+  variant?: ButtonProps["variant"];
+  size?: ButtonProps["size"];
+  className?: string;
+} = {}) {
+  return cn(
+    "inline-flex items-center justify-center font-medium touch-manipulation",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))]",
+    "disabled:pointer-events-none disabled:cursor-not-allowed disabled:active:scale-100",
+    "cursor-pointer select-none whitespace-nowrap",
+    variantClasses[variant ?? "default"],
+    sizeClasses[size ?? "md"],
+    className
+  );
+}
+
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
@@ -54,15 +74,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         disabled={disabled}
-        className={cn(
-          "inline-flex items-center justify-center font-medium touch-manipulation",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))]",
-          "disabled:pointer-events-none disabled:cursor-not-allowed disabled:active:scale-100",
-          "cursor-pointer select-none whitespace-nowrap",
-          variantClasses[variant],
-          sizeClasses[size],
-          className
-        )}
+        className={buttonVariants({ variant, size, className })}
         {...props}
       >
         {children}

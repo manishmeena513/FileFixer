@@ -23,6 +23,7 @@ export function FileCard({ file, onRemove, showOutput = true }: FileCardProps) {
   const ext = file.name.split(".").pop()?.toUpperCase() ?? "FILE";
   const isImage = file.type.startsWith("image/");
   const [localThumb, setLocalThumb] = useState<string | null>(null);
+  const [thumbFailedFor, setThumbFailedFor] = useState<string | null>(null);
 
   useEffect(() => {
     if (file.thumbnailUrl || !isImage) return;
@@ -37,7 +38,11 @@ export function FileCard({ file, onRemove, showOutput = true }: FileCardProps) {
     };
   }, [file.file, file.thumbnailUrl, isImage]);
 
-  const thumbSrc = file.thumbnailUrl || localThumb;
+  const thumbSrc =
+    (file.thumbnailUrl || localThumb) &&
+    thumbFailedFor !== (file.thumbnailUrl || localThumb)
+      ? file.thumbnailUrl || localThumb
+      : null;
 
   const statusIcon = {
     idle: null,
@@ -68,13 +73,13 @@ export function FileCard({ file, onRemove, showOutput = true }: FileCardProps) {
   return (
     <div
       className={cn(
-        "animate-scale-in group relative flex items-center gap-3 rounded-[var(--radius)] border p-3 transition-colors",
+        "relative flex items-center gap-3 rounded-[var(--radius)] border p-3 transition-colors",
         "border-[hsl(var(--border))] bg-[hsl(var(--card))]",
         file.status === "processing" &&
-          "border-[hsl(var(--primary)/0.6)] bg-[hsl(var(--primary)/0.04)]",
+          "border-[hsl(var(--primary)/0.6)] bg-[hsl(var(--primary)/0.05)]",
         file.status === "done" && "border-emerald-600/35",
         file.status === "error" &&
-          "border-[hsl(var(--destructive)/0.6)] animate-shake"
+          "border-[hsl(var(--destructive)/0.7)] bg-[hsl(var(--destructive)/0.04)]"
       )}
     >
       {/* Thumbnail or File Glyph */}
@@ -84,6 +89,7 @@ export function FileCard({ file, onRemove, showOutput = true }: FileCardProps) {
           <img
             src={thumbSrc}
             alt={file.name}
+            onError={() => setThumbFailedFor(thumbSrc)}
             className="h-11 w-11 rounded-[var(--radius-sm)] object-cover border border-[hsl(var(--border))]"
           />
         ) : (
@@ -106,25 +112,25 @@ export function FileCard({ file, onRemove, showOutput = true }: FileCardProps) {
           {file.name}
         </p>
         <div className="mt-1 flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <Badge variant="outline" className="text-[10px] font-mono px-1.5 py-0">
+          <Badge variant="outline" className="rounded-[var(--radius-frame)] text-xs font-mono px-1.5 py-0 whitespace-nowrap shrink-0">
             {ext}
           </Badge>
-          <span className="text-xs text-[hsl(var(--muted-foreground))] font-mono tabular-nums">
+          <span className="text-xs text-[hsl(var(--muted-foreground))] font-mono tabular-nums whitespace-nowrap">
             {formatBytes(file.size)}
           </span>
           {file.width && file.height && (
-            <span className="text-xs text-[hsl(var(--muted-foreground))] font-mono tabular-nums">
+            <span className="text-xs text-[hsl(var(--muted-foreground))] font-mono tabular-nums whitespace-nowrap">
               · {file.width}×{file.height}
             </span>
           )}
           {showOutput && file.outputSize !== undefined && file.status === "done" && (
             <>
               <span className="text-xs text-[hsl(var(--muted-foreground))]">→</span>
-              <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 font-mono tabular-nums">
+              <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 font-mono tabular-nums whitespace-nowrap">
                 {formatBytes(file.outputSize)}
               </span>
               {hasSavings && (
-                <span className="rounded-[var(--radius-sm)] bg-emerald-500/12 border border-emerald-600/25 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400 font-mono tabular-nums">
+                <span className="rounded-[var(--radius-frame)] bg-emerald-500/12 border border-emerald-600/25 px-1.5 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 font-mono tabular-nums whitespace-nowrap shrink-0">
                   -{calcSavings(file.size, file.outputSize)}
                 </span>
               )}
@@ -133,7 +139,7 @@ export function FileCard({ file, onRemove, showOutput = true }: FileCardProps) {
         </div>
 
         {file.status === "error" && file.error && (
-          <p className="mt-1 text-xs font-medium text-[hsl(var(--destructive))]">
+          <p className="mt-1 text-xs font-medium text-[hsl(var(--destructive))] break-words">
             {file.error}
           </p>
         )}
