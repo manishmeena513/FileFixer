@@ -303,7 +303,7 @@ export default function ConvertImagePage() {
           )}
 
           {/* Format Guide */}
-          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 text-xs text-[hsl(var(--muted-foreground))] space-y-3">
+          <div className="rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 text-xs text-[hsl(var(--muted-foreground))] space-y-3">
             <h2 className="font-semibold text-sm text-[hsl(var(--foreground))]">
               Format Selection Guide
             </h2>
@@ -338,7 +338,7 @@ export default function ConvertImagePage() {
 
         {/* Right: Controls & Actions */}
         <div className="space-y-6">
-          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-6">
+          <div className="rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-6">
             <h2 className="text-base font-bold font-display tracking-tight text-[hsl(var(--foreground))]">
               Conversion Target
             </h2>
@@ -353,10 +353,11 @@ export default function ConvertImagePage() {
                   <button
                     key={fo.mime}
                     type="button"
+                    aria-pressed={targetFormat === fo.mime}
                     onClick={() => setTargetFormat(fo.mime)}
-                    className={`flex flex-col items-start justify-center p-3 rounded-lg border text-left transition-colors min-h-[48px] touch-manipulation cursor-pointer ${
+                    className={`flex flex-col items-start justify-center p-3 rounded-[var(--radius-sm)] border text-left transition-colors min-h-[48px] touch-manipulation cursor-pointer ${
                       targetFormat === fo.mime
-                        ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-sm font-semibold"
+                        ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] font-semibold"
                         : "border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--muted-foreground))] hover:border-[hsl(var(--foreground)/0.3)] hover:bg-[hsl(var(--secondary)/0.5)]"
                     }`}
                   >
@@ -394,7 +395,7 @@ export default function ConvertImagePage() {
                   max={100}
                   step={5}
                 />
-                <div className="flex justify-between text-[11px] font-mono text-[hsl(var(--muted-foreground))] tabular-nums">
+                <div className="flex justify-between gap-2 text-xs font-mono text-[hsl(var(--muted-foreground))] tabular-nums">
                   <span>Smaller (10%)</span>
                   <span>Maximum (100%)</span>
                 </div>
@@ -411,11 +412,12 @@ export default function ConvertImagePage() {
                 <label className="text-xs font-semibold text-[hsl(var(--foreground))]">
                   Background Color (Replaces Transparency)
                 </label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div className="grid grid-cols-2 gap-2">
                   {PRESET_BG_COLORS.map((swatch) => (
                     <button
                       key={swatch.value}
                       type="button"
+                      aria-pressed={bgColor.toLowerCase() === swatch.value.toLowerCase()}
                       onClick={() => setBgColor(swatch.value)}
                       className={`min-h-[44px] rounded-lg flex items-center justify-center gap-1.5 px-2 py-1.5 border text-xs font-medium transition-colors touch-manipulation cursor-pointer ${
                         bgColor.toLowerCase() === swatch.value.toLowerCase()
@@ -424,10 +426,10 @@ export default function ConvertImagePage() {
                       }`}
                     >
                       <span
-                        className="h-4 w-4 rounded-full border border-black/25 dark:border-white/25 shrink-0"
+                        className="h-4 w-4 rounded-[var(--radius-frame)] border border-black/25 dark:border-white/25 shrink-0"
                         style={{ backgroundColor: swatch.value }}
                       />
-                      <span className="truncate text-[11px]">{swatch.label}</span>
+                      <span className="truncate text-xs">{swatch.label}</span>
                     </button>
                   ))}
                 </div>
@@ -509,7 +511,7 @@ export default function ConvertImagePage() {
 
           {/* Download batch ZIP */}
           {imageFiles.length > 1 && anyCompleted && (
-            <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 space-y-3">
+            <div className="rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 space-y-3">
               <div className="flex items-center justify-between text-sm">
                 <span className="font-semibold text-[hsl(var(--foreground))]">
                   Batch Conversion Ready

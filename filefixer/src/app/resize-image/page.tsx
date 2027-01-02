@@ -8,7 +8,6 @@ import {
   RefreshCw,
   Lock,
   Unlock,
-  Sparkles,
 } from "lucide-react";
 import { DropZone } from "@/components/upload/DropZone";
 import { FileCard } from "@/components/upload/FileCard";
@@ -284,7 +283,7 @@ export default function ResizeImagePage() {
             />
           ) : (
             <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-[hsl(var(--border))] pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[hsl(var(--border))] pb-3">
                 <span className="text-sm font-semibold text-[hsl(var(--foreground))] tabular-nums">
                   {imageFiles.length} Image{imageFiles.length > 1 ? "s" : ""} Selected
                 </span>
@@ -325,8 +324,8 @@ export default function ResizeImagePage() {
           )}
 
           {/* High-Clarity Live Dimension Inspector */}
-          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4 sm:p-5 space-y-3">
-            <div className="flex items-center justify-between border-b border-[hsl(var(--border))] pb-2">
+          <div className="rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4 sm:p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[hsl(var(--border))] pb-2">
               <span className="text-xs font-semibold text-[hsl(var(--foreground))]">
                 Live Dimension Inspector
               </span>
@@ -335,15 +334,15 @@ export default function ResizeImagePage() {
               </span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-              <div className="rounded-lg bg-[hsl(var(--secondary)/0.55)] p-2.5">
+              <div className="rounded-[var(--radius-sm)] bg-[hsl(var(--secondary)/0.55)] p-2.5">
                 <div className="text-xs uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
                   Original
                 </div>
                 <div className="text-sm font-bold font-mono text-[hsl(var(--foreground))] tabular-nums">
-                  {origW && origH ? `${origW} × ${origH}` : "—"}
+                  {origW && origH ? `${origW} × ${origH}` : "--"}
                 </div>
               </div>
-              <div className="rounded-lg bg-[hsl(var(--secondary)/0.55)] p-2.5">
+              <div className="rounded-[var(--radius-sm)] bg-[hsl(var(--secondary)/0.55)] p-2.5">
                 <div className="text-xs uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
                   Target
                 </div>
@@ -351,15 +350,15 @@ export default function ResizeImagePage() {
                   {width} × {height}
                 </div>
               </div>
-              <div className="rounded-lg bg-[hsl(var(--secondary)/0.55)] p-2.5">
+              <div className="rounded-[var(--radius-sm)] bg-[hsl(var(--secondary)/0.55)] p-2.5">
                 <div className="text-xs uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
                   Aspect Ratio
                 </div>
                 <div className="text-sm font-bold font-mono text-[hsl(var(--foreground))] tabular-nums">
-                  {height > 0 ? `${(width / height).toFixed(2)}:1` : "—"}
+                  {height > 0 ? `${(width / height).toFixed(2)}:1` : "--"}
                 </div>
               </div>
-              <div className="rounded-lg bg-[hsl(var(--secondary)/0.55)] p-2.5">
+              <div className="rounded-[var(--radius-sm)] bg-[hsl(var(--secondary)/0.55)] p-2.5">
                 <div className="text-xs uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
                   Resolution Delta
                 </div>
@@ -370,11 +369,11 @@ export default function ResizeImagePage() {
                       : "text-amber-700 dark:text-amber-400"
                   }`}
                 >
-                  {origW ? `${scaleDelta > 0 ? "+" : ""}${scaleDelta}%` : "—"}
+                  {origW ? `${scaleDelta > 0 ? "+" : ""}${scaleDelta}%` : "--"}
                 </div>
               </div>
             </div>
-            <div className="flex items-center justify-between text-xs text-[hsl(var(--muted-foreground))] pt-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[hsl(var(--muted-foreground))] pt-1">
               <span>
                 Megapixels:{" "}
                 <strong className="text-[hsl(var(--foreground))] font-mono tabular-nums">
@@ -391,20 +390,20 @@ export default function ResizeImagePage() {
           </div>
 
           {/* Social Media & Standard Presets Grid */}
-          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-4">
-            <h2 className="text-sm font-bold text-[hsl(var(--foreground))] flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[hsl(var(--primary))]" /> Social &amp;
-              Standard Size Presets
+          <div className="rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-4">
+            <h2 className="text-sm font-bold font-display text-[hsl(var(--foreground))]">
+              Social &amp; Standard Size Presets
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {RESIZE_PRESETS.map((p) => (
                 <button
                   key={p.label}
                   type="button"
+                  aria-pressed={width === p.width && height === p.height}
                   onClick={() => handlePresetSelect(p)}
-                  className={`flex flex-col items-start p-3 rounded-lg border text-left transition-colors min-h-[52px] touch-manipulation tabular-nums cursor-pointer ${
+                  className={`flex flex-col items-start p-3 rounded-[var(--radius-sm)] border text-left transition-colors min-h-[52px] touch-manipulation tabular-nums cursor-pointer ${
                     width === p.width && height === p.height
-                      ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-sm font-semibold"
+                      ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] font-semibold"
                       : "border-[hsl(var(--border))] bg-[hsl(var(--background))] hover:border-[hsl(var(--foreground)/0.3)] hover:bg-[hsl(var(--secondary)/0.5)] text-[hsl(var(--muted-foreground))]"
                   }`}
                 >
@@ -422,7 +421,7 @@ export default function ResizeImagePage() {
 
         {/* Right: Controls & Actions */}
         <div className="space-y-6">
-          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-6">
+          <div className="rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-6">
             <h2 className="text-base font-bold font-display tracking-tight text-[hsl(var(--foreground))]">
               Dimensions &amp; Options
             </h2>
@@ -437,10 +436,11 @@ export default function ResizeImagePage() {
                   <button
                     key={preset.label}
                     type="button"
+                    aria-pressed={activeAspectPreset === preset.key}
                     onClick={() => handleSelectAspectPreset(preset)}
                     className={`min-h-[44px] rounded-lg border px-2.5 py-2 text-xs font-medium transition-colors touch-manipulation tabular-nums cursor-pointer ${
                       activeAspectPreset === preset.key
-                        ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-sm font-semibold"
+                        ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] font-semibold"
                         : "border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))] hover:border-[hsl(var(--foreground)/0.3)] hover:bg-[hsl(var(--secondary)/0.5)]"
                     }`}
                   >
@@ -473,6 +473,7 @@ export default function ResizeImagePage() {
                 <div className="pt-6">
                   <button
                     type="button"
+                    aria-pressed={lockAspect}
                     onClick={() => {
                       const next = !lockAspect;
                       setLockAspect(next);
@@ -480,9 +481,9 @@ export default function ResizeImagePage() {
                         setAspectRatio(width / height);
                       }
                     }}
-                    className={`h-11 w-11 min-h-[44px] min-w-[44px] rounded-lg flex items-center justify-center border transition-colors touch-manipulation cursor-pointer ${
+                    className={`h-11 w-11 min-h-[44px] min-w-[44px] rounded-[var(--radius-sm)] flex items-center justify-center border transition-colors touch-manipulation cursor-pointer ${
                       lockAspect
-                        ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-sm"
+                        ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]"
                         : "border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:border-[hsl(var(--foreground)/0.3)]"
                     }`}
                     aria-label={
@@ -523,15 +524,16 @@ export default function ResizeImagePage() {
                 <span className="text-xs font-medium text-[hsl(var(--muted-foreground))]">
                   Percentage Scale:
                 </span>
-                <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                <div className="grid grid-cols-3 gap-2">
                   {[25, 50, 75, 100, 150, 200].map((pct) => (
                     <button
                       key={pct}
                       type="button"
+                      aria-pressed={percentage === pct}
                       onClick={() => handlePercentageScale(pct)}
-                      className={`min-h-[44px] rounded-lg px-2.5 py-2 text-xs font-mono font-medium border transition-colors touch-manipulation tabular-nums cursor-pointer ${
+                      className={`min-h-[44px] rounded-[var(--radius-sm)] px-2.5 py-2 text-xs font-mono font-medium border transition-colors touch-manipulation tabular-nums cursor-pointer ${
                         percentage === pct
-                          ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-sm font-semibold"
+                          ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] font-semibold"
                           : "border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))] hover:border-[hsl(var(--foreground)/0.3)] hover:bg-[hsl(var(--secondary)/0.5)]"
                       }`}
                     >
@@ -551,10 +553,11 @@ export default function ResizeImagePage() {
                     <button
                       key={mode}
                       type="button"
+                      aria-pressed={fitMode === mode}
                       onClick={() => setFitMode(mode)}
-                      className={`min-h-[44px] rounded-lg border px-3 py-2 text-xs capitalize transition-colors touch-manipulation cursor-pointer ${
+                      className={`min-h-[44px] rounded-[var(--radius-sm)] border px-3 py-2 text-xs capitalize transition-colors touch-manipulation cursor-pointer ${
                         fitMode === mode
-                          ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-sm font-semibold"
+                          ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] font-semibold"
                           : "border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--muted-foreground))] hover:border-[hsl(var(--foreground)/0.3)] hover:text-[hsl(var(--foreground))]"
                       }`}
                     >
@@ -619,7 +622,7 @@ export default function ResizeImagePage() {
           )}
 
           {imageFiles.length > 1 && anyCompleted && (
-            <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 space-y-3">
+            <div className="rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 space-y-3">
               <div className="flex items-center justify-between text-sm">
                 <span className="font-semibold text-[hsl(var(--foreground))]">
                   Batch Resizing Complete

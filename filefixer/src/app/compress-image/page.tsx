@@ -8,7 +8,7 @@ import {
   RefreshCw,
   Sliders,
   Target,
-  Sparkles,
+  Gauge,
 } from "lucide-react";
 import { DropZone } from "@/components/upload/DropZone";
 import { FileCard } from "@/components/upload/FileCard";
@@ -299,10 +299,11 @@ export default function CompressImagePage() {
                     <button
                       key={cf.id}
                       type="button"
+                      aria-pressed={activeFile?.id === cf.id}
                       onClick={() => setSelectedCompareId(cf.id)}
-                      className={`min-h-[44px] px-3 py-2 rounded-lg text-xs font-medium border transition-colors touch-manipulation tabular-nums cursor-pointer ${
+                      className={`min-h-[44px] px-3 py-2 rounded-[var(--radius-sm)] text-xs font-medium border transition-colors touch-manipulation tabular-nums cursor-pointer ${
                         activeFile?.id === cf.id
-                          ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-sm font-semibold"
+                          ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] font-semibold"
                           : "border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--foreground))] hover:border-[hsl(var(--foreground)/0.3)] hover:bg-[hsl(var(--secondary)/0.5)]"
                       }`}
                     >
@@ -314,7 +315,7 @@ export default function CompressImagePage() {
                 </div>
               )}
 
-              <div className="h-72 sm:h-80 w-full rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.45)] overflow-hidden">
+              <div className="h-72 sm:h-80 w-full rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.45)] overflow-hidden">
                 <CompareSlider
                   originalUrl={originalPreviewUrl}
                   outputUrl={optimizedPreviewUrl}
@@ -327,7 +328,7 @@ export default function CompressImagePage() {
 
         {/* Right column: Controls & Results */}
         <div className="space-y-6">
-          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-6">
+          <div className="rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-6">
             <h2 className="text-base font-bold font-display tracking-tight text-[hsl(var(--foreground))]">
               Compression Settings
             </h2>
@@ -339,15 +340,15 @@ export default function CompressImagePage() {
             >
               <TabsList className="grid w-full grid-cols-3 min-h-[44px]">
                 <TabsTrigger value="recommended" className="text-xs min-h-[38px]">
-                  <Sparkles className="h-3 w-3 mr-1" />
+                  <Gauge className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
                   Auto
                 </TabsTrigger>
                 <TabsTrigger value="targetSize" className="text-xs min-h-[38px]">
-                  <Target className="h-3 w-3 mr-1" />
+                  <Target className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
                   Target
                 </TabsTrigger>
                 <TabsTrigger value="quality" className="text-xs min-h-[38px]">
-                  <Sliders className="h-3 w-3 mr-1" />
+                  <Sliders className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
                   Quality
                 </TabsTrigger>
               </TabsList>
@@ -377,10 +378,11 @@ export default function CompressImagePage() {
                     <button
                       key={preset.label}
                       type="button"
+                      aria-pressed={targetSizeMB === preset.value}
                       onClick={() => setTargetSizeMB(preset.value)}
                       className={`min-h-[44px] rounded-lg border px-2.5 py-2 text-xs font-medium transition-colors touch-manipulation tabular-nums font-mono cursor-pointer ${
                         targetSizeMB === preset.value
-                          ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-sm font-semibold"
+                          ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] font-semibold"
                           : "border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))] hover:border-[hsl(var(--foreground)/0.3)] hover:bg-[hsl(var(--secondary)/0.5)]"
                       }`}
                     >
@@ -430,7 +432,7 @@ export default function CompressImagePage() {
                   max={100}
                   step={5}
                 />
-                <div className="flex justify-between text-[11px] font-mono text-[hsl(var(--muted-foreground))] tabular-nums">
+                <div className="flex justify-between gap-2 text-xs font-mono text-[hsl(var(--muted-foreground))] tabular-nums">
                   <span>Smaller File (10%)</span>
                   <span>Highest Quality (100%)</span>
                 </div>
@@ -496,7 +498,7 @@ export default function CompressImagePage() {
 
           {/* Batch download if multiple files */}
           {imageFiles.length > 1 && anyCompleted && (
-            <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 space-y-4">
+            <div className="rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 space-y-4">
               <div className="flex items-center justify-between text-sm">
                 <span className="font-semibold text-[hsl(var(--foreground))]">
                   Batch Results

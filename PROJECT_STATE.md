@@ -1,6 +1,6 @@
 # FileFixer — Persistent Project State & Anti-Template Audit Memory
 
-_Last updated: 2027-01-02 (Stage 5 Tools Directory Complete & Verified — Publishing to redesign/workshop-bench-preview for Vercel Preview Review)_
+_Last updated: 2027-01-02 (Stage 6 Individual Image Tools Complete & Verified — Publishing to redesign/workshop-bench-preview for Vercel Preview Review)_
 
 ---
 
@@ -79,15 +79,23 @@ _Last updated: 2027-01-02 (Stage 5 Tools Directory Complete & Verified — Publi
   - **Tool Card & Row Primitives** ([ToolCard.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/tools/ToolCard.tsx)): Removed animated arrow hover slide (`group-hover:translate-x-0.5`), replaced boxed `h-10 w-10` icons with inline `h-4 w-4` glyphs next to `Archivo` titles, added `showCategoryBadge` prop (hidden inside grouped category sections to avoid label repetition, shown in filtered/search `All` views), added `variant="row"` for Workshop Ledger `Index` view, and reserved `variant="accent"` strictly for flagship `workspace` badge while keeping other format/tag chips neutral monospace `rounded-[var(--radius-frame)]`.
   - **Directory Controls, Studios Ledger & Category Grids** ([ToolsDirectory.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/tools/ToolsDirectory.tsx)): Added `/` keyboard shortcut to focus search (ignoring editable fields), `Escape` clear, quick-filter chips (`PDF`, `JPG`, `WebP`, `compress`, `EXIF`, `ZIP`), and accessible `Cards` / `Index` view toggle (`role="group"`, `aria-pressed`). Balanced the 7 workstations into a `4×2` hairline ledger (`File Workspace` spans `2` columns on `sm+` with `Flagship` badge). Upgraded default grouped grids to `lg:grid-cols-3` (`01 Image Tools` 6, `02 PDF Tools` 6, `03 Batch Tools` 3, `04 Privacy & Utilities` 5) with numbered headings and 1-line descriptions while preserving all `role="status"`/`aria-live`, `EmptyState`, and `min-h-[44px]` touch target contracts.
 
+- **Stage 6: Individual Image Tools (Complete — Verified on `1440x900`, `1280x800`, `390x844` & `320x640` in Dark & Light Themes)**:
+  - **Shared Shell** ([ToolPageShell.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/components/ui/ToolPageShell.tsx)): Removed animated hover chevron slide on breadcrumb link (`All Tools`).
+  - **Compress Image** ([compress-image/page.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/app/compress-image/page.tsx)): Replaced `Sparkles` in `Auto` tab with `Gauge`, upgraded `text-[11px]` slider legends to `text-xs`, removed static `shadow-sm` on active selector buttons, harmonized `rounded-[var(--radius-lg)]` / `rounded-[var(--radius-sm)]`, and added `aria-pressed` on compare selector & target preset buttons.
+  - **Smart Compress** ([smart-compress/page.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/app/smart-compress/page.tsx)): Replaced `Sparkles` tool & CTA icons with `Gauge`, simplified literal-quoted heading to `Smart Compress (Under X MB)`, switched attempt counters to `rounded-[var(--radius-frame)]`, added `role="status"` / `aria-live="polite"` on progressive passes list, fixed mobile wrapping on attempt rows, and removed `animate-slide-up` / static `shadow-sm`.
+  - **Resize Image** ([resize-image/page.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/app/resize-image/page.tsx)): Removed `Sparkles` heading icon, replaced em dashes (`—`) with `--`, removed static `shadow-sm`, added `aria-pressed` on aspect/preset/lock/scale/fit controls, added `flex-wrap` header guards for narrow viewports, and changed `Percentage Scale` from `grid-cols-3 sm:grid-cols-6` to `grid-cols-3` after screenshot inspection caught right-sidebar crowding on `100%`/`150%`/`200%`.
+  - **Convert Image** ([convert-image/page.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/app/convert-image/page.tsx)): Upgraded `text-[11px]` slider & swatch labels to `text-xs`, switched color swatches to `rounded-[var(--radius-frame)]`, added `aria-pressed` on format & swatch buttons, removed `shadow-sm`, and changed background swatch grid from `grid-cols-2 sm:grid-cols-4` to `grid-cols-2` after screenshot inspection caught `W...`/`Bl...`/`Lig...`/`Mi...` truncation in the sidebar.
+  - **Crop & Transform** ([crop-image/page.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/app/crop-image/page.tsx)): Removed unused `Sparkles` import (eliminating 1 pre-existing lint warning), upgraded all `text-[10px]`/`text-[11px]` inspector labels to `text-xs`, replaced em dash with `--`, added `img.onerror` corrupt-image fallback toast & reset, adjusted mobile stage min-height (`min-h-[260px] sm:min-h-[420px]`), and added `aria-pressed` on aspect presets.
+  - **Image Metadata & Privacy Cleaner** ([image-metadata/page.tsx](file:///c:/Users/nives/OneDrive/Documents/FileFixer/filefixer/src/app/image-metadata/page.tsx)): Upgraded all `text-[10px]`/`text-[11px]` GPS/diagnostic labels to `text-xs`, replaced `Wand2` with `SlidersHorizontal`, removed redundant `Camera` heading icon, replaced em dashes with `--`, added `role="alert"` / `role="status"` on GPS banners, improved narrow-screen wrapping/alignment across all 3 EXIF tables, and guarded `navigator.clipboard.writeText` with error toast fallback.
+
 ---
 
 ## Work in Progress
-- **Stage 5 Ready for Live Preview Review** — committing Stage 5 to `redesign/workshop-bench-preview` and verifying automatic Vercel Preview Deployment.
+- **Stage 6 Ready for Live Preview Review** — committing Stage 6 to `redesign/workshop-bench-preview` and verifying automatic Vercel Preview Deployment.
 
 ---
 
 ## Pending Work (Staged Implementation Order)
-6. **Stage 6 — Individual Image Tools** (`/compress-image`, `/smart-compress`, `/resize-image`, `/convert-image`, `/crop-image`, `/image-metadata`).
 7. **Stage 7 — Image Studio** (`/image-studio`).
 8. **Stage 8 — Individual PDF Tools** (`/pdf-merge`, `/pdf-split`, `/pdf-compress`, `/images-to-pdf`).
 9. **Stage 9 — PDF Studio & PDF Workspace** (`/pdf-studio`, `/pdf-workspace`).
@@ -171,21 +179,34 @@ _Last updated: 2027-01-02 (Stage 5 Tools Directory Complete & Verified — Publi
 
 ---
 
-## Testing Status (Latest — Stage 5 Verified `2027-01-02`)
-- `npm test` (`filefixer/`): **PASS** — `429 / 429` passed across `118` suites (`TEST_EXIT=0`, including `TC-M2-SEARCH-9`).
+## Files Changed in Stage 6
+- `filefixer/src/components/ui/ToolPageShell.tsx`
+- `filefixer/src/app/compress-image/page.tsx`
+- `filefixer/src/app/smart-compress/page.tsx`
+- `filefixer/src/app/resize-image/page.tsx`
+- `filefixer/src/app/convert-image/page.tsx`
+- `filefixer/src/app/crop-image/page.tsx`
+- `filefixer/src/app/image-metadata/page.tsx`
+- `PROJECT_STATE.md`
+
+---
+
+## Testing Status (Latest — Stage 6 Verified `2027-01-02`)
+- `npm test` (`filefixer/`): **PASS** — `429 / 429` passed across `118` suites (`TEST_EXIT=0`, including all M3/M3-2 workstation ergonomics, contrast, touch-target, and tabular-numeral checks).
 - `npm run build` (`filefixer/`): **PASS** — Next.js `16.3.5` (Turbopack), `33 / 33` static routes compiled & prerendered (`BUILD_EXIT=0`).
-- `npm run lint` (`filefixer/`): **PRE-EXISTING FAIL** (`LINT_EXIT=1`) — `121` baseline problems remaining (`85` errors, `36` warnings, unchanged from Stage 4 end / improved down from `142` baseline; **0 issues in Stage 5 files**).
+- `npm run lint` (`filefixer/`): **PRE-EXISTING FAIL** (`LINT_EXIT=1`) — `120` baseline problems remaining (`85` errors, `35` warnings; **down from `121`**, removing unused `Sparkles` in `crop-image/page.tsx`; **0 new issues in Stage 6 files**).
 - `impeccable detect`:
-  - Static (`ToolsDirectory.tsx`, `ToolCard.tsx`, `tools.ts`): `0` findings (`[]`, engine `0.1.59`).
-  - Live rendered (`http://localhost:3100/tools`, `--viewport 1280x800` & `--viewport 390x844`): `0` findings (`[]`, `DETECT_EXIT=0`).
-- Interactive Live Browser Verification & Screenshots (`stage5_shots/{dark,light}` across `1440x900`, `1280x800`, `390x844`, `320x640`):
-  - Visually inspected all 14 Dark & Light screenshots (`01-tools-top-1440.png` through `07-tools-mobile-320.png`).
-  - Verified zero console/page errors, zero horizontal overflow (`scrollWidth: 1425 / 1265 / 390 / 320`), `sparkleCount: 0`, `cardCount: 20`, balanced 4×2 studios ledger, `Index` list toggle (`aria-pressed="true"`), `PDF` category filter (`6 of 20`), `EXIF` quick-filter (`2 of 20`), empty-search `EmptyState` & `Clear all filters` reset (`20 of 20`).
+  - Static (`7` Stage 6 files): `0` findings (`STATIC_DETECT_EXIT=0`).
+  - Live rendered (`http://localhost:3100/{compress-image,smart-compress,resize-image,convert-image,crop-image,image-metadata}`): `0` findings reported.
+- Interactive Live Browser Verification & Screenshots (`stage6_shots/{dark,light}` across `1440x900`, `1280x800`, `390x844`, `320x640`):
+  - Verified all 6 routes in Dark & Light themes: `sparkles: 0`, `sub12: 0`, `consoleErrors: []`, `pageErrors: []`, zero horizontal overflow (`scrollWidth: 1425 / 1265 / 390 / 320` on every route in both themes).
+  - Real upload & processing verified (`compressDone: true`, `smartCompressDone: true`, loaded previews for `resize-image`, `convert-image` JPG swatch panel, `crop-image`, and `image-metadata` EXIF diagnostics).
+  - Visually caught and fixed sidebar crowding in `convert-image` (`grid-cols-2` swatches) and `resize-image` (`grid-cols-3` percentage chips), verified in fresh screenshots (`04-resize-loaded-1440-fixed.png`, `05-convert-jpg-1440-fixed.png`).
 
 ---
 
 ## Known Issues (Scheduled for Upcoming Stages)
-- Stage 6+: Remaining `<Sparkles />` icons in downstream studio/tool views (`/smart-compress`, `/image-studio`, etc.), static hover borders in `/about`, remaining em dashes in downstream tool/trust copy, `/terms` static publication date & `/contact` route.
+- Stage 7+: Remaining `<Sparkles />` icons in downstream studio/tool views (`/image-studio`, etc.), static hover borders in `/about`, remaining em dashes in downstream tool/trust copy, `/terms` static publication date & `/contact` route.
 
 ---
 
@@ -193,12 +214,12 @@ _Last updated: 2027-01-02 (Stage 5 Tools Directory Complete & Verified — Publi
 - **Feature branch**: `redesign/workshop-bench-preview`
 - **GitHub branch URL**: https://github.com/manishmeena513/FileFixer/tree/redesign/workshop-bench-preview
 - **Baseline commit (pre-Stage-1 Workshop Bench)**: `ca88e06e35aa3b3e202b8d9533c44a52a5615c66`
-- **Previous commits**: `57ad65e` (Stage 1+2 code), `70119ef` (Stage 1+2 state), `959d0c151c789442b4d3cc185ec3e254cde95dd5` (Stage 3 / `dpl_8zFgYE9X4iTLGhC1FvAb5H8r3yqC`), `95ba1d483d1c18828e49f1cb89c5c7a54aa6cba6` (Stage 4 / `dpl_A2exP6SRrNGVYJ8JcXeR1Dtzvkzo`)
+- **Previous commits**: `57ad65e` (Stage 1+2 code), `70119ef` (Stage 1+2 state), `959d0c151c789442b4d3cc185ec3e254cde95dd5` (Stage 3 / `dpl_8zFgYE9X4iTLGhC1FvAb5H8r3yqC`), `95ba1d483d1c18828e49f1cb89c5c7a54aa6cba6` (Stage 4 / `dpl_A2exP6SRrNGVYJ8JcXeR1Dtzvkzo`), `32b39778bf9d222072347eb1f9b766921a28e008` (Stage 5 / `dpl_86PA8wfb65eHoxHunMb8qEZCLb8j`)
 - **Production branch (untouched)**: `main` (`e11de67f92814fb62a22291462707173a79776bb` -> https://filefixer.vercel.app/)
 - **Vercel project connection**: Connected (`manishmeena513/FileFixer` -> project `filefixer` / `prj_V1QIRs5owkhLibPq985SXWJi9j9F`, Team `fire-4822`, Next.js `16.3.5`, Node `24.x`, `0` environment variables configured/required, SSO Protection `all_except_custom_domains`, Password Protection off)
 - **Latest Preview Deployment URL (branch alias)**: https://filefixer-git-redesign-workshop-bench-preview-fire-4822.vercel.app
-- **Last implemented stage**: Stage 5 (Tools Directory — publishing to `redesign/workshop-bench-preview`)
-- **Next implementation stage**: Stage 6 (Individual Image Tools) — awaiting explicit user approval of Stage 5 Preview Deployment
+- **Last implemented stage**: Stage 6 (Individual Image Tools — publishing to `redesign/workshop-bench-preview`)
+- **Next implementation stage**: Stage 7 (Image Studio) — awaiting explicit user approval of Stage 6 Preview Deployment
 - **Backup**: Full pre-Stage-1 working tree backup preserved in `C:\Users\nives\.gemini\antigravity\brain\a4480845-4fce-4d9b-a0cb-b10b1e0b0853\scratch\pre-stage1-backup\`.
 
 ### Permanent Stage Workflow
@@ -216,4 +237,4 @@ _Last updated: 2027-01-02 (Stage 5 Tools Directory Complete & Verified — Publi
 ---
 
 ## Next Action
-Wait for explicit user approval of Stage 5 live Vercel Preview Deployment (https://filefixer-git-redesign-workshop-bench-preview-fire-4822.vercel.app) before starting **Stage 6: Individual Image Tools**.
+Wait for explicit user approval of Stage 6 live Vercel Preview Deployment (https://filefixer-git-redesign-workshop-bench-preview-fire-4822.vercel.app) before starting **Stage 7: Image Studio**.

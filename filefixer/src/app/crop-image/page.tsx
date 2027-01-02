@@ -18,7 +18,6 @@ import {
   Download,
   RefreshCw,
   RotateCcw as ResetIcon,
-  Sparkles,
 } from "lucide-react";
 import { DropZone } from "@/components/upload/DropZone";
 import { Button } from "@/components/ui/button";
@@ -106,6 +105,15 @@ export default function CropImagePage() {
       rawImgRef.current = img;
       renderBitmap(img, 0, false, false);
       URL.revokeObjectURL(rawUrl);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(rawUrl);
+      setSelectedFile(null);
+      toast({
+        title: "Unreadable image",
+        description: "This file could not be decoded for cropping. Try a valid JPG, PNG, or WebP.",
+        variant: "error",
+      });
     };
     img.src = rawUrl;
 
@@ -351,7 +359,7 @@ export default function CropImagePage() {
       ) : (
         <div className="space-y-6">
           {/* Action Toolbar & Preset Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4">
             {/* Aspect Presets */}
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-semibold text-[hsl(var(--foreground))] mr-1">
@@ -361,10 +369,11 @@ export default function CropImagePage() {
                 <button
                   key={preset.key}
                   type="button"
+                  aria-pressed={activePreset === preset.key}
                   onClick={() => handleAspectPresetSelect(preset)}
                   className={`min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors touch-manipulation tabular-nums cursor-pointer ${
                     activePreset === preset.key
-                      ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-sm font-semibold"
+                      ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] font-semibold"
                       : "border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))] hover:border-[hsl(var(--foreground)/0.3)] hover:bg-[hsl(var(--secondary)/0.5)]"
                   }`}
                 >
@@ -450,7 +459,7 @@ export default function CropImagePage() {
           </div>
 
           {/* Interactive Canvas Stage */}
-          <div className="flex min-h-[360px] sm:min-h-[420px] items-center justify-center rounded-xl border border-[hsl(var(--border))] bg-[#0A0A0A] p-3 sm:p-6 overflow-hidden max-w-full">
+          <div className="flex min-h-[260px] sm:min-h-[420px] items-center justify-center rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[#0A0A0A] p-3 sm:p-6 overflow-hidden max-w-full">
             {workingUrl ? (
               <ReactCrop
                 crop={crop}
@@ -499,44 +508,44 @@ export default function CropImagePage() {
           </div>
 
           {/* Live Crop Dimension Inspector */}
-          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4 sm:p-5">
-            <div className="flex items-center justify-between border-b border-[hsl(var(--border))] pb-2 mb-3">
+          <div className="rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[hsl(var(--border))] pb-2 mb-3">
               <span className="text-xs font-semibold text-[hsl(var(--foreground))]">
                 Live Crop Dimension Inspector
               </span>
-              <span className="text-[11px] font-mono tabular-nums text-[hsl(var(--primary))] font-semibold uppercase">
+              <span className="text-xs font-mono tabular-nums text-[hsl(var(--primary))] font-semibold uppercase">
                 Preset: {activePreset}
               </span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-              <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.45)] p-2.5">
-                <div className="text-[10px] uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
+              <div className="rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.45)] p-2.5">
+                <div className="text-xs uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
                   Crop Dimensions
                 </div>
                 <div className="text-sm font-bold font-mono text-[hsl(var(--primary))] tabular-nums">
                   {actualCropW} × {actualCropH} px
                 </div>
               </div>
-              <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.45)] p-2.5">
-                <div className="text-[10px] uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
+              <div className="rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.45)] p-2.5">
+                <div className="text-xs uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
                   Source Dimensions
                 </div>
                 <div className="text-sm font-bold font-mono text-[hsl(var(--foreground))] tabular-nums">
                   {workingDims.width} × {workingDims.height} px
                 </div>
               </div>
-              <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.45)] p-2.5">
-                <div className="text-[10px] uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
+              <div className="rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.45)] p-2.5">
+                <div className="text-xs uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
                   Aspect Ratio
                 </div>
                 <div className="text-sm font-bold font-mono text-[hsl(var(--foreground))] tabular-nums">
                   {actualCropH > 0
                     ? `${(actualCropW / actualCropH).toFixed(2)}:1`
-                    : "—"}
+                    : "--"}
                 </div>
               </div>
-              <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.45)] p-2.5">
-                <div className="text-[10px] uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
+              <div className="rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.45)] p-2.5">
+                <div className="text-xs uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
                   Area Coverage
                 </div>
                 <div className="text-sm font-bold font-mono text-emerald-700 dark:text-emerald-400 tabular-nums">

@@ -7,13 +7,12 @@ import {
   Download,
   Trash2,
   RefreshCw,
-  Camera,
   MapPin,
   AlertTriangle,
   CheckCircle2,
   Copy,
   ExternalLink,
-  Wand2,
+  SlidersHorizontal,
 } from "lucide-react";
 import { DropZone } from "@/components/upload/DropZone";
 import { Button } from "@/components/ui/button";
@@ -160,19 +159,27 @@ export default function ImageMetadataPage() {
     triggerSupportPrompt();
   };
 
-  const handleCopyGps = () => {
+  const handleCopyGps = async () => {
     if (
       metadata?.latitude === undefined ||
       metadata?.longitude === undefined
     )
       return;
     const coords = `${metadata.latitude.toFixed(6)}, ${metadata.longitude.toFixed(6)}`;
-    navigator.clipboard.writeText(coords);
-    toast({
-      title: "Coordinates copied",
-      description: `Copied "${coords}" to clipboard.`,
-      variant: "success",
-    });
+    try {
+      await navigator.clipboard.writeText(coords);
+      toast({
+        title: "Coordinates copied",
+        description: `Copied "${coords}" to clipboard.`,
+        variant: "success",
+      });
+    } catch {
+      toast({
+        title: "Copy failed",
+        description: "Clipboard permission is unavailable in this browser context.",
+        variant: "error",
+      });
+    }
   };
 
   return (
@@ -194,7 +201,7 @@ export default function ImageMetadataPage() {
       ) : (
         <div className="space-y-6">
           {/* File summary bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4">
             <div className="min-w-0">
               <p className="font-semibold text-sm text-[hsl(var(--foreground))] truncate max-w-md">
                 {selectedFile.name}
@@ -228,10 +235,10 @@ export default function ImageMetadataPage() {
           {metadata?.hasGps &&
           metadata.latitude !== undefined &&
           metadata.longitude !== undefined ? (
-            <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-5 sm:p-6 space-y-4">
+            <div role="alert" className="rounded-[var(--radius-lg)] border border-destructive/30 bg-destructive/10 p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2.5 text-destructive font-bold text-sm sm:text-base">
-                  <MapPin className="h-5 w-5 shrink-0" />
+                  <MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />
                   <span>Sensitive GPS Location Detected</span>
                 </div>
                 <Badge variant="destructive" className="text-xs">
@@ -244,8 +251,8 @@ export default function ImageMetadataPage() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-3">
-                  <span className="text-[10px] uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
+                <div className="rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-3">
+                  <span className="text-xs uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
                     Decimal Coordinates
                   </span>
                   <div className="mt-1 font-mono font-bold text-sm text-[hsl(var(--foreground))] tabular-nums">
@@ -253,17 +260,17 @@ export default function ImageMetadataPage() {
                   </div>
                 </div>
 
-                <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-3">
-                  <span className="text-[10px] uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
+                <div className="rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-3">
+                  <span className="text-xs uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
                     DMS Format
                   </span>
-                  <div className="mt-1 font-mono font-medium text-xs text-[hsl(var(--foreground))] tabular-nums truncate">
-                    {metadata.dmsLatitude || "—"}, {metadata.dmsLongitude || "—"}
+                  <div className="mt-1 font-mono font-medium text-xs text-[hsl(var(--foreground))] tabular-nums break-words">
+                    {metadata.dmsLatitude || "--"}, {metadata.dmsLongitude || "--"}
                   </div>
                 </div>
 
-                <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-3">
-                  <span className="text-[10px] uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
+                <div className="rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-3">
+                  <span className="text-xs uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
                     Altitude
                   </span>
                   <div className="mt-1 font-mono font-bold text-sm text-[hsl(var(--foreground))] tabular-nums">
@@ -273,11 +280,11 @@ export default function ImageMetadataPage() {
                   </div>
                 </div>
 
-                <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-3">
-                  <span className="text-[10px] uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
+                <div className="rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-3">
+                  <span className="text-xs uppercase font-mono font-semibold text-[hsl(var(--muted-foreground))]">
                     GPS Date / Time
                   </span>
-                  <div className="mt-1 font-mono font-medium text-xs text-[hsl(var(--foreground))] tabular-nums truncate">
+                  <div className="mt-1 font-mono font-medium text-xs text-[hsl(var(--foreground))] tabular-nums break-words">
                     {metadata.gpsTimestamp || "Not recorded"}
                   </div>
                 </div>
@@ -306,13 +313,13 @@ export default function ImageMetadataPage() {
               </div>
             </div>
           ) : (
-            <div className="flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs text-emerald-700 dark:text-emerald-400">
-              <CheckCircle2 className="h-5 w-5 shrink-0" />
+            <div role="status" className="flex items-center gap-3 rounded-[var(--radius-lg)] border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs text-emerald-700 dark:text-emerald-400">
+              <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
               <div>
                 <p className="font-semibold text-sm">
                   Clean of GPS Data
                 </p>
-                <p className="text-[11px] opacity-90">
+                <p className="text-xs opacity-90">
                   No geographic coordinates or location tags are embedded in this file.
                 </p>
               </div>
@@ -320,10 +327,9 @@ export default function ImageMetadataPage() {
           )}
 
           {/* Detailed Camera & Sensor Inspection Table */}
-          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-5">
-            <div className="flex items-center justify-between border-b border-[hsl(var(--border))] pb-3">
-              <h3 className="font-bold font-display text-sm sm:text-base text-[hsl(var(--foreground))] flex items-center gap-2">
-                <Camera className="h-4 w-4 text-[hsl(var(--primary))]" />
+          <div className="rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[hsl(var(--border))] pb-3">
+              <h3 className="font-bold font-display text-sm sm:text-base text-[hsl(var(--foreground))]">
                 Detected Camera &amp; Sensor Diagnostics
               </h3>
               <Badge variant="outline" className="font-mono text-xs tabular-nums border-[hsl(var(--border))]">
@@ -340,31 +346,31 @@ export default function ImageMetadataPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
                 {/* Camera & Hardware */}
                 <div className="space-y-2.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[hsl(var(--primary))]">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[hsl(var(--primary))]">
                     Camera &amp; Hardware
                   </span>
                   <div className="space-y-2">
-                    <div className="flex justify-between py-1.5 border-b border-[hsl(var(--border))]">
-                      <span className="text-[hsl(var(--muted-foreground))]">Make</span>
-                      <span className="font-medium text-[hsl(var(--foreground))]">
+                    <div className="flex justify-between gap-3 py-1.5 border-b border-[hsl(var(--border))]">
+                      <span className="text-[hsl(var(--muted-foreground))] shrink-0">Make</span>
+                      <span className="font-medium text-[hsl(var(--foreground))] text-right break-words">
                         {metadata.make || "Unknown"}
                       </span>
                     </div>
-                    <div className="flex justify-between py-1.5 border-b border-[hsl(var(--border))]">
-                      <span className="text-[hsl(var(--muted-foreground))]">Model</span>
-                      <span className="font-medium text-[hsl(var(--foreground))]">
+                    <div className="flex justify-between gap-3 py-1.5 border-b border-[hsl(var(--border))]">
+                      <span className="text-[hsl(var(--muted-foreground))] shrink-0">Model</span>
+                      <span className="font-medium text-[hsl(var(--foreground))] text-right break-words">
                         {metadata.model || "Unknown"}
                       </span>
                     </div>
-                    <div className="flex justify-between py-1.5 border-b border-[hsl(var(--border))]">
-                      <span className="text-[hsl(var(--muted-foreground))]">Lens Model</span>
-                      <span className="font-medium text-[hsl(var(--foreground))] truncate max-w-[160px]">
+                    <div className="flex justify-between gap-3 py-1.5 border-b border-[hsl(var(--border))]">
+                      <span className="text-[hsl(var(--muted-foreground))] shrink-0">Lens Model</span>
+                      <span className="font-medium text-[hsl(var(--foreground))] text-right break-words min-w-0">
                         {metadata.lensModel || "Unknown"}
                       </span>
                     </div>
-                    <div className="flex justify-between py-1.5 border-b border-[hsl(var(--border))]">
-                      <span className="text-[hsl(var(--muted-foreground))]">Software / OS</span>
-                      <span className="font-medium text-[hsl(var(--foreground))] truncate max-w-[160px]">
+                    <div className="flex justify-between gap-3 py-1.5 border-b border-[hsl(var(--border))]">
+                      <span className="text-[hsl(var(--muted-foreground))] shrink-0">Software / OS</span>
+                      <span className="font-medium text-[hsl(var(--foreground))] text-right break-words min-w-0">
                         {metadata.software || "Unknown"}
                       </span>
                     </div>
@@ -373,31 +379,31 @@ export default function ImageMetadataPage() {
 
                 {/* Exposure & Optics */}
                 <div className="space-y-2.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[hsl(var(--primary))]">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[hsl(var(--primary))]">
                     Exposure &amp; Optics
                   </span>
                   <div className="space-y-2">
-                    <div className="flex justify-between py-1.5 border-b border-[hsl(var(--border))]">
-                      <span className="text-[hsl(var(--muted-foreground))]">Aperture</span>
-                      <span className="font-mono text-[hsl(var(--foreground))] tabular-nums">
+                    <div className="flex justify-between gap-3 py-1.5 border-b border-[hsl(var(--border))]">
+                      <span className="text-[hsl(var(--muted-foreground))] shrink-0">Aperture</span>
+                      <span className="font-mono text-[hsl(var(--foreground))] tabular-nums text-right">
                         {metadata.fNumber ? `f/${metadata.fNumber}` : "N/A"}
                       </span>
                     </div>
-                    <div className="flex justify-between py-1.5 border-b border-[hsl(var(--border))]">
-                      <span className="text-[hsl(var(--muted-foreground))]">Shutter Speed</span>
-                      <span className="font-mono text-[hsl(var(--foreground))] tabular-nums">
+                    <div className="flex justify-between gap-3 py-1.5 border-b border-[hsl(var(--border))]">
+                      <span className="text-[hsl(var(--muted-foreground))] shrink-0">Shutter Speed</span>
+                      <span className="font-mono text-[hsl(var(--foreground))] tabular-nums text-right">
                         {metadata.exposureTime || "N/A"}
                       </span>
                     </div>
-                    <div className="flex justify-between py-1.5 border-b border-[hsl(var(--border))]">
-                      <span className="text-[hsl(var(--muted-foreground))]">ISO</span>
-                      <span className="font-mono text-[hsl(var(--foreground))] tabular-nums">
+                    <div className="flex justify-between gap-3 py-1.5 border-b border-[hsl(var(--border))]">
+                      <span className="text-[hsl(var(--muted-foreground))] shrink-0">ISO</span>
+                      <span className="font-mono text-[hsl(var(--foreground))] tabular-nums text-right">
                         {metadata.iso ? `ISO ${metadata.iso}` : "N/A"}
                       </span>
                     </div>
-                    <div className="flex justify-between py-1.5 border-b border-[hsl(var(--border))]">
-                      <span className="text-[hsl(var(--muted-foreground))]">Focal Length</span>
-                      <span className="font-mono text-[hsl(var(--foreground))] tabular-nums">
+                    <div className="flex justify-between gap-3 py-1.5 border-b border-[hsl(var(--border))]">
+                      <span className="text-[hsl(var(--muted-foreground))] shrink-0">Focal Length</span>
+                      <span className="font-mono text-[hsl(var(--foreground))] tabular-nums text-right">
                         {metadata.focalLength
                           ? `${metadata.focalLength}mm`
                           : "N/A"}
@@ -411,33 +417,33 @@ export default function ImageMetadataPage() {
 
                 {/* Capture & Geometry */}
                 <div className="space-y-2.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[hsl(var(--primary))]">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[hsl(var(--primary))]">
                     Capture &amp; Geometry
                   </span>
                   <div className="space-y-2">
-                    <div className="flex justify-between py-1.5 border-b border-[hsl(var(--border))]">
-                      <span className="text-[hsl(var(--muted-foreground))]">Date Taken</span>
-                      <span className="font-mono text-[hsl(var(--foreground))] tabular-nums text-[11px] truncate max-w-[170px]">
+                    <div className="flex justify-between gap-3 py-1.5 border-b border-[hsl(var(--border))]">
+                      <span className="text-[hsl(var(--muted-foreground))] shrink-0">Date Taken</span>
+                      <span className="font-mono text-[hsl(var(--foreground))] tabular-nums text-xs text-right break-words min-w-0">
                         {metadata.dateTime || "N/A"}
                       </span>
                     </div>
-                    <div className="flex justify-between py-1.5 border-b border-[hsl(var(--border))]">
-                      <span className="text-[hsl(var(--muted-foreground))]">Resolution</span>
-                      <span className="font-mono text-[hsl(var(--foreground))] tabular-nums">
+                    <div className="flex justify-between gap-3 py-1.5 border-b border-[hsl(var(--border))]">
+                      <span className="text-[hsl(var(--muted-foreground))] shrink-0">Resolution</span>
+                      <span className="font-mono text-[hsl(var(--foreground))] tabular-nums text-right">
                         {metadata.imageWidth && metadata.imageHeight
                           ? `${metadata.imageWidth} × ${metadata.imageHeight}`
                           : "N/A"}
                       </span>
                     </div>
-                    <div className="flex justify-between py-1.5 border-b border-[hsl(var(--border))]">
-                      <span className="text-[hsl(var(--muted-foreground))]">Megapixels</span>
-                      <span className="font-mono text-[hsl(var(--foreground))] tabular-nums">
+                    <div className="flex justify-between gap-3 py-1.5 border-b border-[hsl(var(--border))]">
+                      <span className="text-[hsl(var(--muted-foreground))] shrink-0">Megapixels</span>
+                      <span className="font-mono text-[hsl(var(--foreground))] tabular-nums text-right">
                         {metadata.megapixels || "N/A"}
                       </span>
                     </div>
-                    <div className="flex justify-between py-1.5 border-b border-[hsl(var(--border))]">
-                      <span className="text-[hsl(var(--muted-foreground))]">Flash</span>
-                      <span className="font-medium text-[hsl(var(--foreground))]">
+                    <div className="flex justify-between gap-3 py-1.5 border-b border-[hsl(var(--border))]">
+                      <span className="text-[hsl(var(--muted-foreground))] shrink-0">Flash</span>
+                      <span className="font-medium text-[hsl(var(--foreground))] text-right">
                         {metadata.flash || "N/A"}
                       </span>
                     </div>
@@ -481,7 +487,7 @@ export default function ImageMetadataPage() {
 
           {/* Post-Sanitization Deliverable Card */}
           {cleanedBlob && (
-            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5 sm:p-6 space-y-4 animate-slide-up">
+            <div className="rounded-[var(--radius-lg)] border border-emerald-500/30 bg-emerald-500/10 p-5 sm:p-6 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <CheckCircle2 className="h-7 w-7 text-emerald-700 dark:text-emerald-400 shrink-0" />
@@ -506,9 +512,9 @@ export default function ImageMetadataPage() {
                   </Button>
                   <Link
                     href="/image-studio"
-                    className="inline-flex items-center justify-center min-h-[48px] px-4 py-2 rounded-lg text-xs font-semibold border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary))] transition-colors touch-manipulation"
+                    className="inline-flex items-center justify-center min-h-[48px] px-4 py-2 rounded-[var(--radius-sm)] text-xs font-semibold border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary))] transition-colors touch-manipulation"
                   >
-                    <Wand2 className="h-4 w-4 mr-2 text-[hsl(var(--primary))]" />
+                    <SlidersHorizontal className="h-4 w-4 mr-2 text-[hsl(var(--primary))]" aria-hidden="true" />
                     Open in Image Studio
                   </Link>
                 </div>

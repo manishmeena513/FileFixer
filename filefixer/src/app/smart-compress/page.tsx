@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import {
-  Sparkles,
+  Gauge,
   Download,
   CheckCircle2,
   AlertCircle,
@@ -205,8 +205,8 @@ export default function SmartCompressPage() {
 
   return (
     <ToolPageShell
-      icon={Sparkles}
-      title="Exact Size Compression (&quot;Under X MB&quot;)"
+      icon={Gauge}
+      title="Smart Compress (Under X MB)"
       description="Progressively tests client-side compression passes until your exact KB or MB upload limit is met."
       formats={["JPG", "PNG", "WEBP", "PDF"]}
     >
@@ -225,7 +225,7 @@ export default function SmartCompressPage() {
           ) : (
             <div className="space-y-5">
               {/* File card */}
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--secondary))] text-[hsl(var(--primary))]">
                     {isImage ? (
@@ -268,7 +268,7 @@ export default function SmartCompressPage() {
                     outputSize={finalResult.bestSize}
                   />
                   {origPreviewUrl && outPreviewUrl && (
-                    <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-3">
+                    <div className="rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-3">
                       <p className="mb-2 text-xs font-mono font-medium text-[hsl(var(--muted-foreground))] text-center tabular-nums">
                         Drag slider to compare Original vs {targetFormatted} Target Result
                       </p>
@@ -284,10 +284,10 @@ export default function SmartCompressPage() {
 
               {/* Live attempts progress dashboard */}
               {(isProcessing || liveAttempts.length > 0) && (
-                <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-4">
+                <div className="rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-sm font-bold text-[hsl(var(--foreground))] flex items-center gap-2">
-                      <Target className="h-4 w-4 text-[hsl(var(--primary))]" />
+                      <Target className="h-4 w-4 text-[hsl(var(--primary))]" aria-hidden="true" />
                       Progressive Optimization Passes
                     </h3>
                     <Badge variant="outline" className="font-mono text-xs tabular-nums border-[hsl(var(--border))]">
@@ -296,9 +296,9 @@ export default function SmartCompressPage() {
                     </Badge>
                   </div>
 
-                  <div className="space-y-2">
+                  <div className="space-y-2" role="status" aria-live="polite">
                     {/* Original baseline */}
-                    <div className="flex items-center justify-between p-3 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.45)] text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-[var(--radius-sm)] border border-[hsl(var(--border))] bg-[hsl(var(--secondary)/0.45)] text-xs">
                       <span className="font-medium text-[hsl(var(--muted-foreground))]">
                         Original Baseline
                       </span>
@@ -311,7 +311,7 @@ export default function SmartCompressPage() {
                     {liveAttempts.map((attempt) => (
                       <div
                         key={attempt.attemptNumber}
-                        className={`animate-slide-up flex items-center justify-between p-3 rounded-lg border text-xs transition-colors ${
+                        className={`flex flex-wrap items-center justify-between gap-2 p-3 rounded-[var(--radius-sm)] border text-xs transition-colors ${
                           attempt.success
                             ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
                             : "border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))]"
@@ -319,13 +319,13 @@ export default function SmartCompressPage() {
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           {attempt.success ? (
-                            <CheckCircle2 className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+                            <CheckCircle2 className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0" aria-hidden="true" />
                           ) : (
-                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--muted))] text-xs font-mono font-bold text-[hsl(var(--muted-foreground))] tabular-nums">
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[var(--radius-frame)] bg-[hsl(var(--muted))] text-xs font-mono font-bold text-[hsl(var(--muted-foreground))] tabular-nums">
                               {attempt.attemptNumber}
                             </span>
                           )}
-                          <span className="font-medium truncate tabular-nums">
+                          <span className="font-medium break-words tabular-nums">
                             Try {attempt.attemptNumber}: {attempt.label}
                           </span>
                         </div>
@@ -357,7 +357,7 @@ export default function SmartCompressPage() {
 
         {/* Right: Target controls & Final result */}
         <div className="space-y-6">
-          <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-5">
+          <div className="rounded-[var(--radius-lg)] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 sm:p-6 space-y-5">
             <h2 className="text-base font-bold font-display tracking-tight text-[hsl(var(--foreground))]">
               Select Target Size
             </h2>
@@ -370,13 +370,14 @@ export default function SmartCompressPage() {
                   <button
                     key={p.label}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => {
                       setTargetMB(p.val);
                       setCustomInput(String(p.val));
                     }}
-                    className={`flex flex-col items-start justify-center p-3 rounded-lg border text-left transition-colors min-h-[54px] touch-manipulation tabular-nums cursor-pointer ${
+                    className={`flex flex-col items-start justify-center p-3 rounded-[var(--radius-sm)] border text-left transition-colors min-h-[54px] touch-manipulation tabular-nums cursor-pointer ${
                       active
-                        ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-sm font-semibold"
+                        ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] font-semibold"
                         : "border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))] hover:border-[hsl(var(--foreground)/0.3)] hover:bg-[hsl(var(--secondary)/0.5)]"
                     }`}
                   >
@@ -428,7 +429,7 @@ export default function SmartCompressPage() {
                 </>
               ) : (
                 <>
-                  <Sparkles className="h-4 w-4" />
+                  <Gauge className="h-4 w-4" aria-hidden="true" />
                   <span className="tabular-nums">
                     Compress Under {targetFormatted}
                   </span>
@@ -440,7 +441,7 @@ export default function SmartCompressPage() {
           {/* Download card */}
           {finalResult && selectedFile && (
             <div
-              className={`animate-slide-up rounded-xl border p-5 space-y-4 ${
+              className={`rounded-[var(--radius-lg)] border p-5 space-y-4 ${
                 finalResult.achieved
                   ? "border-emerald-500/35 bg-emerald-500/10"
                   : "border-amber-500/35 bg-amber-500/10"
